@@ -2,235 +2,572 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e1230">
 <title>لعبة المؤسس</title>
 <meta name="claude:search" content="لعبة حروف جماعية أونلاين بفريقين على لوحة خلايا سداسية فيها حروف عربية. المقدّم ينشئ غرفة برمز، والمشاركون يدخلون من جوالاتهم بالرمز وأسمائهم ويختارون فريقهم ويضغطون الجرس؛ أول من يضغط عنده 5 ثوانٍ، وإذا أخطأ تنتقل الفرصة للفريق الثاني. تصميم صحراوي بكثبان ونخيل وألوان السدو، مع احتفال عند الفوز، تشبه برامج مسابقات الحروف وألعاب الجرس الجماعية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f2e4c8;--ink:#2b1c0f;--soft:#6e5639;--frame:#4a2e17;--cell:#fff7e8;--panel:#fffaf0;--line:#e2cfa9}
-@media(prefers-color-scheme:dark){:root{--bg:#1b130b;--ink:#f4e7cf;--soft:#c9b48f;--frame:#2c1c0e;--cell:#f3e6cc;--panel:#261a0f;--line:#3d2b19}}
-@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;
---bg:light-dark(#f2e4c8,#1b130b);--ink:light-dark(#2b1c0f,#f4e7cf);--soft:light-dark(#6e5639,#c9b48f);
---frame:light-dark(#4a2e17,#2c1c0e);--cell:light-dark(#fff7e8,#f3e6cc);--cellInk:#3a2611;
---panel:light-dark(#fffaf0,#261a0f);--line:light-dark(#e2cfa9,#3d2b19)}}
-:root{--g:#1d7a4a;--gD:#135c37;--r:#c0362c;--rD:#8f241d;--gold:#e0a93e;--cellInk:#3a2611}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+--night-0:#090c22;--night-1:#0e1230;--night-2:#161b45;--night-3:#20265a;--hairline:#2e3470;
+--ink:#f3ead6;--ink-soft:#b9b3d6;--ink-faint:#9a95c2;
+--gold:#e8b04a;--gold-hi:#f0bd5c;--gold-deep:#a87620;--on-gold:#1a1206;--lantern:255 207 122;
+--cell:#f6ecd6;--cell-hover:#ffe6ad;--cell-ink:#24170a;
+--g:#1b7d4b;--gD:#0f5a34;--g-tint:#7fe0a8;--g-on:#eefaf3;
+--r:#c23a2e;--rD:#8a2219;--r-tint:#ff9b8f;--r-on:#fff0ed;
+--alarm:#ff8a7a;
+--bg:var(--night-1);--panel:var(--night-2);--line:var(--hairline);--frame:var(--night-0);--soft:var(--ink-soft);--cellInk:var(--cell-ink);
+--font-display:"Reem Kufi",Tajawal,"Segoe UI",Tahoma,sans-serif;--font-body:Tajawal,"Segoe UI",Tahoma,sans-serif;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;
+--r-sm:10px;--r-md:14px;--r-lg:20px;--r-xl:28px;--r-pill:999px;
+--shadow-1:0 8px 24px rgb(0 0 0/.35);--shadow-2:0 24px 48px rgb(0 0 0/.45);--tray-rim:inset 0 0 0 1px rgb(232 176 74/.22);
+--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--ease-spring:cubic-bezier(.34,1.36,.64,1);
+--d-press:140ms;--d-fast:180ms;--d-base:240ms;--d-exit:180ms;--d-modal:320ms;--d-rare:420ms;
+--stars:radial-gradient(1.5px 1.5px at 12% 18%,rgb(243 234 214/.9) 50%,transparent 51%),radial-gradient(1px 1px at 27% 42%,rgb(243 234 214/.7) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 41% 12%,rgb(240 189 92/.85) 50%,transparent 51%),radial-gradient(1px 1px at 56% 30%,rgb(243 234 214/.6) 50%,transparent 51%),radial-gradient(2px 2px at 68% 9%,rgb(243 234 214/.9) 50%,transparent 51%),radial-gradient(1px 1px at 79% 36%,rgb(243 234 214/.65) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 16%,rgb(240 189 92/.8) 50%,transparent 51%),radial-gradient(1px 1px at 95% 48%,rgb(243 234 214/.55) 50%,transparent 51%)}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--night-1);color:var(--ink);font:400 16px/1.6 var(--font-body);overflow-x:clip;caret-color:var(--gold)}
+::selection{background:var(--gold);color:var(--on-gold)}
 button,input,select{font:inherit;color:inherit}
+button,a,[role=button],.hex{touch-action:manipulation}
+.buzz,.hex{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 [hidden]{display:none!important}
-.sadu{height:14px;background:
- linear-gradient(135deg,var(--r) 25%,transparent 25%) 0 0/14px 14px,
- linear-gradient(225deg,var(--r) 25%,transparent 25%) 0 0/14px 14px,
- linear-gradient(45deg,var(--frame) 25%,transparent 25%) 0 0/14px 14px,
- linear-gradient(315deg,var(--frame) 25%,var(--gold) 25%) 0 0/14px 14px}
-h1{font:700 clamp(32px,5vw,48px)/1.05 "Reem Kufi",Tajawal,sans-serif;margin:0}
-.sub{color:var(--soft);margin:4px 0 0;font-size:15px}
-.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--frame);background:var(--panel);cursor:pointer;font-weight:700}
-.btn:hover{background:var(--line)}
-.btn:disabled{opacity:.45;cursor:default}
-.btn:focus-visible,input:focus-visible,select:focus-visible,.hex:focus-visible,.buzz:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.btn.solid{background:var(--frame);color:#f4e7cf}
-.btn.gold{background:var(--gold);border-color:#a8761f;color:#2b1c0f}
-.btn.g{background:var(--g);border-color:var(--gD);color:#fff}.btn.r{background:var(--r);border-color:var(--rD);color:#fff}
-.row{display:flex;flex-wrap:wrap;gap:8px}.row .btn{flex:1 1 auto}
-.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px}
-.card h2{font:700 21px "Reem Kufi",sans-serif;margin:0 0 10px}
-.net{font-size:14px;color:var(--soft);margin:6px 0 0}
-.link{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px}
+.num,.pts,.clock,.code,.bigcode b,.tvsc b,.tvst b,.pst b,.chip b,.score span{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+/* شريط السدو: تحت أشرطة العناوين بس */
+.sadu{height:10px;background:
+ linear-gradient(135deg,var(--r) 25%,transparent 25%) 0 0/10px 10px,
+ linear-gradient(225deg,var(--r) 25%,transparent 25%) 0 0/10px 10px,
+ linear-gradient(45deg,var(--night-3) 25%,transparent 25%) 0 0/10px 10px,
+ linear-gradient(315deg,var(--night-3) 25%,var(--gold) 25%) 0 0/10px 10px}
+h1{font:700 clamp(32px,5vw,48px)/1.1 var(--font-display);margin:0}
+h2,h3{margin:var(--s5) 0 var(--s2)}
+.sub{color:var(--ink-soft);margin:4px 0 0;font-size:16px}
+/* الأزرار */
+.btn{min-height:48px;padding:var(--s2) var(--s4);border-radius:var(--r-md);border:1px solid var(--hairline);background:var(--night-3);color:var(--ink);cursor:pointer;font:700 18px/1.25 var(--font-body);display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-align:center;transition:transform 160ms var(--ease-out),background-color 180ms,opacity 180ms,color 180ms}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{flex:none}
+.btn.gold{background:var(--gold);border-color:transparent;color:var(--on-gold);min-height:56px;font-size:20px}
+.btn.g{background:var(--g);border-color:transparent;color:#fff}.btn.r{background:var(--r);border-color:transparent;color:#fff}
+.btn.ghost{background:transparent;border-color:var(--hairline);color:var(--ink-soft);min-height:44px}
+.link{background:none;border:0;color:var(--ink-soft);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0 var(--s2);font:500 16px var(--font-body)}
+@media(hover:hover) and (pointer:fine){
+ .btn:hover:not(:disabled){background:var(--hairline)}
+ .btn.gold:hover:not(:disabled){background:var(--gold-hi)}
+ .btn.g:hover:not(:disabled){background:var(--gD)}.btn.r:hover:not(:disabled){background:var(--rD)}
+ .btn.ghost:hover:not(:disabled){background:rgb(255 255 255/.06);color:var(--ink)}
+ .link:hover{color:var(--ink)}}
+.row{display:flex;flex-wrap:wrap;gap:var(--s2)}.row .btn{flex:1 1 auto}
+.card{background:var(--night-2);border-radius:var(--r-lg);padding:var(--s5);box-shadow:var(--shadow-1)}
+.card h2{font:700 25px/1.2 var(--font-display);margin:0 0 var(--s2)}
+.net{font-size:14px;color:var(--ink-soft);margin:6px 0 0}
+/* الحقول */
+.fld{min-height:52px;font-size:20px;border-radius:var(--r-md);border:1px solid var(--hairline);background:var(--night-3);color:var(--ink);padding:var(--s2) var(--s4);text-align:center;width:100%;transition:border-color 180ms,background-color 180ms}
+.fld::placeholder{color:var(--ink-faint);opacity:1}
+.fld:focus{border-color:var(--gold);outline:none}
+.fld:focus-visible{outline:none}
+.code{font:700 clamp(28px,8vw,32px)/1 var(--font-display);letter-spacing:.35em;padding-left:calc(var(--s4) + .35em)}
+select{min-height:44px;font-size:16px;border-radius:var(--r-sm);border:1px solid var(--hairline);background:var(--night-3);color:var(--ink);padding:4px 8px}
 
-/* البداية */
-.hero{position:relative;color:#fff8e8;background:linear-gradient(#2a1640,#8a3b2c 55%,#e0893e);overflow:hidden}
-.hero svg{position:absolute;inset:auto 0 0 0;width:100%;height:100%}
-.hero .in{position:relative;z-index:1;padding:clamp(28px,6vw,64px) max(5vw,16px) clamp(150px,22vw,230px);max-width:1240px;margin:0 auto}
-.hero h1{font-size:clamp(46px,9vw,88px);text-shadow:0 4px 0 #0004}
-.hero p{font-size:clamp(17px,2.4vw,21px);max-width:34em;margin:10px 0 0;opacity:.95}
-.float{position:absolute;inset:0;pointer-events:none}
-.float span{position:absolute;width:52px;height:58px;display:grid;place-items:center;font:800 26px Tajawal;color:#3a2611;background:#fff2d6;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);animation:bob 5s ease-in-out infinite;opacity:.92}
-@media(max-width:820px){.float{top:auto;bottom:0;height:150px}.float span{top:15%!important;width:42px;height:47px;font-size:20px}}
-@keyframes bob{50%{transform:translateY(-14px) rotate(6deg)}}
-.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;max-width:1000px;margin:-90px auto 30px;padding:0 max(4vw,16px);position:relative}
-.start .card{box-shadow:0 18px 40px #0003;display:grid;gap:12px}
-.fld{min-height:52px;font-size:20px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:8px 14px;text-align:center;width:100%}
-.code{letter-spacing:.35em;font-weight:800;font-size:28px;direction:ltr}
-.pick2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pick2 .btn{min-height:60px;font-size:19px;opacity:.7;filter:saturate(.6)}
-.pick2 .btn[aria-pressed=true]{opacity:1;filter:none;outline:4px solid var(--gold);outline-offset:2px}
-.how{max-width:1000px;margin:0 auto 34px;padding:0 max(4vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
-.how div{display:grid;gap:6px;padding:16px;border-radius:18px;background:var(--panel);border:2px solid var(--line)}
-.how b{font:700 19px "Reem Kufi",sans-serif}
-.how i{font-style:normal;width:40px;height:44px;display:grid;place-items:center;background:var(--gold);color:#2b1c0f;font-weight:800;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+/* ========== البداية ========== */
+#home{min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+.hero{position:relative;isolation:isolate;color:var(--ink);overflow:hidden;padding-top:env(safe-area-inset-top);
+ background:radial-gradient(60% 55% at 50% 62%,rgb(var(--lantern)/.18),transparent 70%),var(--stars),var(--night-1)}
+.hero svg.dunes{position:absolute;inset:auto 0 0 0;width:100%;height:100%;z-index:-1}
+.hero .in{position:relative;padding:clamp(40px,8vw,88px) max(5vw,16px) clamp(140px,20vw,220px);max-width:1000px;margin:0 auto}
+.hero h1{font:700 clamp(48px,9vw,88px)/1.1 var(--font-display);letter-spacing:0}
+.hero p{font-size:clamp(17px,2.4vw,20px);line-height:1.6;max-width:34ch;margin:var(--s3) 0 0;color:var(--ink-soft)}
+.hero .kick{display:inline-flex;align-items:center;gap:var(--s2);margin:0 0 var(--s3);font:700 14px var(--font-body);color:var(--gold)}
+.hero .kick i{width:14px;height:16px;background:var(--gold);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.float{position:absolute;inset:0;pointer-events:none;display:none}
+.float span{position:absolute;width:56px;height:62px;display:grid;place-items:center;font:800 28px var(--font-body);color:var(--cell-ink);background:var(--cell);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:.85;animation:drift 8s var(--ease-io) infinite alternate}
+@keyframes drift{to{transform:translateY(-14px) rotate(5deg)}}
+@media(min-width:821px){.float{display:block}}
+.hero+.sadu{position:relative;z-index:1}
+@media(max-width:820px){.hero+.sadu{display:none}}
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--s5);max-width:1000px;margin:calc(-1*var(--s8) - 10px) auto var(--s6);padding:0 max(4vw,16px);position:relative;z-index:2;align-items:start}
+.start .card{display:grid;gap:var(--s3);box-shadow:var(--shadow-2)}
+.start .card>p{margin:0;color:var(--ink-soft)}
+.start .card h2{margin:0}
+.start .card .lead{margin:0 0 var(--s1);font-size:14px;color:var(--ink-soft)}
+/* اختيار الفريق */
+.pick2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.tile{position:relative;min-height:64px;border-radius:var(--r-md);border:0;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:var(--s2);padding:var(--s2) var(--s3);text-align:start;font:800 20px/1.2 var(--font-body);transition:transform 160ms var(--ease-out),background-color 180ms,color 180ms}
+.tile .ar{grid-row:span 2;width:24px;height:24px}
+.tile small{font:500 14px/1.3 var(--font-body);opacity:.9}
+.tile .ck{position:absolute;inset-block-start:8px;inset-inline-end:8px;width:20px;height:20px;opacity:0;transition:opacity 180ms}
+.tile.g{background:color-mix(in srgb,var(--g) 18%,var(--night-2));color:var(--g-tint)}
+.tile.r{background:color-mix(in srgb,var(--r) 18%,var(--night-2));color:var(--r-tint)}
+.tile[aria-pressed=true]{color:#fff;box-shadow:inset 0 0 0 3px var(--gold)}
+.tile.g[aria-pressed=true]{background:var(--g)}.tile.r[aria-pressed=true]{background:var(--r)}
+.tile[aria-pressed=true] .ck{opacity:1}
+.tile:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.tile.g[aria-pressed=false]:hover{background:color-mix(in srgb,var(--g) 30%,var(--night-2))}.tile.r[aria-pressed=false]:hover{background:color-mix(in srgb,var(--r) 30%,var(--night-2))}}
+/* زر الدخول: ذهبي على الجوال، وعلى الكمبيوتر (لما بطاقة المقدّم ظاهرة) يصير بلون الفريق المختار */
+#jGo{width:100%}
+@media(min-width:821px){
+ #home:has(#hostCard:not([hidden])) #jGo{background:var(--night-3);border-color:var(--hairline);color:var(--ink);min-height:52px}
+ #home:has(#hostCard:not([hidden])) #join[data-t=g] #jGo{background:var(--g);border-color:transparent;color:#fff}
+ #home:has(#hostCard:not([hidden])) #join[data-t=r] #jGo{background:var(--r);border-color:transparent;color:#fff}
+ #home:has(#jMe:not([hidden])) #mkRoom{background:var(--night-3);border-color:var(--hairline);color:var(--ink)}}
+@media(max-width:820px){#mkRoom{background:var(--night-3);border-color:var(--hairline);color:var(--ink);min-height:52px}}
+#mkRoom,#resume{width:100%}
+#solo{justify-self:center}
+/* مسجّل من قبل في هذي الغرفة */
+.jme{display:grid;gap:var(--s2)}
+.jme .who{display:flex;align-items:center;gap:var(--s3);margin:0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--night-3);font-weight:700;line-height:1.5}
+.jme .who svg{flex:none;color:var(--g-tint)}
+.jme .btn{width:100%}
+.jme .link{justify-self:center;font-size:14px}
+/* سطر الحالة + التنبيه */
+.jstat{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--s2) var(--s3);border-radius:var(--r-md)}
+.jstat .ai{display:none;color:var(--alarm)}
+.jstat #jNote{grid-column:1/-1}
+.jstat #jRetry{grid-column:1/-1}
+.jstat:has(#jRetry:not([hidden])){padding:var(--s3) var(--s4);border:1px solid rgb(255 138 122/.55);background:rgb(255 138 122/.08)}
+.jstat:has(#jRetry:not([hidden])) .ai{display:block}
+.jstat:has(#jRetry:not([hidden])) #jNote{grid-column:2}
+.jstat #jNote{font-size:16px;font-weight:700;color:var(--ink-soft)}
+#join:has(#jProg:not([hidden])) #jNote::before{content:"";display:inline-block;width:14px;height:14px;margin-inline-end:8px;vertical-align:-2px;border:2px solid var(--gold);border-inline-end-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+/* كيف تلعب */
+.how{max-width:1000px;margin:0 auto var(--s7);padding:0 max(4vw,16px)}
+.how h2{font:700 25px/1.2 var(--font-display);margin:var(--s5) 0 var(--s4)}
+.how ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4)}
+.how li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--s1) var(--s4);align-items:start}
+.how li>i{grid-row:span 2;font-style:normal;width:40px;height:44px;display:grid;place-items:center;background:var(--gold);color:var(--on-gold);font:700 20px/1 var(--font-display);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.how b{font:700 20px/1.3 var(--font-display)}
+.how span{color:var(--ink-soft);max-width:65ch}
 
 /* المقدّم */
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px) 6px}
-.chip{display:inline-flex;align-items:center;gap:8px;background:var(--frame);color:#f4e7cf;border-radius:999px;padding:6px 16px;font-weight:800;min-height:44px;border:0;cursor:pointer}
-.chip b{font:700 22px "Reem Kufi";letter-spacing:.15em;direction:ltr}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px;padding:10px max(4vw,16px) 28px;max-width:1240px;margin:0 auto;align-items:start}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
-.board{background:var(--frame);border-radius:22px;padding:clamp(8px,2vw,18px);box-shadow:0 14px 0 -6px light-dark(#c9ad7c,#0d0905)}
-#svg{display:block;width:100%;height:auto;max-height:78vh}
-.hex polygon{stroke:var(--frame);stroke-width:5;transition:fill .25s}
-.hex{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:center}
-.hex text{font:800 40px Tajawal,sans-serif;pointer-events:none;dominant-baseline:central;text-anchor:middle}
-.hex.n polygon{fill:var(--cell)}.hex.n text{fill:var(--cellInk)}
-.hex.n:hover polygon{fill:#ffe9b8}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s4);padding:calc(var(--s3) + env(safe-area-inset-top)) max(4vw,16px) var(--s3);background:var(--night-0)}
+.top h1{font:700 25px/1.1 var(--font-display);margin:0;color:var(--ink)}
+.top+.sadu{display:block}
+.tacts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.tacts .btn{min-height:44px;font-size:16px;padding:var(--s1) var(--s3)}
+.tacts .btn.gold{min-height:48px;font-size:18px;padding:var(--s2) var(--s4)}
+#hv:has(#lobby:not([hidden])) #newRound{background:transparent;border-color:var(--hairline);color:var(--ink-soft)}
+.chip{display:inline-flex;align-items:center;gap:var(--s2);background:var(--night-3);color:var(--ink-soft);border-radius:var(--r-pill);padding:var(--s1) var(--s4);font:700 16px var(--font-body);min-height:44px;border:0;cursor:pointer;transition:background-color 180ms,transform 160ms var(--ease-out)}
+.chip:active{transform:scale(.97)}
+.chip b{font:700 22px/1 var(--font-display);letter-spacing:.18em;padding-left:.18em;color:var(--gold);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+@media(hover:hover) and (pointer:fine){.chip:hover{background:var(--hairline)}}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:var(--s5);padding:var(--s5) max(4vw,16px) var(--s6);max-width:1320px;margin:0 auto;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.board{background:var(--night-0);border-radius:var(--r-lg);padding:clamp(8px,2vw,18px);box-shadow:var(--tray-rim),var(--shadow-2)}
+#svg{display:block;width:100%;height:auto;max-height:78svh}
+.hex polygon{stroke:var(--night-0);stroke-width:5;transition:fill 200ms ease}
+.hex{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hex text{font:800 41px Tajawal,sans-serif;pointer-events:none;dominant-baseline:central;text-anchor:middle}
+.hex.n polygon{fill:var(--cell)}.hex.n text{fill:var(--cell-ink)}
+@media(hover:hover) and (pointer:fine){.hex.n:hover polygon{fill:var(--cell-hover)}}
 .hex.g polygon{fill:var(--g)}.hex.r polygon{fill:var(--r)}.hex.g text,.hex.r text{fill:#fff}
-.hex.win polygon{stroke:var(--gold);stroke-width:8;animation:glow 1.2s ease-in-out infinite}
-@keyframes glow{50%{stroke:#fff3c4}}
+.hex.win polygon{stroke:var(--gold);stroke-width:8;animation:path 600ms var(--ease-out) calc(var(--i,0)*60ms) backwards}
+@keyframes path{from{stroke-opacity:0;stroke-width:5}}
 .hex:focus-visible polygon{stroke:var(--gold);stroke-width:8}
-#pBoard{width:100%;max-width:min(260px,34vh);margin:0 auto;display:block;background:var(--frame);border-radius:14px;padding:4px}
-#pBoard text{font:800 38px Tajawal,sans-serif;dominant-baseline:central;text-anchor:middle}
-#tv{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(14px,2.4vw,34px);padding:clamp(14px,2.4vw,34px);background:radial-gradient(120% 90% at 50% 0%,#3a2412,#140c05);color:#f4e7cf;overflow:hidden}
+/* ===== شاشة العرض (بروجكتر / مشاركة شاشة) — بدون جواب نهائيًا ===== */
+#tv{position:fixed;inset:0;height:100dvh;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(16px,2.4vw,40px);padding:max(clamp(16px,2.4vw,40px),env(safe-area-inset-top)) max(clamp(16px,2.4vw,40px),env(safe-area-inset-right)) max(clamp(16px,2.4vw,40px),env(safe-area-inset-bottom)) max(clamp(16px,2.4vw,40px),env(safe-area-inset-left));background:radial-gradient(120% 90% at 50% 0%,var(--night-2),var(--night-0));color:var(--ink);overflow:hidden;font-family:var(--font-body)}
+#tv::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--stars);background-size:100% 60%;background-repeat:no-repeat;opacity:.25;pointer-events:none}
 #tv[hidden]{display:none}
-#tvBoard{width:100%;height:100%;max-height:calc(100vh - 60px);align-self:center;background:var(--frame);border-radius:22px;padding:8px}
-#tvBoard text{font:800 40px Tajawal,sans-serif;dominant-baseline:central;text-anchor:middle}
-#tvBoard .pk{stroke:var(--gold);stroke-width:9;animation:glow 1s infinite}
-.tvside{display:flex;flex-direction:column;gap:clamp(10px,1.6vw,20px);min-width:0;justify-content:center}
-.tvsc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tvsc div{border-radius:18px;padding:10px 14px;text-align:center;font:700 clamp(18px,2vw,28px) 'Reem Kufi',sans-serif;color:#fff}
-.tvsc b{display:block;font-size:clamp(34px,4.4vw,64px);line-height:1.1}
-.tvq{background:#fff7e8;color:#2b1c0f;border-radius:22px;padding:clamp(14px,2vw,26px);display:flex;gap:18px;align-items:center;min-height:120px}
-.tvq .big{flex:none;width:clamp(70px,7vw,110px);height:clamp(70px,7vw,110px);border-radius:18px;background:var(--frame);color:#f4e7cf;display:grid;place-items:center;font:800 clamp(40px,4.6vw,70px) 'Reem Kufi',sans-serif}
-.tvq p{margin:0;font:700 clamp(22px,2.5vw,40px)/1.45 Tajawal,sans-serif}
-.tvst{border-radius:22px;padding:clamp(14px,2vw,24px);text-align:center;font:800 clamp(24px,2.7vw,42px)/1.35 'Reem Kufi',sans-serif;background:#2c1c0e;border:3px solid #4a2e17;transition:background .3s}
-.tvst.g{background:var(--g);border-color:var(--gD)}.tvst.r{background:var(--r);border-color:var(--rD)}
-.tvst b{display:block;font-size:clamp(56px,7vw,120px);line-height:1.05;font-variant-numeric:tabular-nums}
-.tvwin{position:absolute;inset:0;display:grid;place-items:center;background:#0009;font:800 clamp(40px,6vw,96px) 'Reem Kufi',sans-serif;text-align:center;z-index:5}
+#tvBoard{display:block;width:100%;height:auto;max-height:calc(100dvh - 64px);align-self:center;justify-self:center;background:var(--night-0);border-radius:var(--r-lg);padding:clamp(8px,1.2vw,18px);box-shadow:var(--tray-rim),var(--shadow-2)}
+#tvBoard .th{transform-box:fill-box;transform-origin:center}
+#tvBoard .th polygon{stroke:var(--night-0);stroke-width:5;fill:var(--cell);transition:fill 200ms ease}
+#tvBoard .th text{font:800 41px Tajawal,var(--font-body);dominant-baseline:central;text-anchor:middle;fill:var(--cell-ink);-webkit-user-select:none;user-select:none}
+#tvBoard .th.g polygon{fill:var(--g)}#tvBoard .th.r polygon{fill:var(--r)}
+#tvBoard .th.g text,#tvBoard .th.r text{fill:#fff}
+#tvBoard .th.win polygon{stroke:var(--gold);stroke-width:8;animation:path 600ms var(--ease-out) calc(var(--i,0)*60ms) backwards}
+#tvBoard .th.pk polygon{stroke:var(--gold);stroke-width:9;animation:breathe 1.6s ease-in-out 3}
+#tvBoard .th.pop{animation:pop 420ms var(--ease-spring)}
+.tvside{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,24px);min-width:0;justify-content:center;align-self:stretch}
+.tvsc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.2vw,16px)}
+.tvsc>div{border-radius:var(--r-lg);padding:clamp(10px,1.2vw,16px) clamp(12px,1.4vw,20px);text-align:center;color:#fff;display:grid;gap:2px;transition:background-color 240ms ease}
+.tvsc .g{background:var(--g)}.tvsc .r{background:var(--r)}
+.tvsc span{font:700 clamp(18px,2.2vw,28px)/1.2 var(--font-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tvsc .g span{color:var(--g-on)}.tvsc .r span{color:var(--r-on)}
+.tvsc b{display:block;font:700 clamp(36px,min(4.6vw,7vh),72px)/1.05 var(--font-display);color:#fff}
+.tvq{background:var(--cell);color:var(--cell-ink);border-radius:var(--r-lg);padding:clamp(16px,2vw,28px);display:flex;gap:clamp(14px,1.6vw,22px);align-items:center;box-shadow:var(--shadow-1)}
+.tvq .big{flex:none;width:clamp(72px,7vw,112px);aspect-ratio:.9;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--night-0);color:var(--gold);display:grid;place-items:center;font:800 clamp(38px,4.4vw,66px)/1 Tajawal,var(--font-body)}
+.tvq p{margin:0;font:700 clamp(22px,min(2.6vw,4.3vh),42px)/1.5 var(--font-body);max-width:34ch;min-height:3lh;display:flex;align-items:center;text-wrap:balance;transition:opacity 200ms ease,filter 200ms ease}
+.tvq p.swap{opacity:0;filter:blur(2px)}
+.tvst{position:relative;border-radius:var(--r-lg);padding:clamp(16px,2vw,28px) clamp(16px,2vw,28px) clamp(20px,2.4vw,32px);text-align:center;background:var(--night-2);color:var(--ink);box-shadow:var(--shadow-1);display:grid;justify-items:center;gap:clamp(6px,.8vw,12px);transition:background-color 240ms ease,color 240ms ease}
+.tvst.g{background:var(--g);color:#fff}.tvst.r{background:var(--r);color:#fff}
+.tvst.open .tvwho{color:var(--gold)}
+.tvwho{font:700 clamp(24px,2.7vw,42px)/1.35 var(--font-display);text-wrap:balance;max-width:100%;overflow-wrap:anywhere}
+.tvwho small{display:block;font:500 .62em/1.5 var(--font-body);color:var(--ink-soft)}
+.tvst.g .tvwho small{color:var(--g-on)}.tvst.r .tvwho small{color:var(--r-on)}
+.tvst b{display:block;font:700 clamp(52px,min(8vw,12vh),128px)/1 var(--font-display);min-width:3ch;text-decoration:underline 4px transparent;text-underline-offset:8px;transition:color 180ms ease,text-decoration-color 180ms ease}
+.tvst.low:not(.g):not(.r) b{color:var(--alarm)}
+.tvst.low.g b,.tvst.low.r b{color:#fff;text-decoration-color:var(--gold)}
+.tvst .tbar{width:100%;color:var(--gold)}
+.tvst.g .tbar,.tvst.r .tbar{color:#fff}
+.tvwin{position:fixed;inset:0;display:grid;place-items:center;background:rgb(9 12 34/.86);text-align:center;z-index:5;padding:var(--s5);transition:opacity 180ms ease}
 .tvwin[hidden]{display:none}
-.tvcode{position:absolute;bottom:10px;left:16px;font-size:15px;opacity:.6}
-@media(max-aspect-ratio:1/1){#tv{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto;position:absolute;min-height:100%}#tvBoard{max-height:52vh}}
+.tvwin>div{background:var(--night-2);border-radius:var(--r-xl);padding:clamp(28px,4vw,56px) clamp(32px,6vw,88px);box-shadow:var(--shadow-2);display:grid;gap:var(--s3);transition:opacity 420ms var(--ease-out),transform 420ms var(--ease-spring)}
+@starting-style{.tvwin>div{opacity:0;transform:scale(.95)}}
+.tvwin small{font:700 clamp(22px,2.4vw,34px)/1.3 var(--font-body);color:var(--ink-soft)}
+.tvwin strong{font:700 clamp(56px,8vw,96px)/1.1 var(--font-display)}
+.tvwin .g{color:var(--g-tint)}.tvwin .r{color:var(--r-tint)}
+.tvwin p{margin:0;font:700 clamp(20px,2vw,30px)/1.4 var(--font-body);color:var(--ink-soft)}
+.tvwin p b{color:var(--ink)}
+.tvcode{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));font:500 clamp(16px,1.3vw,28px)/1.4 var(--font-body);color:var(--ink-soft);z-index:1}
+.tvcode b{font:700 clamp(24px,2.4vw,48px) var(--font-display);color:var(--gold);letter-spacing:.18em}
+.tvcode bdi{direction:ltr;unicode-bidi:isolate}
+@media(max-aspect-ratio:1/1){#tv{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:start;overflow-y:auto;overscroll-behavior:contain}#tvBoard{max-height:52svh;width:auto;max-width:100%}.tvside{align-self:start}.tvcode{position:static;justify-self:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){@starting-style{.tvwin>div{transform:none}}.tvq p{transition:opacity 120ms}}
 #flash{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0}
-#flash.on{animation:fl .6s}
-@keyframes fl{20%{opacity:.55}}
-.hex.pick polygon{fill:var(--gold)}
-.hex.pop{animation:pop .5s}
-@keyframes pop{40%{transform:scale(1.18)}}
-aside{display:grid;gap:14px}
-.team{border-radius:18px;padding:14px 16px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+#flash.on{animation:fl 500ms var(--ease-out)}
+@keyframes fl{50%{opacity:.35}}
+.hex.pick polygon{stroke:var(--gold);stroke-width:8;animation:breathe 1.6s ease-in-out 3}
+@keyframes breathe{50%{stroke-opacity:.45}}
+.hex.pop{animation:pop 420ms var(--ease-spring)}
+@keyframes pop{50%{transform:scale(1.12)}}
+aside{display:grid;gap:var(--s4)}
+.team{border-radius:var(--r-lg);padding:var(--s4) var(--s5);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:center}
 .team.g{background:var(--g)}.team.r{background:var(--r)}
-.team input{background:transparent;border:0;border-bottom:2px dashed #ffffff80;color:#fff;font-weight:800;font-size:20px;padding:2px 0;width:100%}
-.team .pts{font:700 44px/1 "Reem Kufi",sans-serif;grid-row:span 2}
-.team small{font-size:14px;opacity:.92}
-.ppl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.ppl span{background:#ffffff26;border-radius:999px;padding:2px 10px;font-weight:700;animation:pin .4s}
-@keyframes pin{from{transform:scale(.4);opacity:0}}
+.team input{background:transparent;border:0;border-bottom:2px dashed rgb(255 255 255/.45);border-radius:0;color:#fff;font:700 20px/1.3 var(--font-display);padding:2px 0;width:100%;min-height:40px}
+.team input:focus{outline:none;border-bottom-color:var(--gold)}
+.team .pts{font:700 44px/1 var(--font-display);grid-row:span 2;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.team small{font-size:14px}
+.team small.dir{display:inline-flex;align-items:center;gap:var(--s2)}
+.rset{display:grid;gap:var(--s2)}
+.rset .turn{font:700 20px/1.3 var(--font-display);margin:0 0 var(--s1)}
+.rset .net{margin:0 0 var(--s2);min-height:1.6em}
+.rset label{margin:0;min-height:44px;background:var(--night-3);border-radius:var(--r-sm);padding:var(--s1) var(--s1) var(--s1) var(--s3);font-size:16px;font-weight:700}
+.rset label select{border-color:transparent;background:var(--night-2);min-width:8.5em}
+.ppl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
-select{min-height:44px;font-size:16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:4px 8px}
-.turn{font-weight:800;font-size:18px;margin:0}
+.turn{font-weight:800;font-size:18px;margin:0;transition:color 180ms}
 /* ردهة الغرفة */
-.lobby{max-width:1100px;margin:0 auto;padding:18px max(4vw,16px) 30px;display:grid;gap:18px}
-.bigcode{background:var(--frame);color:#f4e7cf;border-radius:26px;padding:clamp(18px,4vw,34px);display:grid;gap:10px;text-align:center}
-.bigcode b{font:700 clamp(64px,14vw,130px)/1 "Reem Kufi";letter-spacing:.18em;direction:ltr;color:var(--gold)}
-.bigcode a{color:#f4e7cf;word-break:break-all}
-.teams2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
-.teams2 .team{min-height:150px;align-content:start}
+.lobby{max-width:1100px;margin:0 auto;padding:var(--s5,24px) max(4vw,16px) 0;display:grid;gap:var(--s5,24px)}
+.bigcode{position:relative;isolation:isolate;overflow:hidden;background:var(--night-2,#161b45);color:var(--ink,#f3ead6);border-radius:var(--r-xl,28px);padding:clamp(20px,4vw,36px);display:grid;gap:var(--s3,12px);justify-items:center;text-align:center;box-shadow:var(--shadow-1,0 8px 24px rgb(0 0 0/.35))}
+.bigcode::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 70% at 50% 38%,rgb(var(--lantern,255 207 122)/.16),transparent 70%)}
+.bigcode .lbl{font-weight:700;color:var(--ink-soft,#b9b3d6)}
+.bigcode b{font:700 clamp(64px,14vw,130px)/1 var(--font-display,"Reem Kufi",Tajawal,sans-serif);letter-spacing:.18em;padding-left:.18em;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;color:var(--gold,#e8b04a)}
+.bigcode .lnk{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;max-width:100%;color:var(--ink-soft,#b9b3d6)}
+.bigcode .lnk a{color:var(--ink,#f3ead6);overflow-wrap:anywhere;unicode-bidi:isolate;text-decoration:underline dotted;text-underline-offset:4px;cursor:copy}
+.bigcode .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3,12px);width:100%}
+.bigcode .acts .btn{flex:0 1 260px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.bigcode .hint2{margin:0;max-width:60ch;font-size:14px;color:var(--ink-soft,#b9b3d6)}
+.bigcode .net{margin:0;min-height:1.6em;color:var(--ink-soft,#b9b3d6)}
+.teams2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--s5,24px)}
+.teams2 .team{min-height:160px;align-content:start;border-radius:var(--r-lg,20px);padding:var(--s4,16px) var(--s5,24px);gap:var(--s1,4px) var(--s3,12px)}
+.teams2 .tn{font:700 25px/1.2 var(--font-display,"Reem Kufi",Tajawal,sans-serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.teams2 .pts{font:700 44px/1 var(--font-display,"Reem Kufi",Tajawal,sans-serif);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.teams2 small{opacity:1;min-height:1.5em}
+.team.g small{color:var(--g-on,#eefaf3)}.team.r small{color:var(--r-on,#fff0ed)}
+/* شرائح اللاعبين: تُحدَّث حسب uid بدون إعادة بناء (المطوّر 4) */
+.pc{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:36px;padding-inline:12px 0;border-radius:var(--r-pill,999px);background:rgb(255 255 255/.16);color:#fff;font-weight:700;transition:opacity .24s cubic-bezier(.23,1,.32,1),transform .24s cubic-bezier(.23,1,.32,1)}
+.pc.in{transition-delay:calc(var(--i,0)*40ms)}
+@starting-style{.pc{opacity:0;transform:scale(.95)}}
+.pc .pn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:14em}
+.pc .dot{flex:none;width:10px;height:10px;border-radius:50%;background:currentColor;box-shadow:inset 0 0 0 2px currentColor;transition:background-color .24s}
+.pc.off{opacity:1;background:transparent;box-shadow:inset 0 0 0 2px rgb(255 255 255/.55)}.pc.off .dot{background:transparent}
+.pc .kx{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-block:-4px;margin-inline-start:-6px;padding:0;border:0;border-radius:50%;background:none;color:inherit;opacity:.85;cursor:pointer;touch-action:manipulation}
+.pc .kx svg{width:16px;height:16px;pointer-events:none}
+.pc .kx:focus-visible{outline:3px solid var(--gold,#e8b04a);outline-offset:-6px;opacity:1}
+@media(hover:hover) and (pointer:fine){.pc .kx:hover{opacity:1;background:rgb(255 255 255/.14)}}
+.pempty{margin:0;width:100%;padding:var(--s4,16px) var(--s3,12px);border:2px dashed rgb(255 255 255/.35);border-radius:var(--r-md,14px);text-align:center;font-weight:700}
+.team.g .pempty{color:var(--g-on,#eefaf3)}.team.r .pempty{color:var(--r-on,#fff0ed)}
+.lbstart{position:sticky;bottom:0;z-index:4;display:grid;justify-items:center;gap:var(--s1,4px);padding:var(--s3,12px) 0 calc(var(--s4,16px) + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 72%,transparent)}
+.bigcode .btn.ghost{background:transparent;color:inherit;border-color:rgb(255 255 255/.28)}
+@media(hover:hover) and (pointer:fine){.bigcode .btn.ghost:hover{background:rgb(255 255 255/.08)}}
+#startGame{width:min(520px,100%);min-height:64px;font-size:24px}
+#startGame:disabled{background:var(--night-3,#20265a);border-color:var(--hairline,#2e3470);color:var(--ink-soft,#b9b3d6);opacity:1;cursor:not-allowed}
+#startWhy{margin:0;min-height:1.6em;font-size:15px;font-weight:700;color:var(--ink-soft,var(--soft))}
 /* نافذة السؤال */
-dialog{border:0;border-radius:24px;padding:0;width:min(620px,95vw);background:var(--panel);color:var(--ink);box-shadow:0 30px 80px #0008}
-dialog::backdrop{background:#1b130bcc}
-.dh{display:flex;align-items:center;gap:16px;padding:18px 20px;background:var(--frame);color:#f4e7cf}
-.big{width:84px;height:84px;flex:none;display:grid;place-items:center;background:var(--gold);color:var(--cellInk);font:800 52px/1 Tajawal,sans-serif;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.clock{margin-inline-start:auto;font:700 40px/1 "Reem Kufi",sans-serif;min-width:2.2em;text-align:center}
-.clock.low{color:#ff8a7a}
-.db{padding:18px 20px;display:grid;gap:14px}
-.q{font-size:23px;font-weight:700;line-height:1.45;margin:0}
-.ans{font-size:20px;background:var(--bg);border-radius:12px;padding:10px 14px;margin:0}
-.bz{border-radius:18px;padding:14px 16px;background:var(--bg);display:grid;gap:10px}
-.bz .who{font:700 clamp(20px,6vw,26px)/1.2 "Reem Kufi",sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.ring{margin-inline-start:auto;width:72px;height:72px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 26px "Reem Kufi";background:conic-gradient(#fff var(--p,100%),#ffffff33 0)}
-.ring i{font-style:normal;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--rc,var(--frame));color:#fff}
+.tbar{height:8px;border-radius:var(--r-pill);background:rgb(255 255 255/.18);overflow:hidden}
+.tbar>i{display:block;height:100%;background:currentColor;border-radius:inherit;transform:scaleX(var(--p,1));transform-origin:right;transition:transform 1s linear}
+.tbar.jump>i{transition:none}
+#dlg{border:0;border-radius:var(--r-lg);padding:0;width:min(620px,95vw);max-height:calc(100dvh - 24px);background:var(--night-2);color:var(--ink);box-shadow:var(--shadow-2);overflow:hidden;
+ opacity:0;transform:scale(.96);transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out),overlay 180ms allow-discrete,display 180ms allow-discrete}
+#dlg[open]{display:flex;flex-direction:column;opacity:1;transform:none;transition-duration:320ms}
+@starting-style{#dlg[open]{opacity:0;transform:scale(.96)}}
+#dlg::backdrop{background:rgb(9 12 34/.82);opacity:0;transition:opacity 180ms,overlay 180ms allow-discrete,display 180ms allow-discrete}
+#dlg[open]::backdrop{opacity:1;transition-duration:320ms}
+@starting-style{#dlg[open]::backdrop{opacity:0}}
+.dh{display:flex;align-items:center;gap:var(--s4);padding:var(--s4) var(--s5);background:var(--night-0);color:var(--ink);flex:none}
+.dh .big{width:72px;height:80px;flex:none;display:grid;place-items:center;background:var(--gold);color:var(--on-gold);font:800 46px/1 Tajawal,sans-serif;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.dtt{min-width:0;flex:1 1 auto}
+.dk{font-size:14px;color:var(--ink-soft);white-space:nowrap}
+#dTeam{font:700 20px/1.3 var(--font-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{margin-inline-start:auto;font:700 40px/1 var(--font-display);min-width:2.4em;text-align:center;color:var(--gold);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;transition:color 180ms}
+.clock:empty{min-width:0}
+.clock.low{color:var(--alarm)}
+.xbtn{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-pill);border:0;background:transparent;color:var(--ink-soft);cursor:pointer;transition:background-color 180ms,color 180ms,transform 160ms var(--ease-out)}
+.xbtn:active{transform:scale(.94)}
+@media(hover:hover) and (pointer:fine){.xbtn:hover{background:var(--night-3);color:var(--ink)}}
+.dbar{flex:none;border-radius:0;height:6px;background:var(--night-0);color:var(--gold)}
+.dbar>i{border-radius:0}
+.dbar.g{color:var(--g-tint)}.dbar.r{color:var(--r-tint)}.dbar.low{color:var(--alarm)}.dbar.off>i{transform:scaleX(0)}
+.db{padding:var(--s5);display:grid;gap:var(--s4);overflow-y:auto;overscroll-behavior:contain}
+.q{font-size:23px;font-weight:700;line-height:1.55;margin:0;max-width:65ch;text-wrap:pretty}
+.answ{display:grid;gap:var(--s2);justify-items:start}
+.hold{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+.hold[aria-pressed=true]{background:var(--night-3);color:var(--ink)}
+.holdwhy{font-size:14px;color:var(--ink-faint)}
+.answ:has(.ans:not([hidden])) .holdwhy{display:none}
+.ans{justify-self:stretch;font:700 22px/1.5 var(--font-body);background:var(--cell);color:var(--cell-ink);border-radius:var(--r-md);padding:var(--s3) var(--s4);margin:0}
+.ans::before{content:"للمقدّم فقط";display:flex;align-items:center;gap:var(--s2);font:700 13px/1.4 var(--font-body);color:#6b5226;margin-bottom:var(--s1);padding-inline-start:24px;
+ background:no-repeat right center/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b5226' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.9 4.2A10 10 0 0 1 12 4c7 0 10 8 10 8a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18M9.9 9.9a3 3 0 0 0 4.2 4.2'/%3E%3C/svg%3E")}
+.bz{border-radius:var(--r-lg);padding:var(--s4);background:var(--night-3);display:grid;gap:var(--s3);transition:background-color 240ms,color 240ms}
+.bz .who{font:700 clamp(22px,5vw,29px)/1.3 var(--font-display);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);min-height:72px}
+.ring{margin-inline-start:auto;width:72px;height:72px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 24px/1 var(--font-display);background:conic-gradient(#fff var(--p,100%),rgb(255 255 255/.22) 0);font-variant-numeric:tabular-nums}
+.ring i{font-style:normal;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--rc,var(--night-0));color:#fff;direction:ltr;unicode-bidi:isolate}
 .bz.g{background:var(--g);color:#fff;--rc:var(--gD)}.bz.r{background:var(--r);color:#fff;--rc:var(--rD)}
-.bz.hot{animation:hot .6s}
-@keyframes hot{30%{transform:scale(1.05)}}
-.bz .ql{font-size:15px;opacity:.92}
-.banner{position:fixed;inset:0;display:none;place-items:center;background:#1b130bd9;z-index:5;padding:16px}
+.bz.hot{animation:hot 360ms var(--ease-spring)}
+@keyframes hot{from{transform:translateY(8px) scale(.97)}}
+.bz .ql{font-size:15px;min-height:1.5em}
+.bz.g .ql{color:var(--g-on)}.bz.r .ql{color:var(--r-on)}.bz:not(.g):not(.r) .ql{color:var(--ink-soft)}
+.bz .tbar{color:#fff}
+.judge{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--s3)}
+.judge .btn{min-height:56px;font-size:20px;border:2px solid rgb(255 255 255/.55)}
+.judge[hidden]{display:none}
+.give{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.give .btn{min-height:48px;font-size:16px;overflow-wrap:anywhere}
+.more .btn{flex:1 1 140px;min-height:44px;font-size:16px}
+@media(max-width:420px){.dh{padding:var(--s3) var(--s4);gap:var(--s3)}.dh .big{width:58px;height:64px;font-size:38px}.clock{font-size:34px}.db{padding:var(--s4)}.q{font-size:21px}.judge .btn{font-size:17px;padding-inline:var(--s2)}}
+.banner{position:fixed;inset:0;display:none;place-items:center;background:rgb(9 12 34/.86);z-index:5;padding:var(--s4)}
 .banner.on{display:grid}
-.banner>div{background:var(--panel);border-radius:26px;padding:28px;text-align:center;max-width:460px;width:100%;animation:pin .5s}
-.banner h2{font:700 clamp(32px,6vw,48px)/1.1 "Reem Kufi",sans-serif;margin:0 0 8px}
+.banner>div{background:var(--night-2);border-radius:var(--r-xl);padding:var(--s6) var(--s5);text-align:center;max-width:500px;width:100%;box-shadow:var(--shadow-2);transition:opacity 420ms var(--ease-out),transform 420ms var(--ease-spring)}
+@starting-style{.banner.on>div{opacity:0;transform:scale(.95)}}
+.banner h2{font:700 clamp(36px,7vw,56px)/1.1 var(--font-display);margin:0 0 var(--s3);text-wrap:balance}
+.banner p{font-size:20px;margin:0 0 var(--s5);color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.banner .row{justify-content:center}
+@media(prefers-reduced-motion:reduce){@starting-style{#dlg[open]{transform:none}.banner.on>div{transform:none}}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
-footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 20px}
+footer{text-align:center;color:var(--ink-faint);font-size:14px;padding:0 16px calc(20px + env(safe-area-inset-bottom))}
 /* المشارك */
-.pwrap{display:grid;place-items:center;padding:20px 16px 28px;min-height:calc(100% - 14px)}
-.pbox{width:min(440px,100%);display:grid;gap:16px;text-align:center}
-.me{font:700 24px "Reem Kufi",sans-serif;margin:0}
-.buzz{width:min(72vw,300px,38svh);aspect-ratio:1;border-radius:50%;border:0;margin:0 auto;cursor:pointer;color:#fff;font:800 clamp(30px,9vw,44px) "Reem Kufi",sans-serif;
- background:radial-gradient(circle at 50% 32%,#ffffff55,transparent 55%),var(--tc,var(--g));box-shadow:0 14px 0 var(--td,var(--gD)),0 24px 40px #0005;touch-action:manipulation;user-select:none}
-.buzz:active:not(:disabled){transform:translateY(10px);box-shadow:0 4px 0 var(--td,var(--gD))}
-.buzz:disabled{filter:grayscale(.85);opacity:.5;cursor:default}
-.buzz.live{animation:pulse 1.2s infinite}
-@keyframes pulse{50%{box-shadow:0 14px 0 var(--td),0 0 0 18px #e0a93e55}}
-.pst{font-size:22px;font-weight:800;min-height:2.6em;margin:0}
-.pst b{display:block;font:700 56px/1 "Reem Kufi",sans-serif}
-.score{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.score span{padding:6px 14px;border-radius:999px;color:#fff;font-weight:800}
-#pv{min-height:calc(100% - 14px)}
-.pbody.g{background:linear-gradient(var(--bg),color-mix(in srgb,var(--g) 22%,var(--bg)))}
-.pbody.r{background:linear-gradient(var(--bg),color-mix(in srgb,var(--r) 22%,var(--bg)))}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* شاشة اللاعب (المطوّر 7): كل شي يركب في شاشة 360×640 بدون تمرير، والجرس تحت قريب من الإبهام */
+#pv{--tc:var(--g);--td:var(--gD);--tt:var(--g-tint);min-height:100dvh;overscroll-behavior:none;
+ background:linear-gradient(180deg,var(--night-1) 0%,color-mix(in srgb,var(--tc) 28%,var(--night-1)) 100%)}
+#pv.g{--tc:var(--g);--td:var(--gD);--tt:var(--g-tint)}
+#pv.r{--tc:var(--r);--td:var(--rD);--tt:var(--r-tint)}
+.pwrap{min-height:100dvh;display:flex;flex-direction:column;align-items:center;
+ padding:calc(8px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+ background:var(--stars);background-size:100% 40%;background-repeat:no-repeat}
+.pbox{flex:1;width:min(440px,100%);display:flex;flex-direction:column;gap:var(--s2);text-align:center}
+.ptop{display:flex;align-items:center;gap:var(--s2);min-height:40px}
+.me{flex:1;font:700 25px/1.2 var(--font-display);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70vw;text-align:start}
+.pnet{flex:none;display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;min-width:9em;margin:0;font:700 14px var(--font-body);color:var(--tt);transition:color 180ms}
+.pnet i{flex:none;width:9px;height:9px;border-radius:50%;background:currentColor}
+.pnet.off{color:var(--gold)}
+.pnet.off i{width:13px;height:13px;background:none;border:2px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:32px}
+.tpill{flex:0 1 auto;min-width:0;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 12px;border-radius:var(--r-pill);background:var(--tc);color:#fff;font:700 14px/1.6 var(--font-body);transition:background-color 240ms}
+.score{min-width:0;flex:1 1 auto;display:flex;justify-content:flex-end;gap:6px;flex-wrap:nowrap}
+.score span{direction:rtl;unicode-bidi:normal;display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:var(--r-pill);color:#fff;font:700 14px/1.6 var(--font-body);max-width:32vw}
+.score span.g{background:var(--g)}.score span.r{background:var(--r)}
+.score em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.score b{flex:none;font:700 17px/1 var(--font-display);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.pbw{flex:1 1 0;min-height:64px;max-height:min(260px,30svh);display:grid;place-items:center}
+#pBoard{display:block;height:100%;width:auto;max-width:100%;background:var(--night-0);border-radius:var(--r-md);padding:4px;box-shadow:var(--tray-rim)}
+#pBoard polygon{stroke:var(--night-0);stroke-width:5}
+#pBoard .pk{stroke:var(--gold);stroke-width:9;animation:breathe 1.6s ease-in-out 3}
+#pBoard text{font:800 40px Tajawal,sans-serif;dominant-baseline:central;text-anchor:middle}
+.pstw{display:grid;gap:6px}
+.pst{font:800 20px/1.3 var(--font-body);min-height:3.6em;margin:0;display:grid;align-content:center;justify-items:center;text-align:center;text-wrap:balance}
+.pst b{display:block;margin-top:2px;font:700 48px/1 var(--font-display);color:var(--gold)}
+.pst.mine{color:var(--gold)}
+#pBar{color:var(--bc,var(--tt));height:6px}
+#pBar.off{visibility:hidden}
+/* الجرس: فانوس بحلقة نحاس وقاعدة تنضغط */
+.bwrap{position:relative;margin-top:auto;display:grid;justify-items:center;gap:var(--s2);padding-top:var(--s2)}
+.bwrap::before{content:"";position:absolute;left:50%;top:calc(var(--s2) + min(36vw,150px,17svh));width:calc(min(72vw,300px,34svh) * 1.44);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+ background:radial-gradient(closest-side,rgb(var(--lantern)/.38),rgb(var(--lantern)/.12) 60%,transparent);opacity:0;transition:opacity 240ms var(--ease-out);pointer-events:none}
+.bwrap.live::before{opacity:1;animation:lantern 1.6s ease-in-out infinite;will-change:opacity}
+.bwrap.mine::before{opacity:1}
+@keyframes lantern{50%{opacity:.55}}
+.buzz{position:relative;width:min(72vw,300px,34svh);aspect-ratio:1;border-radius:50%;border:6px solid transparent;margin:0 auto 12px;padding:0;cursor:pointer;color:#fff;
+ display:grid;place-items:center;align-content:center;gap:4px;font:700 clamp(30px,9vw,44px)/1.1 var(--font-display);
+ background:radial-gradient(circle at 50% 26%,rgb(255 255 255/.28),transparent 58%) padding-box,linear-gradient(var(--tc),var(--tc)) padding-box,
+  conic-gradient(from 200deg,#f6d38a,var(--gold-deep),var(--gold),#f6d38a,var(--gold-deep),var(--gold),#f6d38a) border-box;
+ box-shadow:0 12px 0 var(--td),0 24px 40px rgb(0 0 0/.45);
+ transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out),filter 180ms,color 180ms}
+.buzz .bl{display:block}
+.buzz .lk{display:none;width:30%;height:auto}
+.buzz:active:not(:disabled),.buzz.pressed,.buzz.sent{transform:translateY(6px) scale(.95);box-shadow:0 4px 0 var(--td),0 10px 20px rgb(0 0 0/.4)}
+.buzz:disabled{cursor:default;color:var(--ink-soft);filter:saturate(.15) brightness(.75);
+ background:radial-gradient(circle at 50% 26%,rgb(255 255 255/.12),transparent 58%) padding-box,linear-gradient(var(--night-3),var(--night-3)) padding-box,
+  conic-gradient(from 200deg,#f6d38a,var(--gold-deep),var(--gold),#f6d38a,var(--gold-deep),var(--gold),#f6d38a) border-box;
+ box-shadow:0 12px 0 var(--night-0),0 24px 40px rgb(0 0 0/.45)}
+.buzz:disabled .lk{display:block}
+.buzz.mine:disabled,.buzz.sent:disabled{filter:none;color:#fff;
+ background:radial-gradient(circle at 50% 26%,rgb(255 255 255/.28),transparent 58%) padding-box,linear-gradient(var(--tc),var(--tc)) padding-box,
+  conic-gradient(from 200deg,#f6d38a,var(--gold-deep),var(--gold),#f6d38a,var(--gold-deep),var(--gold),#f6d38a) border-box}
+.buzz.mine:disabled{box-shadow:0 12px 0 var(--td),0 24px 40px rgb(0 0 0/.45)}
+.buzz.mine .lk,.buzz.sent .lk{display:none}
+.buzz.sent .bl{color:var(--gold-hi)}
+.lockwhy{margin:0;min-height:2.7em;font:500 15px/1.35 var(--font-body);color:var(--ink-soft);max-width:34ch;text-wrap:balance}
+.pbox #leave{align-self:center;font-size:14px;min-height:44px}
+/* حالات الدخول والطرد: بطاقة وسط الشاشة بدل الجرس */
+.pbox.solo{justify-content:center}
+.pbox.solo .prow,.pbox.solo .pbw,.pbox.solo .bwrap,.pbox.solo #pBar{display:none}
+.pbox.solo .pstw{margin-block:auto 0}
+.pbox.solo .pst{background:var(--night-2);border-radius:var(--r-lg);padding:var(--s6) var(--s5);box-shadow:var(--shadow-1);font-size:22px;min-height:0}
+.pbox.solo .pst.spin::before{content:"";display:block;justify-self:center;width:44px;height:44px;margin-bottom:var(--s4);border-radius:50%;border:3px solid rgb(var(--lantern)/.22);border-top-color:var(--gold);animation:spin .9s linear infinite}
+.pbox.solo #leave{margin-top:auto}
+@media(max-height:620px){.pst{font-size:18px;min-height:3.4em}.pst b{font-size:40px}.pbw{min-height:48px}}
+@media(max-height:520px){.pbw{display:none}}
+/* جوال بالعرض: اللوحة والحالة يسار، والجرس يمين، وكل شي داخل الشاشة بدون تمرير */
+@media(orientation:landscape) and (max-height:520px){
+ .pbox:not(.solo){width:min(900px,100%);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:var(--s4);row-gap:var(--s1);align-content:start}
+ .pbox:not(.solo)>*{grid-column:1}
+ .pbox:not(.solo) .pbw{display:grid;max-height:none;min-height:0}
+ .pbox:not(.solo) #pBoard{width:100%;height:auto;max-height:calc(100svh - 180px)}
+ .pbox:not(.solo) .bwrap{grid-column:2;grid-row:1/4;margin-top:0;align-self:center;padding-top:0}
+ .pbox:not(.solo) #leave{grid-column:2;grid-row:4;align-self:end}
+ .pbox:not(.solo) .buzz{width:min(56svh,240px);margin-bottom:8px}
+ .pbox:not(.solo) .lockwhy{min-height:0}
+ .pst{min-height:0}}
+/* الشاشات القصيرة عند المقدّم: اللوحة تاخذ المساحة الباقية بدون تمرير */
+@media(max-height:800px) and (min-width:861px){main{padding-block:var(--s4)}#svg{max-height:calc(100svh - 150px)}}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.rgw{margin-inline-start:auto;display:contents}
+@media(prefers-reduced-motion:reduce){.buzz:active:not(:disabled),.buzz.pressed,.buzz.sent{transform:none}}
+.kx{background:none;border:0;color:inherit;font:700 18px/1 sans-serif;min-width:32px;min-height:32px;margin-inline-start:4px;padding:0;cursor:pointer;opacity:.8}
+#jNote.err{color:var(--r-tint,#ff9b8f)}#jNote.ok{color:var(--g-tint,#7fe0a8)}
+/* حالات الدخول (المطوّر 2): شريط تقدّم، زر مشغول، تلميح، إعادة محاولة، توست */
+#jNote,#pNote{min-height:1.6em;margin:0}
+.progress{height:2px;border-radius:999px;background:rgb(232 176 74/.18);overflow:hidden;position:relative}
+.progress>i{position:absolute;inset:0;background:var(--gold,#e8b04a);transform:scaleX(var(--p,0));transform-origin:right;transition:transform .24s cubic-bezier(.23,1,.32,1)}
+.progress.ind>i{transform:none;width:40%;inset-inline-start:auto;animation:prog 1.1s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes prog{from{transform:translateX(110%)}to{transform:translateX(-260%)}}
+[aria-busy=true]{pointer-events:none}
+[aria-busy=true]::before{content:"";display:inline-block;width:18px;height:18px;margin-inline-end:8px;vertical-align:-3px;border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.jhint{margin:0;font-size:14px;color:var(--soft)}
+.jretry{min-height:44px}
+.toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));margin-inline:auto;width:max-content;max-width:calc(100% - 32px);z-index:20;background:var(--night-3,#20265a);color:var(--ink,#f3ead6);border-radius:14px;padding:12px 18px;font-weight:700;box-shadow:0 24px 48px rgb(0 0 0/.45);transition:opacity .4s cubic-bezier(.23,1,.32,1),transform .4s cubic-bezier(.23,1,.32,1)}
+@starting-style{.toast{opacity:0;transform:translateY(12px)}}
+.toast.out{opacity:0;transform:translateY(12px);transition-duration:.18s}
+/* الهوية ومنع التكرار: قائمة اللاعب، بوابة الدخول، أزرار حالات اللاعب */
+.pmenu{position:fixed;z-index:30;display:grid;gap:4px;min-width:200px;padding:8px;background:var(--night-3,#20265a);border-radius:14px;box-shadow:0 24px 48px rgb(0 0 0/.45)}
+.pmenu b{padding:4px 8px 6px;font-size:16px}
+.pmenu button{min-height:44px;text-align:start;padding:0 12px;border:0;border-radius:10px;background:transparent;color:inherit;font:700 16px var(--font-body,Tajawal,sans-serif);cursor:pointer}
+.pmenu button.dz{color:var(--alarm,#ff8a7a)}
+@media(hover:hover) and (pointer:fine){.pmenu button:hover{background:rgb(255 255 255/.08)}}
+.gate{display:grid;gap:10px}
+.gate .tg{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.gate .tg input{width:22px;height:22px;accent-color:var(--gold,#e8b04a)}
+.gate .hint{margin:0;font-size:14px;color:var(--soft)}
+.pendl{display:grid;gap:8px}.pendl:empty{display:none}
+.pendl>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:var(--night-3,#20265a)}
+.pendl>div span{flex:1 1 160px;font-weight:700}
+.pendl .btn{min-height:44px;flex:0 0 auto}
+.gate details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.pact{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.pact .btn{flex:1 1 160px}
+@media(prefers-reduced-motion:reduce){.progress.ind>i{animation:none;width:100%;opacity:.6}}
+/* تقليل الحركة: الحالات النهائية تطلع فورًا، والانتقالات بس شفافية ولون بـ 120ms، والمؤشرات الدوّارة تبقى */
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition-property:opacity,color,background-color!important;transition-duration:120ms!important;transition-delay:0s!important;transition-timing-function:ease!important}
+ .hex,.th,.hex polygon,.th polygon,#pBoard .pk,.bz,.bwrap::before,.float span,#flash{animation:none!important}
+ .float,#flash,#fx{display:none!important}
+ .tbar>i,.progress>i{transition:none!important}
+ .btn:active,.tile:active,.chip:active,.xbtn:active,.buzz:active{transform:none!important}
+}
+/* تلميع نهائي (المطوّر 10): زر ذهبي واحد بكل شاشة، شاشات 4K، تباين، حركة الصفحة */
+#hv:has(#lobby:not([hidden])) :is(#undo,#shuffle){display:none}
+.lobby:has(#startGame:not(:disabled)) #copy{background:var(--night-3);border-color:var(--hairline);color:var(--ink);min-height:48px;font-size:18px}
+.tvcode b{font-variant-numeric:tabular-nums}
+.banner:focus-visible,.banner>div:focus-visible{outline:none}
+@media(min-width:2200px) and (min-aspect-ratio:1/1){
+ #tv{gap:2vw;padding:2vw}
+ .tvsc span{font-size:1.3vw}.tvsc b{font-size:3.4vw}
+ .tvq .big{width:5vw;font-size:3vw}
+ .tvq p{font-size:1.9vw}
+ .tvwho{font-size:1.9vw}
+ .tvst b{font-size:5.6vw}
+ .tvst .tbar{height:12px}
+ .tvwin small{font-size:1.6vw}.tvwin strong{font-size:5vw}.tvwin p{font-size:1.4vw}
+ .tvcode{font-size:1.1vw}.tvcode b{font-size:2vw}}
+@media(max-width:360px){.how li{grid-template-columns:40px minmax(0,1fr);gap:var(--s1) var(--s3)}.tacts .btn{padding-inline:var(--s2)}}
 </style>
 </head>
 <body>
-<div class="sadu"></div>
-<canvas id="fx"></canvas><div id="flash"></div>
+<canvas id="fx" aria-hidden="true"></canvas><div id="flash" aria-hidden="true"></div>
 
 <!-- البداية -->
 <section id="home">
  <div class="hero">
-  <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-   <defs><radialGradient id="sun"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f4a640"/></radialGradient></defs>
-   <circle cx="260" cy="170" r="88" fill="url(#sun)"/>
-   <path d="M0 210 Q200 140 420 190 T860 170 T1200 180 V300 H0Z" fill="#c9733a"/>
-   <g fill="#3b1d12">
+  <svg class="dunes" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <path d="M392 108a40 40 0 1 0 34 62a32 32 0 1 1 -34 -62z" fill="#f0bd5c" opacity=".9"/>
+   <path d="M0 210 Q200 150 420 196 T860 176 T1200 186 V300 H0Z" fill="#121640"/>
+   <g fill="#090c22">
     <path d="M905 205 q4-70 -6-120 l8 0 q8 50 6 120z"/>
     <path d="M902 92 q-50-10 -78 22 q40-12 74-8 q-40 6 -62 40 q42-30 70-36 q-10 30 -6 54 q12-30 10-60 q30 10 50 40 q-6-36 -40-52 q40 0 66 20 q-24-34 -74-30 q30-20 70-14 q-40-24 -80 4z"/>
     <path d="M1015 215 q3-50 -5-86 l7 0 q6 36 5 86z"/>
     <path d="M1012 132 q-36-8 -56 16 q30-8 54-6 q-28 4 -44 28 q30-22 50-26 q24 6 38 28 q-4-26 -28-36 q28 0 46 14 q-18-24 -54-20 q22-14 50-10 q-30-18 -56 12z"/>
    </g>
-   <path d="M0 240 Q300 190 600 235 T1200 225 V300 H0Z" fill="#8a3f22"/>
-   <path d="M0 270 Q260 240 560 268 T1200 262 V300 H0Z" fill="var(--bg)"/>
+   <path d="M0 244 Q300 198 600 240 T1200 230 V300 H0Z" fill="#090c22"/>
+   <path d="M0 274 Q260 248 560 272 T1200 266 V300 H0Z" fill="#0e1230"/>
   </svg>
   <div class="float" aria-hidden="true">
-   <span style="top:16%;left:8%">ح</span><span style="top:46%;left:20%;animation-delay:-2s">ر</span><span style="top:12%;left:36%;animation-delay:-1s">و</span><span style="top:30%;left:52%;animation-delay:-3s">ف</span>
+   <span style="top:14%;left:7%">ح</span><span style="top:44%;left:16%;animation-delay:-2s">ر</span><span style="top:10%;left:27%;animation-delay:-5s">و</span><span style="top:36%;left:33%;animation-delay:-3s">ف</span>
   </div>
   <div class="in">
+   <p class="kick"><i aria-hidden="true"></i>لعبة حروف جماعية</p>
    <h1>لعبة المؤسس</h1>
-   <p>فريقين، لوحة حروف، وجرس في جوال كل لاعب. أسرع يد تجاوب، وأذكى فريق يوصل طريقه أول.</p>
+   <p>فريقين ولوحة حروف، وكل لاعب جرسه في جواله. أسرع يد تجاوب، وأذكى فريق يوصل طريقه أول.</p>
   </div>
  </div>
+ <div class="sadu"></div>
  <div class="start">
-  <form class="card" id="join">
+  <form class="card" id="join" novalidate>
    <h2>ادخل اللعبة</h2>
-   <input class="fld code" id="jCode" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="رمز الغرفة" autocomplete="off">
-   <input class="fld" id="pName" maxlength="20" placeholder="اسمك" aria-label="اسمك" autocomplete="nickname">
-   <div class="pick2"><button type="button" class="btn g" id="pkG" aria-pressed="false">الأخضر</button><button type="button" class="btn r" id="pkR" aria-pressed="false">الأحمر</button></div>
-   <button class="btn gold" type="submit" style="min-height:56px;font-size:21px">دخول</button>
-   <p class="net" id="jNote">اطلب رمز الغرفة من المقدّم.</p>
+   <p class="lead">اكتب رمز الغرفة اللي عند المقدّم، واسمك، واختر فريقك.</p>
+   <input class="fld code" id="jCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000" aria-label="رمز الغرفة" autocomplete="one-time-code" dir="ltr" enterkeyhint="next">
+   <input class="fld" id="pName" maxlength="16" placeholder="اسمك" aria-label="اسمك" autocomplete="off" autocapitalize="none" enterkeyhint="go">
+   <div class="pick2" role="group" aria-label="اختر فريقك">
+    <button type="button" class="tile g" id="pkG" aria-pressed="false"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span>الأخضر</span><small>يمين-يسار</small><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+    <button type="button" class="tile r" id="pkR" aria-pressed="false"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>الأحمر</span><small>فوق-تحت</small><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+   </div>
+   <div class="jme" id="jMe" hidden><p class="who"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="jMeTxt"></span></p><button class="btn gold" id="jBack" type="button">رجوع للعبة</button><button type="button" class="link" id="jNotMe">مو أنا؟ (المقدّم يقدر يشيلك)</button></div>
+   <button class="btn gold" id="jGo" type="submit">ادخل</button>
+   <div class="progress ind" id="jProg" hidden aria-hidden="true"><i></i></div>
+   <div class="jstat"><svg class="ai" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><p class="net" id="jNote" role="status" aria-live="polite">اطلب رمز الغرفة من المقدّم.</p><button type="button" class="btn ghost jretry" id="jRetry" hidden>جرّب مرة ثانية</button></div>
+   <p class="jhint" id="jHint" hidden>إذا طوّل، تأكد إن المقدّم فاتح الصفحة</p>
   </form>
   <div class="card" id="hostCard" hidden>
-   <h2>أنت المقدّم</h2>
-   <p style="margin:0">أنشئ غرفة جديدة، وأرسل للاعبين رابط الصفحة ورمز الغرفة. الأسئلة والأجوبة تظهر عندك أنت بس.</p>
-   <button class="btn solid" id="mkRoom" type="button" style="min-height:56px;font-size:21px">أنشئ غرفة</button>
-   <button class="btn gold" id="resume" type="button" hidden>كمّل اللعبة السابقة</button>
-   <button class="btn" id="solo" type="button">العب على شاشة وحدة بدون جوالات</button>
+   <h2>أنشئ غرفة</h2>
+   <p>أنت المقدّم؟ أنشئ غرفة وأرسل للاعبين الرابط والرمز. الأسئلة والأجوبة تطلع عندك أنت بس.</p>
+   <button class="btn gold" id="mkRoom" type="button">أنشئ غرفة</button>
+   <button class="btn ghost" id="resume" type="button" hidden>كمّل اللعبة السابقة</button>
+   <button class="link" id="solo" type="button">العب على شاشة وحدة بدون جوالات</button>
   </div>
  </div>
  <div class="how">
-  <div><i>1</i><b>المقدّم ينشئ غرفة</b><span>يطلع له رمز من 4 أرقام يرسله مع الرابط.</span></div>
-  <div><i>2</i><b>اللاعبون يدخلون</b><span>بالرمز والاسم، وكل واحد يختار فريقه.</span></div>
-  <div><i>3</i><b>أسرع جرس</b><span>أول من يضغط عنده 5 ثوانٍ يجاوب.</span></div>
-  <div><i>4</i><b>فرصة الخصم</b><span>إذا أخطأ أو خلص وقته، الفريق الثاني ياخذ دقيقتين كاملتين.</span></div>
+  <h2>كيف تلعب</h2>
+  <ol>
+   <li><i>1</i><b>المقدّم ينشئ غرفة</b><span>يطلع له رمز من 4 أرقام، يرسله للشباب مع الرابط.</span></li>
+   <li><i>2</i><b>كل لاعب يدخل من جواله</b><span>بالرمز واسمه، ويختار فريقه: الأخضر أو الأحمر.</span></li>
+   <li><i>3</i><b>أسرع جرس يجاوب</b><span>أول من يضغط عنده 5 ثوانٍ، وإذا غلط أو خلص وقته ياخذ الفريق الثاني فرصته كاملة.</span></li>
+  </ol>
  </div>
 </section>
 
 <!-- المشارك -->
 <section id="pv" class="pbody" hidden>
- <div class="pwrap"><div class="pbox">
-  <p class="me" id="meName"></p>
-  <div class="score" id="pScore"></div>
-  <svg id="pBoard" aria-label="لوحة الحروف" role="img"></svg>
-  <p class="pst" id="pst" aria-live="assertive">بانتظار المقدّم…</p>
-  <button class="buzz" id="buzz" type="button" disabled>اضغط</button>
+ <div class="pwrap"><div class="pbox solo" id="pBox">
+  <div class="ptop"><p class="me" id="meName"></p><p class="pnet off" id="pNet" role="status"><i aria-hidden="true"></i><span id="pNetT">يعيد الاتصال…</span></p></div>
+  <div class="prow"><span class="tpill" id="pTeam"></span><div class="score" id="pScore"></div></div>
+  <div class="pbw"><svg id="pBoard" aria-label="لوحة الحروف" role="img"></svg></div>
+  <div class="pstw">
+   <p class="pst spin" id="pst">بانتظار المقدّم…</p><p class="sr" id="pstSr" role="status" aria-live="polite"></p>
+   <div class="tbar off" id="pBar" aria-hidden="true"><i id="pBarI"></i></div>
+  </div>
+  <div class="progress ind" id="pProg" hidden aria-hidden="true"><i></i></div>
+  <p class="jhint" id="pHint" hidden>إذا طوّل، تأكد إن المقدّم فاتح الصفحة وإن الرمز صحيح</p>
+  <button type="button" class="btn ghost jretry" id="pRetry" hidden>جرّب مرة ثانية</button>
+  <div class="pact" id="pAct" hidden><button type="button" class="btn gold" id="pA1"></button><button type="button" class="btn ghost" id="pA2" hidden></button></div>
+  <div class="bwrap" id="bWrap">
+   <button class="buzz" id="buzz" type="button" disabled aria-describedby="lockWhy"><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="bl" id="buzzL">اضغط!</span></button>
+   <p class="lockwhy" id="lockWhy"></p>
+  </div>
   <button type="button" class="link" id="leave">خروج من الغرفة</button>
  </div></div>
 </section>
@@ -239,51 +576,64 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 20px}
 <section id="tv" hidden aria-label="شاشة العرض">
  <svg id="tvBoard" aria-label="لوحة الحروف" role="img"></svg>
  <div class="tvside">
-  <div class="tvsc" id="tvSc"></div>
-  <div class="tvq" id="tvQ" hidden><div class="big" id="tvL"></div><p id="tvQt"></p></div>
-  <div class="tvst" id="tvSt" aria-live="polite">بانتظار المقدّم…</div>
+  <div class="tvsc" id="tvSc"><div class="g"><span id="tvNg">الأخضر</span><b id="tvPg">0</b></div><div class="r"><span id="tvNr">الأحمر</span><b id="tvPr">0</b></div></div>
+  <div class="tvq" id="tvQ" hidden><div class="big" id="tvL" aria-hidden="true"></div><p id="tvQt"></p></div>
+  <div class="tvst" id="tvSt"><span class="tvwho" id="tvWho" aria-live="polite">بانتظار المقدّم…</span><b id="tvClk" hidden></b><div class="tbar" id="tvBar" hidden><i></i></div></div>
  </div>
- <div class="tvwin" id="tvWin" hidden></div>
+ <div class="tvwin" id="tvWin" role="status" aria-live="polite" hidden></div>
  <div class="tvcode" id="tvCode"></div>
 </section>
 
 <!-- المقدّم -->
 <div id="hv" hidden>
- <div class="top">
-  <h1 style="font-size:clamp(28px,4vw,40px)">لعبة المؤسس</h1>
-  <div class="row" style="flex:0 1 auto">
-   <button class="chip" id="codeChip" type="button" hidden>الغرفة <b id="codeTxt"></b></button>
-   <button class="btn" id="tvOpen2" type="button" hidden>شاشة العرض</button>
-   <button class="btn" id="undo" type="button">تراجع</button>
-   <button class="btn" id="shuffle" type="button">تبديل الحروف</button>
-   <button class="btn solid" id="newRound" type="button">جولة جديدة</button>
+ <header class="top">
+  <h1>لعبة المؤسس</h1>
+  <div class="tacts">
+   <button class="chip" id="codeChip" type="button" hidden title="اضغط تنسخ الرمز وترجع للردهة">الغرفة <b id="codeTxt"></b></button>
+   <button class="btn ghost" id="tvOpen2" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>شاشة العرض</button>
+   <button class="btn ghost" id="undo" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>تراجع</button>
+   <button class="btn ghost" id="shuffle" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>لخبط الحروف</button>
+   <button class="btn gold" id="newRound" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>جولة جديدة</button>
   </div>
- </div>
+ </header>
+ <div class="sadu"></div>
 
  <section class="lobby" id="lobby" hidden>
   <div class="bigcode">
-   <span style="font-size:18px">رمز الغرفة</span>
+   <span class="lbl">رمز الغرفة</span>
    <b id="lbCode"></b>
-   <span>أرسل للاعبين الرابط والرمز: <a id="lbLink" href="#"></a></span>
-   <div class="row" style="justify-content:center"><button class="btn gold" id="copy" type="button" style="flex:0 1 260px">نسخ الدعوة</button><button class="btn" id="tvOpen" type="button" style="flex:0 1 260px">افتح شاشة العرض</button></div>
-   <span style="font-size:15px">شاشة العرض للبث أو البروجكتر: تعرض اللوحة والسؤال بدون الجواب. افتحها في نافذة ثانية وشارك هذي النافذة بس.</span>
-   <span class="net" id="lbNet" style="color:#e9d6b2"></span>
+   <span class="lnk">الرابط (اضغط عليه ينسخ): <a id="lbLink" href="#" dir="ltr" title="اضغط للنسخ"></a></span>
+   <div class="acts"><button class="btn gold" id="copy" type="button">نسخ الدعوة</button><button class="btn ghost" id="tvOpen" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>افتح شاشة العرض</button></div>
+   <p class="hint2">شاشة العرض للبث أو البروجكتر: تعرض اللوحة والسؤال بدون الجواب. افتحها في نافذة ثانية وشارك هذي النافذة بس.</p>
+   <p class="net" id="lbNet" role="status"></p>
   </div>
   <div class="teams2">
-   <div class="team g"><span style="font:700 24px 'Reem Kufi'" id="lbNG"></span><span class="pts" id="lbCG">0</span><div class="ppl" id="lbG"></div></div>
-   <div class="team r"><span style="font:700 24px 'Reem Kufi'" id="lbNR"></span><span class="pts" id="lbCR">0</span><div class="ppl" id="lbR"></div></div>
+   <section class="team g" aria-labelledby="lbNG"><span class="tn" id="lbNG"></span><span class="pts" id="lbCG">0</span><span class="sr">لاعبين</span><small id="lbOG" aria-live="polite"></small><div class="ppl" id="lbG"></div></section>
+   <section class="team r" aria-labelledby="lbNR"><span class="tn" id="lbNR"></span><span class="pts" id="lbCR">0</span><span class="sr">لاعبين</span><small id="lbOR" aria-live="polite"></small><div class="ppl" id="lbR"></div></section>
   </div>
-  <button class="btn gold" id="startGame" type="button" style="min-height:64px;font-size:24px">ابدأ اللعب</button>
+  <div class="card gate" id="gate">
+   <label class="tg"><input type="checkbox" id="lockRoom"> قفل الغرفة (ما يدخل أحد جديد)</label>
+   <label class="tg"><input type="checkbox" id="approve"> اقبل اللاعبين يدويًا</label>
+   <p class="hint">كل متصفح يدخل كلاعب واحد مهما غيّر اسمه. اللي يدخل من متصفح خفي أو جهاز ثاني يطلع لك كلاعب جديد، تقدر تخرجه أو تقفل الغرفة.</p>
+   <div class="pendl" id="pendL" aria-live="polite"></div>
+   <details id="banD" hidden><summary>المحظورين</summary><div class="pendl" id="banL"></div></details>
+  </div>
+  <div class="lbstart">
+   <button class="btn gold" id="startGame" type="button" aria-describedby="startWhy">ابدأ اللعب</button>
+   <p id="startWhy" aria-live="polite"></p>
+   <button class="link" id="startAny" type="button" hidden>ابدأ بدون لاعبين (توزّع الخلايا بيدك)</button>
+  </div>
  </section>
 
  <main id="game">
   <div class="board"><svg id="svg" role="group" aria-label="لوحة الحروف"></svg></div>
   <aside>
-   <div class="team g"><input id="nameG" aria-label="اسم الفريق الأخضر" value="فريق النخلة"><span class="pts" id="ptsG">0</span><small>يوصل اليمين باليسار ↔</small><div class="ppl" id="plG"></div></div>
-   <div class="team r"><input id="nameR" aria-label="اسم الفريق الأحمر" value="فريق الصقر"><span class="pts" id="ptsR">0</span><small>يوصل الأعلى بالأسفل ↕</small><div class="ppl" id="plR"></div></div>
-   <div class="card">
+   <div class="team g"><input id="nameG" maxlength="16" aria-label="اسم الفريق الأخضر" value="فريق النخلة"><span class="pts" id="ptsG">0</span><small class="dir"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>يوصل اليمين باليسار</small><div class="ppl" id="plG"></div></div>
+   <div class="team r"><input id="nameR" maxlength="16" aria-label="اسم الفريق الأحمر" value="فريق الصقر"><span class="pts" id="ptsR">0</span><small class="dir"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>يوصل الأعلى بالأسفل</small><div class="ppl" id="plR"></div></div>
+   <div class="card rset">
     <p class="turn" id="turn"></p>
     <p class="net" id="net"></p>
+    <div class="pendl" id="pendR" aria-live="polite"></div>
     <label for="secs">وقت انتظار الجرس <select id="secs"><option value="10">10 ثوانٍ</option><option value="15" selected>15 ثانية</option><option value="30">30 ثانية</option><option value="0">بدون مؤقت</option></select></label>
     <label for="steal">وقت الفريق الثاني <select id="steal"><option value="30">30 ثانية</option><option value="60">دقيقة</option><option value="120" selected>دقيقتين</option></select></label>
     <label for="goal">الفوز بالمباراة <select id="goal"><option value="1">جولة واحدة</option><option value="2" selected>جولتين</option><option value="3">3 جولات</option></select></label>
@@ -293,22 +643,33 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 20px}
  <footer>لكل حرف أسئلة عامة جاهزة، وتقدر تتخطى السؤال لسؤال ثاني.</footer>
 </div>
 
-<dialog id="dlg">
- <div class="dh"><div class="big" id="dL"></div><div><div style="font-size:14px;opacity:.85">سؤال حرف</div><div id="dTeam" style="font-weight:800"></div></div><div class="clock" id="clock"></div></div>
+<dialog id="dlg" aria-labelledby="dLbl">
+ <div class="dh">
+  <div class="big" id="dL"></div>
+  <div class="dtt"><div class="dk" id="dLbl">سؤال حرف</div><div id="dTeam"></div></div>
+  <div class="clock" id="clock" aria-live="off"></div>
+  <button class="xbtn" id="xClose" type="button" aria-label="إغلاق السؤال"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+ </div>
+ <div class="tbar dbar" id="dBar"><i></i></div>
  <div class="db">
   <p class="q" id="dQ"></p>
-  <p class="ans" id="dA" hidden></p>
-  <div class="bz" id="bz" hidden><div class="who" id="bzWho" aria-live="polite"></div><div class="ql" id="bzQ"></div>
-   <div class="row" id="bzBtns"><button class="btn" id="ok" type="button">إجابة صحيحة</button><button class="btn" id="bad" type="button">خطأ</button></div>
+  <div class="answ">
+   <button class="btn ghost hold" id="show" type="button" aria-describedby="holdWhy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>اعرض الجواب</button>
+   <span class="holdwhy" id="holdWhy">اضغط مطوّل، وأول ما تفك يختفي</span>
+   <p class="ans" id="dA" hidden></p>
   </div>
-  <div class="row"><button class="btn" id="show" type="button">إظهار الجواب</button><button class="btn" id="next" type="button">سؤال آخر</button><button class="btn" id="rst" type="button">تصفير الجرس</button></div>
-  <div class="row"><button class="btn g" id="giveG" type="button"></button><button class="btn r" id="giveR" type="button"></button></div>
-  <div class="row"><button class="btn" id="clear" type="button">إفراغ الخلية</button><button class="btn" id="close" type="button">إغلاق</button></div>
+  <div class="bz" id="bz" hidden><div class="who"><span id="bzWho" aria-live="polite"></span><span class="rgw" id="bzRing" aria-hidden="true"></span></div><div class="tbar" id="bzBar" hidden><i></i></div><div class="ql" id="bzQ"></div>
+   <div class="judge" id="bzBtns"><button class="btn g" id="ok" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span id="okL">صح</span></button><button class="btn r" id="bad" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>غلط</button></div>
+  </div>
+  <div class="give"><button class="btn g" id="giveG" type="button"></button><button class="btn r" id="giveR" type="button"></button></div>
+  <div class="row more"><button class="btn ghost" id="next" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l-6-6 6-6"/><path d="M3 12h12a6 6 0 0 1 6 6"/></svg>سؤال آخر</button><button class="btn ghost" id="rst" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>صفّر الجرس</button><button class="btn ghost" id="clear" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20H8l-5-5 11-11 7 7-7 7"/></svg>فرّغ الخلية</button><button class="btn ghost" id="close" type="button">إغلاق</button></div>
  </div>
 </dialog>
 
-<div class="banner" id="banner"><div><h2 id="bT"></h2><p id="bS" style="font-size:18px"></p><div class="row"><button class="btn gold" id="bGo" type="button">جولة جديدة</button><button class="btn" id="bUndo" type="button">تراجع (أعطيت الخلية غلط)</button></div></div></div>
+<div class="banner" id="banner" role="dialog" aria-modal="true" aria-labelledby="bT"><div><h2 id="bT"></h2><p id="bS"></p><div class="row"><button class="btn gold" id="bGo" type="button">جولة جديدة</button><button class="btn" id="bUndo" type="button">تراجع (أعطيت الخلية غلط)</button></div></div></div>
 
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.18.0/dist/mqtt.min.js" integrity="sha384-fPaUMi3iVOFDLUr6NLsuH7txZoGCxmmPYGMA00IgHv50R98C91hlsgiFF7MR08iR" crossorigin="anonymous" onerror="window.__mqWait=1;var s=document.createElement('script');s.src='https://unpkg.com/mqtt@5.18.0/dist/mqtt.min.js';s.integrity='sha384-fPaUMi3iVOFDLUr6NLsuH7txZoGCxmmPYGMA00IgHv50R98C91hlsgiFF7MR08iR';s.crossOrigin='anonymous';s.onload=s.onerror=function(){window.__mqWait=0};document.head.appendChild(s)"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 {
@@ -344,83 +705,376 @@ const Q={
 };
 const LET=Object.keys(Q),N=5,R=50,W=Math.sqrt(3)*R,PAD=34,ANS=5;const BASE=location.origin+location.pathname;const PID=c=>'almuassis-hrf-'+c;
 const $=id=>document.getElementById(id);
+/* يكتب HTML بس إذا تغيّر فعلًا: بدون إعادة رسم كل نبضة، وبدون ما يعيد قارئ الشاشة نفس الكلام */
+const setH=(el,h)=>{if(!el)return;if(el._h===h&&el.innerHTML===el._s)return;el.innerHTML=h;el._h=h;el._s=el.innerHTML};
+const setTx=(el,v)=>{if(el&&el.textContent!==v)el.textContent=v}; /* نص بس إذا تغيّر */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mmss=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const other=t=>t==='g'?'r':'g';
 let ac=null;
 const beep=(f,d=.25)=>{try{ac=ac||new AudioContext();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(_){}};
 const fanfare=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.35),i*140));
-/* اتصال مباشر بين الأجهزة */
+/* ==T== الاتصال: MQTT عبر وسيطين عامين (أساسي وأسرع) + PeerJS (احتياطي). نفس واجهة الـ adapter. الجواب ما ينرسل أبدًا */
+const MQ=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],TP='almuassis/v2/';
 const hasP=()=>typeof Peer==='function';
-function hostRoom(code){return new Promise((res,rej)=>{
- if(!hasP())return rej('lib');
- const peer=new Peer(PID(code)),conns={},pres={},pl=[],cl=[];let ok=false;
- const snap=()=>[{peer:'host',sameTab:true,presence:{}},...Object.keys(pres).map(k=>({peer:k,sameTab:false,presence:pres[k]}))];
- const np=j=>{const s=snap();pl.forEach(f=>f({peers:s,joined:j||[],left:[],updated:[]}))};
- const conn=v=>cl.forEach(f=>f(v));
- peer.on('open',()=>{ok=true;conn(true);res(room)});
- peer.on('error',e=>{if(!ok){peer.destroy();rej(e&&e.type)}else if(!peer.destroyed&&peer.disconnected)setTimeout(()=>{try{peer.reconnect()}catch(_){}},3000)});
- peer.on('disconnected',()=>{conn(false);setTimeout(()=>{try{peer.reconnect()}catch(_){}},1500)});
- peer.on('connection',c=>{conns[c.peer]=c;
-  c.on('data',d=>{if(d&&d.k==='p'&&d.p&&typeof d.p==='object'){pres[c.peer]={...(pres[c.peer]||{}),...d.p};np([{peer:c.peer,sameTab:false}])}});
-  c.on('close',()=>{if(conns[c.peer]!==c)return;delete conns[c.peer];delete pres[c.peer];np()})});
- const room={emit(t,d){for(const c of Object.values(conns))if(c.open)try{c.send({k:'e',t,d})}catch(_){}return Promise.resolve()},
-  onPeers(f){pl.push(f);setTimeout(np);return()=>{}},onConnection(f){cl.push(f);setTimeout(()=>f(ok));return()=>{}}};
+const hasM=()=>typeof mqtt==='object'&&!!mqtt&&typeof mqtt.connect==='function';
+const whenM=cb=>{if(hasM())return cb(true);let n=0;const iv=setInterval(()=>{if(hasM()||(++n>=10&&!window.__mqWait)||n>=40){clearInterval(iv);cb(hasM())}},200)};
+const rnd=n=>Array.from({length:n},()=>'abcdefghijkmnpqrstuvwxyz'[Math.random()*24|0]).join('');
+const okUid=u=>typeof u==='string'&&/^[\w-]{1,40}$/.test(u);
+/* ==ID== الهوية = بصمة مفتاح ECDSA P-256 خاص بهذا المتصفح (محفوظ محليًا). كل حضور لاعب وكل حالة من المقدّم موقّعة،
+   فما أحد يقدر ينتحل لاعب ثاني ولا المقدّم حتى لو عرف المعرّف أو الملح. الحالة العامة فيها pub (بصمة قصيرة) بس */
+const SUB=(()=>{try{return crypto.subtle||null}catch(_){return null}})();
+const EC={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},TE=new TextEncoder();
+const b64u=a=>{let s='';for(const x of new Uint8Array(a))s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');const b=atob(s+'==='.slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const kidOf=async k=>b64u(await SUB.digest('SHA-256',TE.encode(k.x+'.'+k.y))).slice(0,22);
+const vkC=new Map();
+const vKey=k=>{const id=k.x+'.'+k.y;let p=vkC.get(id);if(!p){p=SUB.importKey('jwk',{kty:'EC',crv:'P-256',x:k.x,y:k.y,ext:true},EC,false,['verify']);vkC.set(id,p);if(vkC.size>300)vkC.delete(vkC.keys().next().value)}return p};
+/* مفتاح محفوظ أو جديد: {id, k:{x,y}, jwk, sign(نص)} */
+const mkKey=async jwk=>{
+ if(!jwk||!jwk.d||!jwk.x||!jwk.y){const kp=await SUB.generateKey(EC,true,['sign','verify']);jwk=await SUB.exportKey('jwk',kp.privateKey)}
+ const sk=await SUB.importKey('jwk',{kty:'EC',crv:'P-256',x:jwk.x,y:jwk.y,d:jwk.d,ext:true},EC,false,['sign']),k={x:jwk.x,y:jwk.y};
+ return{k,id:await kidOf(k),jwk:{kty:'EC',crv:'P-256',x:jwk.x,y:jwk.y,d:jwk.d},sign:async s=>b64u(await SUB.sign(SG,sk,TE.encode(s)))}};
+/* ظرف موقّع: m نص JSON، والتوقيع على (الربط|m)، والربط = ملح الغرفة، فما ينعاد استخدامه بغرفة ثانية */
+const seal=async(key,bind,obj)=>{const m=JSON.stringify(obj);return{m,k:key.k,s:await key.sign(bind+'|'+m)}};
+const unseal=async(e,bind)=>{try{
+ if(!SUB||!e||typeof e!=='object'||typeof e.m!=='string'||e.m.length>32000||!e.k||typeof e.k.x!=='string'||typeof e.k.y!=='string'||typeof e.s!=='string')return null;
+ if(!await SUB.verify(SG,await vKey(e.k),ub64(e.s),TE.encode(bind+'|'+e.m)))return null;
+ const d=JSON.parse(e.m);if(!d||typeof d!=='object'||Array.isArray(d))return null;return{d,kid:await kidOf(e.k)}}catch(_){return null}};
+const pubOf=u=>{let h=0x811c9dc5;for(const c of String(u)){h^=c.charCodeAt(0);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)}; /* FNV-1a */
+let UID='',PUB='';
+try{const v=JSON.parse(localStorage.getItem('muassis-key')||'null');if(v&&okUid(v.id)){UID=v.id;PUB=pubOf(UID)}}catch(_){}
+const IDP=SUB?(async()=>{let j=null;try{j=JSON.parse(localStorage.getItem('muassis-key')||'null')}catch(_){}
+ let key;try{key=await mkKey(j&&j.jwk)}catch(_){key=await mkKey(null)}
+ try{localStorage.setItem('muassis-key',JSON.stringify({id:key.id,jwk:key.jwk}))}catch(_){}
+ UID=key.id;PUB=pubOf(UID);return key})():Promise.reject(new Error('nosub'));
+IDP.catch(()=>{});
+const myUid=()=>UID;
+/* تبويب واحد لكل غرفة في نفس المتصفح */
+const TABID=rnd(8);let bcLive=null;
+const bcCh=(()=>{try{return'BroadcastChannel'in window?new BroadcastChannel('muassis'):null}catch(_){return null}})();
+if(bcCh)bcCh.addEventListener('message',e=>{const m=e.data||{};if(!bcLive||m.c!==bcLive.code||m.id===TABID)return;
+ if(m.k==='hi')bcCh.postMessage({k:'here',c:m.c,id:TABID});else if(m.k==='take')bcLive.onTake()});
+const bcWait=(msg,want,ms)=>new Promise(r=>{if(!bcCh)return r(false);let got=false,t=null;
+ const h=e=>{const m=e.data||{};if(m.k===want&&m.c===msg.c&&m.id!==TABID){got=true;clearTimeout(t);fin()}};
+ const fin=()=>{bcCh.removeEventListener('message',h);r(got)};
+ bcCh.addEventListener('message',h);bcCh.postMessage({...msg,id:TABID});t=setTimeout(fin,ms)});
+const bcAsk=code=>bcWait({k:'hi',c:code},'here',250);   /* فيه تبويب ثاني شغّال على نفس الغرفة؟ */
+const bcTake=code=>bcWait({k:'take',c:code},'gone',1500); /* خذ اللعبة منه وانتظره يطلع */
+/* اسم اللاعب: بدون رموز تحكم/اتجاه، ومرفوض لو كله فراغ أو تشكيل */
+const cleanN=s=>{if(typeof s!=='string')return'';s=s.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim().replace(/\s+/g,' ').slice(0,20);return s.replace(/[\u064B-\u0652\u0640\s]/g,'')?s:''};
+const nKey=s=>s.trim().replace(/\s+/g,' ').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
+const arD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const banKey=c=>'muassis-ban-'+c;
+/* علامة الحظر للعرض بس (جلسة التبويب): المقدّم هو اللي يمنع فعليًا، فرسالة من الشبكة ما تقدر تقفل جهازك 12 ساعة */
+const isBanned=c=>{try{const v=+sessionStorage.getItem(banKey(c))||0;return v&&Date.now()-v<12*3600e3}catch(_){return false}};
+const setBan=(c,on)=>{try{on?sessionStorage.setItem(banKey(c),String(Date.now())):sessionStorage.removeItem(banKey(c))}catch(_){}};
+/* ==/ID== */
+const jdec=b=>{try{const s=typeof b==='string'?b:new TextDecoder().decode(b);return s?JSON.parse(s):null}catch(_){return undefined}};
+const mqc=(url,will)=>mqtt.connect(url,{protocolVersion:4,keepalive:20,reconnectPeriod:1000,connectTimeout:5000,clean:true,resubscribe:true,clientId:'mu_'+myUid().slice(0,12)+'_'+rnd(4),...(will?{will}:{})});
+const endC=c=>{try{c&&c.end(true)}catch(_){}};
+/* #1234 أو #1234-ملح-بصمة (لاعب) / #tv1234-ملح-بصمة (شاشة العرض). البصمة = أول 10 حروف من معرّف مفتاح المقدّم */
+const parseHash=()=>{const m=/^#(tv)?(\d{4})(?:-([a-z]{6})(?:-([\w-]{10}))?)?$/.exec(location.hash||'');return m?{tv:!!m[1],code:m[2],salt:m[3]||'',fp:m[4]||''}:null};
+
+function hostRoom(code,salt,resumed,hk){return new Promise((res,rej)=>{
+ if(!hasP()&&!hasM()&&!window.__mqWait)return rej('lib');
+ if(!hk)return rej('lib');
+ const R=TP+'r/'+code+'-'+salt,IDX=TP+'idx/'+code,IXB='idx:'+code,sid=rnd(6);
+ const pres={},via={},gone={},ban=new Set(),pl=[],cl=[],conns={},cs=[],lastTs={},vch={};
+ let done=false,closed=false,closing=false,seq=0,last='',lastEnv=null,lastObj=null,ft=null,pend=null,rx=0,peer=null,mqUp=false,pjUp=false,onl=false,checked=!!resumed,mqDead=false,pjDead=!hasP(),sq=Promise.resolve(),willS='';
+ const snap=()=>[{peer:'host',sameTab:true,presence:{}},...Object.keys(pres).filter(u=>!ban.has(u)).map(u=>({peer:u,sameTab:false,presence:pres[u]}))];
+ const np=(j,l)=>{const s=snap();pl.forEach(f=>{try{f({peers:s,joined:j||[],left:l||[],updated:[]})}catch(e){console.error(e)}})};
+ const conn=()=>{const v=mqUp||pjUp;if(v!==onl){onl=v;cl.forEach(f=>{try{f(v)}catch(_){}})}};
+ const cleanup=()=>{closed=true;cs.forEach(endC);try{peer&&peer.destroy()}catch(_){}};
+ const finish=()=>{if(!done&&!closed){done=true;res(room)}};
+ const failAll=e=>{if(!done&&mqDead&&pjDead){done=true;cleanup();rej(e)}};
+ /* حضور اللاعبين: المفتاح = بصمة مفتاحه، فنفس المتصفح (حتى من تبويبين أو بعد إعادة الدخول) يصير مدخل واحد */
+ const drop=u=>{if(!pres[u])return;pres[u]={...pres[u],off:1};np();clearTimeout(gone[u]);
+  gone[u]=setTimeout(()=>{if(via[u]&&via[u].size)return;delete pres[u];delete via[u];np(null,[{peer:u}])},20000)};
+ const gotP=(u,p,src,a)=>{if(closed||!okUid(u)||ban.has(u))return;
+  if(p===null){if(via[u]){via[u].delete(src);if(!via[u].size)drop(u)}return}
+  if(p.bye){clearTimeout(gone[u]);const had=!!pres[u];delete pres[u];delete via[u];if(had)np(null,[{peer:u}]);return}
+  const old=pres[u],q={...(old||{}),...p,u};delete q.off;delete q.ts;
+  if(p.b!==undefined&&(!old||old.b!==p.b))q._bx=a; /* ترتيب الجرس = ترتيب وصول الرسالة للمقدّم */
+  pres[u]=q;(via[u]=via[u]||new Set()).add(src);clearTimeout(gone[u]);
+  np(old?[]:[{peer:u,sameTab:false}])};
+ /* كل رسالة حضور تمر بالتحقق من التوقيع، بالترتيب (طابور لكل مصدر). رقم الوصول a ينحسب لحظة الاستلام */
+ const inP=(key,e,src,want,onOk)=>{const a=++rx;
+  vch[key]=(vch[key]||Promise.resolve()).then(async()=>{if(closed)return;
+   if(e===null){if(want)gotP(want,null,src);return}
+   const r=await unseal(e,salt);if(!r||closed)return;const u=r.kid,d=r.d;
+   if((want&&u!==want)||d.u!==u)return;
+   const ts=+d.ts||0;if(ts<(lastTs[u]||0))return;lastTs[u]=ts; /* رسالة قديمة معادة: مرفوضة */
+   if(onOk&&onOk(u)===false)return;
+   gotP(u,d,src,a)}).catch(()=>{})};
+ const pub=(t,m,o)=>cs.forEach(c=>{if(c.connected)try{c.publish(t,m,o)}catch(_){}});
+ const pjSend=m=>{for(const k in conns){const x=conns[k];if(x.c.open)try{x.c.send(m)}catch(_){}}};
+ const flush=()=>{ft=null;if(!pend||closed)return;const o={...pend,ban:[...ban].map(pubOf),seq:++seq,sid,ts:Date.now()};pend=null;lastObj=o;
+  sq=sq.then(()=>seal(hk,salt,o)).then(e=>{if(closed)return;lastEnv=e;last=JSON.stringify(e);pub(R+'/st',last,{qos:1,retain:true});pjSend({k:'e',t:'st',d:e})}).catch(()=>{})};
+ /* MQTT: المقدّم يتصل بالوسيطين ويرسل على الاثنين. الفهرس وحالة الحضور (h) موقّعين */
+ const announce=c=>{if(closed||!c.connected)return;const at=Date.now();
+  Promise.all([seal(hk,IXB,{s:salt,at}),seal(hk,salt,{on:1,at})]).then(([ie,he])=>{if(closed||closing||!c.connected)return;
+   try{c.publish(IDX,JSON.stringify(ie),{qos:1,retain:true});c.publish(R+'/h',JSON.stringify(he),{qos:1,retain:true});
+    c.subscribe([R+'/p/+',R+'/h'],{qos:1});if(last)c.publish(R+'/st',last,{qos:1,retain:true})}catch(_){}
+   mqUp=true;conn();finish()}).catch(()=>{})};
+ const startM=ok=>{if(closed)return;if(!ok){mqDead=true;failAll('lib');return}
+  let ck=null;
+  MQ.forEach((url,i)=>{let c;try{c=mqc(url,{topic:R+'/h',payload:willS,qos:1,retain:true})}catch(_){return}
+   cs.push(c);const src='m'+i;
+   c.on('message',(t,b)=>{if(closed)return;
+    if(t===IDX){if(checked)return;const e=jdec(b);if(!e)return;
+     unseal(e,IXB).then(r=>{if(closed||checked||!r)return;const d=r.d;
+      if(r.kid===hk.id||typeof d.s!=='string'||d.s===salt||Date.now()-(+d.at||0)>=6*3600e3)return;
+      if(done){ /* PeerJS سبق وأخذ معرّف الرمز، فالرمز لنا: نكتب فوق الفهرس القديم */
+       checked=true;clearTimeout(ck);ck=null;cs.forEach(x=>{try{x.unsubscribe(IDX)}catch(_){}if(x.connected)announce(x)});return}
+      clearTimeout(ck);ck=null;done=true;cleanup();rej('unavailable-id')});
+     return}
+    if(t===R+'/h'){ /* وصية اتصال قديم (on:0) وصلت وأنا شغّال؟ أرجّع on:1 فوقها */
+     if(!checked||closing)return;const e=jdec(b);
+     (e?unseal(e,salt):Promise.resolve(null)).then(r=>{if(closed||closing||(r&&r.kid===hk.id&&r.d.on))return;
+      seal(hk,salt,{on:1,at:Date.now()}).then(he=>{if(!closed&&!closing&&c.connected)try{c.publish(R+'/h',JSON.stringify(he),{qos:1,retain:true})}catch(_){}})}).catch(()=>{});
+     return}
+    if(t.startsWith(R+'/p/')){const u=t.slice(R.length+3),e=jdec(b);if(!okUid(u)||e===undefined)return;inP(u,e,src,u)}});
+   c.on('connect',()=>{if(closed)return;
+    if(checked){ /* رجع الاتصال: اللي طلعوا وهو مقطوع ما توصلنا وصيتهم، فنعلّم حضورهم من هالوسيط "غير مؤكد" ونشيل اللي ما يرجع */
+     const stale=Object.keys(via).filter(u=>via[u].has(src));stale.forEach(u=>via[u].delete(src));
+     if(stale.length)setTimeout(()=>stale.forEach(u=>{if(pres[u]&&!(via[u]&&via[u].size))drop(u)}),3000);
+     return announce(c)}
+    if(ck!==null)return; /* فحص التعارض شغّال على وسيط ثاني */
+    try{c.subscribe(IDX,{qos:1})}catch(_){}
+    ck=setTimeout(()=>{ck=null;checked=true;try{c.unsubscribe(IDX)}catch(_){}cs.forEach(x=>x.connected&&announce(x))},1200)});
+   const down=()=>{mqUp=cs.some(x=>x.connected);conn()};
+   c.on('close',down);c.on('offline',down);c.on('error',()=>{})});
+  setTimeout(()=>{if(!cs.some(x=>x.connected)){mqDead=true;failAll('net')}},10000)};
+ /* PeerJS احتياطي: نفس المعرّف القديم almuassis-hrf-CODE */
+ const startP=n=>{if(!hasP()||closed)return;
+  const p=new Peer(PID(code));peer=p;let opened=false;
+  p.on('open',()=>{if(closed)return;opened=true;pjDead=false;pjUp=true;conn();finish()});
+  p.on('error',e=>{const ty=e&&e.type;if(closed)return;
+   if(!opened){try{p.destroy()}catch(_){}
+    if(ty==='unavailable-id'&&!resumed&&!mqUp){if(!done){done=true;cleanup();rej('unavailable-id')}return}
+    pjDead=true;failAll(ty||'net');
+    if(n<30&&!closed)setTimeout(()=>startP(n+1),ty==='unavailable-id'?4000:6000)} /* الاسترجاع: يحاول بالخلفية بدون ما يعطّل فتح الغرفة */
+   else if(!p.destroyed&&p.disconnected)setTimeout(()=>{try{p.reconnect()}catch(_){}},3000)});
+  p.on('disconnected',()=>{pjUp=false;conn();setTimeout(()=>{try{if(!p.destroyed&&!closed)p.reconnect()}catch(_){}},1500)});
+  p.on('connection',c=>{let u=null;const src='p:'+c.peer;
+   c.on('open',()=>{try{c.send({k:'salt',s:salt});if(lastEnv)c.send({k:'e',t:'st',d:lastEnv})}catch(_){}}); /* الملح + الحالة كاملة فورًا للي دخل */
+   c.on('data',d=>{if(!d||typeof d!=='object'||d.k!=='p'||!d.p||typeof d.p!=='object')return;
+    inP(src,d.p,src,null,nu=>{
+     if(ban.has(nu)){try{c.send({k:'kick'})}catch(_){}setTimeout(()=>{try{c.close()}catch(_){}},300);return false}
+     if(u&&u!==nu)gotP(u,null,src);u=nu;conns[c.peer]={c,u}})});
+   c.on('close',()=>{if(conns[c.peer]&&conns[c.peer].c===c)delete conns[c.peer];if(u)inP(src,null,src,u)})})};
+ const room={code,salt,fp:hk.id.slice(0,10),rx:()=>rx,
+  emit(t,d){if(t==='st'){pend=d;if(!ft)ft=setTimeout(flush,80)}return Promise.resolve()},
+  onPeers(f){pl.push(f);setTimeout(()=>f({peers:snap(),joined:[],left:[],updated:[]}));return()=>{}},
+  onConnection(f){cl.push(f);setTimeout(()=>f(onl));return()=>{}},
+  /* شيل لاعب: يتحظر المعرّف ويتمسح حضوره المحفوظ */
+  kick(u){if(!okUid(u))return;ban.add(u);pub(R+'/p/'+u,'',{qos:1,retain:true});
+   for(const k in conns)if(conns[k].u===u){const c=conns[k].c;try{c.send({k:'kick'})}catch(_){}setTimeout(()=>{try{c.close()}catch(_){}},300)}
+   clearTimeout(gone[u]);delete via[u];if(pres[u]){delete pres[u];np(null,[{peer:u}])}if(lastObj){pend=pend||lastObj;if(!ft)ft=setTimeout(flush,80)}},
+  /* فك الحظر: يقدر يرجع يدخل بنفس الجهاز */
+  unban(u){if(!ban.delete(u))return;if(lastObj){pend=pend||lastObj;if(!ft)ft=setTimeout(flush,80)}},
+  /* إنهاء الغرفة (أو تسليمها لتبويب ثاني): يرجع وعد يخلص بعد ما ينقفل كل شي */
+  close(){if(closing||closed)return Promise.resolve();closing=true;clearTimeout(ft);
+   return seal(hk,salt,{on:0,at:Date.now()}).then(e=>pub(R+'/h',JSON.stringify(e),{qos:1,retain:true}),()=>{})
+    .then(()=>{pub(R+'/st','',{qos:1,retain:true});pub(IDX,'',{qos:1,retain:true});return new Promise(r=>setTimeout(()=>{cleanup();r()},400))})}};
+ startP(0);
+ whenM(ok=>{seal(hk,salt,{on:0,at:Date.now()}).then(e=>{willS=JSON.stringify(e)},()=>{}).then(()=>startM(ok))});
 })}
-function playerRoom(code){
- const ls=[],pl=[];let pres={},c=null,peer=null,dead=false;
- const np=()=>pl.forEach(f=>f({peers:[{peer:peer&&peer.id,sameTab:true}],joined:[],left:[],updated:[]}));
- let tm=null;const redial=d=>{clearTimeout(tm);tm=setTimeout(dial,d)};
+
+function playerRoom(code,salt,opt){opt=opt||{};
+ const tv=!!opt.tv,ls=[],pl=[],sl=[];
+ let uid=tv?'tv-'+rnd(8):UID,myPub=pubOf(uid),key=null,env=null,sv=0,pin='',hq=Promise.resolve();
+ let pres={},joined=false,dead=false,lastSid='',lastSeq=-1,status='connecting',R='',offSid='',offSeq=-1,
+  mq=null,mqTry=[],mqUrl='',mqNo=false,mqFail=false,mqFound=false,mqStAt=0,mqDownAt=0,swp=false,lk=null,
+  peer=null,c=null,pjOn=false,pjNo=false,pjFound=false,hostOff=false,tm=null,dt=null,pjT=null,na=0;
+ const idOk=tv?Promise.resolve():IDP.then(k=>{key=k;uid=k.id;myPub=pubOf(uid)});
+ idOk.catch(()=>{});
+ const evalS=()=>{if(dead)return;const found=mqFound||pjFound;
+  const s=hostOff?'hostoff':found?'found':((mqNo||mqFail)&&(pjNo||!hasP()))?'notfound':'connecting';
+  if(s!==status){status=s;sl.forEach(f=>{try{f(s)}catch(_){}})}};
+ const emitL=(t,d)=>ls.forEach(o=>{if(o.t===t)try{o.f({data:d,topic:t})}catch(e){console.error(e)}});
+ /* مفتاح المقدّم: من الرابط (#رمز-ملح-بصمة) أو أول مفتاح نشوفه لهذي الغرفة، وبعدها أي رسالة بمفتاح ثاني تنرمى */
+ const pinK=()=>'muassis-hk-'+code+'-'+salt;
+ const okPin=kid=>{const f=kid.slice(0,10);let p=pin;
+  if(!p){const H=parseHash();if(H&&H.code===code&&H.fp&&(!salt||H.salt===salt))p=H.fp;else try{p=sessionStorage.getItem(pinK())||''}catch(_){}}
+  if(p&&p!==f)return false;pin=f;try{sessionStorage.setItem(pinK(),f)}catch(_){}return true};
+ const hostMsg=(e,bind,cb)=>{hq=hq.then(()=>unseal(e,bind)).then(r=>{if(r&&!dead&&okPin(r.kid))cb(r.d)}).catch(()=>{})};
+ const gotSt=d=>{if(dead||!d||typeof d!=='object'||Array.isArray(d))return;
+  if(d.sid&&d.sid===lastSid&&typeof d.seq==='number'&&d.seq<=lastSeq)return; /* تكرار من الطريق الثاني */
+  if(d.sid){lastSid=d.sid;lastSeq=+d.seq||0}
+  if(hostOff&&(d.sid!==offSid||(+d.seq||0)>offSeq)){hostOff=false;evalS()} /* حالة جديدة من المقدّم = هو شغّال */
+  if(Array.isArray(d.ban)&&d.ban.includes(myPub)){emitL('kick',{});return}
+  emitL('st',d)};
+ /* حضوري موقّع: ينختم مرة لكل تغيير، والنسخة المختومة تنعاد كما هي عند إعادة الاتصال */
+ const sendP=()=>{if(!env||dead)return;if(mq&&mq.connected&&R)try{mq.publish(R+'/p/'+uid,JSON.stringify(env),{qos:1,retain:true})}catch(_){}
+  if(c&&c.open)try{c.send({k:'p',p:env})}catch(_){}};
+ const sealP=()=>{if(tv||!key||!joined||!salt||dead)return;const v=++sv,s=salt;
+  seal(key,s,{...pres,u:uid,ts:Date.now()}).then(e=>{if(v!==sv||dead||s!==salt)return;env=e;sendP()}).catch(()=>{})};
+ /* سباق الوسطاء: الأول فورًا والثاني بعد 1.5 ثانية، وأول واحد يرد يكسب */
+ const race=(urls,will,onWin)=>{let won=null;const all=[];
+  urls.forEach((u,i)=>setTimeout(()=>{if(won||dead)return;let cl;try{cl=mqc(u,will)}catch(_){return}all.push(cl);mqTry=all;
+   cl.on('error',()=>{});
+   cl.once('connect',()=>{if(won||dead){if(cl!==won)endC(cl);return}won=cl;mqUrl=u;all.forEach(x=>{if(x!==cl)endC(x)});onWin(cl)})},i?1500:0))};
+ const join=()=>{ /* الملح معروف: اتصال كامل مع وصية تمسح حضوري لو انقطعت */
+  R=TP+'r/'+code+'-'+salt;const urls=mqUrl?[mqUrl,...MQ.filter(x=>x!==mqUrl)]:MQ;
+  race(urls,{topic:R+'/p/'+uid,payload:'',qos:1,retain:true},cl=>{if(dead){endC(cl);return}mq=cl;
+   const sub=()=>{if(mq!==cl||dead)return;mqDownAt=0;try{cl.subscribe([R+'/st',R+'/h'],{qos:1})}catch(_){}if(env)sendP();else sealP();
+    setTimeout(()=>{if(!mqFound&&!dead&&mq===cl){mqNo=true;evalS();pjStart();if(!swp){swp=true;swapM()}}},3000)}; /* الوسيط هذا ما فيه الغرفة: جرّب الثاني */
+   cl.on('connect',sub);sub();
+   cl.on('message',(t,b)=>{if(dead||mq!==cl)return;const d=jdec(b);if(!d||typeof d!=='object')return;
+    if(t===R+'/h')hostMsg(d,salt,x=>{mqFound=true;mqNo=false;if(x.on)hostOff=false;else{hostOff=true;offSid=lastSid;offSeq=lastSeq}evalS()});
+    else if(t===R+'/st')hostMsg(d,salt,x=>{mqFound=true;mqNo=false;mqStAt=Date.now();evalS();gotSt(x)})});
+   const down=()=>{if(dead||cl.connected||mq!==cl)return;if(!mqDownAt)mqDownAt=Date.now();pjStart()};
+   cl.on('offline',down);cl.on('close',down)})};
+ /* تبديل الوسيط: نقفل الحالي ونبدأ بالثاني */
+ const swapM=()=>{if(dead||!salt)return;const old=mq;mq=null;mqUrl=MQ.find(x=>x!==mqUrl)||mqUrl;endC(old);join()};
+ const lookup=()=>{ /* كتب الرمز بيده: نجيب الملح من الفهرس (موقّع من المقدّم) في رحلة وحدة */
+  const IDX=TP+'idx/'+code;
+  race(MQ,null,cl=>{lk=cl;
+   cl.on('message',(t,b)=>{if(t!==IDX||dead||salt)return;const d=jdec(b);if(!d||typeof d!=='object')return;
+    hostMsg(d,'idx:'+code,x=>{if(salt||dead)return;
+     if(typeof x.s==='string'&&/^[a-z]{6}$/.test(x.s)&&Date.now()-(+x.at||0)<12*3600e3){salt=x.s;try{sessionStorage.setItem(pinK(),pin)}catch(_){}
+      mqFound=true;mqNo=false;evalS();endC(cl);lk=null;join()}})});
+   try{cl.subscribe(IDX,{qos:1})}catch(_){}
+   setTimeout(()=>{if(!salt&&!dead){mqNo=true;evalS();pjStart()}},3000)})};
+ /* PeerJS احتياطي، مع مهلة صريحة 8 ثوانٍ لكل محاولة */
+ const redial=d=>{clearTimeout(tm);tm=setTimeout(dial,d)};
  const dial=()=>{if(dead||!peer||peer.destroyed||(c&&c.open))return;
+  if(Date.now()-mqStAt<6000){redial(10000);return} /* MQTT شغّال، لا تضغط على الوسيط */
   if(peer.disconnected){try{peer.reconnect()}catch(_){}redial(3000);return}
   try{c&&c.close()}catch(_){}const cc=peer.connect(PID(code),{reliable:true});if(!cc){redial(3000);return}c=cc;
-  cc.on('open',()=>{cc.send({k:'p',p:pres})});
-  cc.on('data',d=>{if(d&&d.k==='e')ls.forEach(f=>f({data:d.d,topic:d.t}))});
-  cc.on('close',()=>{if(c===cc)redial(2000)})};
- if(hasP()){peer=new Peer();peer.on('open',()=>{np();dial()});peer.on('error',e=>{if(e&&e.type==='peer-unavailable'){c=null;redial(3000)}else if(!peer.destroyed&&peer.disconnected)redial(3000)});peer.on('disconnected',()=>{try{peer.reconnect()}catch(_){}})}
- return{ok:hasP(),presence(p){pres={...pres,...p};if(c&&c.open)try{c.send({k:'p',p:pres})}catch(_){}return Promise.resolve()},
-  kick(){try{c&&c.close()}catch(_){}c=null;redial(500)},on(t,f){ls.push(f);return()=>{}},onPeers(f){pl.push(f);setTimeout(np);return()=>{}},leave(){dead=true;try{peer&&peer.destroy()}catch(_){}return Promise.resolve()}};
+  clearTimeout(dt);dt=setTimeout(()=>{if(c===cc&&!cc.open){try{cc.close()}catch(_){}c=null;redial(500)}},8000);
+  cc.on('open',()=>{clearTimeout(dt);na=0;if(env)try{cc.send({k:'p',p:env})}catch(_){}else sealP()});
+  cc.on('data',d=>{if(!d||typeof d!=='object'||dead)return;
+   if(d.k==='salt'){if(!salt&&typeof d.s==='string'&&/^[a-z]{6}$/.test(d.s)){salt=d.s;sealP();if(hasM()&&!mq&&!lk)join()}return}
+   if(d.k==='e'&&d.t==='st'&&d.d&&typeof d.d==='object')hostMsg(d.d,salt,x=>{pjFound=true;pjNo=false;evalS();gotSt(x)})});
+  cc.on('close',()=>{if(c===cc){c=null;redial(2000)}})};
+ /* يقدر يعيد التشغيل: لو أول اتصال بوسيط PeerJS فشل والـ peer انهدم، نحاول من جديد بمهلة تزيد */
+ const pjStart=()=>{if(dead||!hasP())return;if(pjOn&&peer&&!peer.destroyed)return;pjOn=true;clearTimeout(pjT);
+  let p;try{p=peer=new Peer()}catch(_){pjOn=false;return}
+  p.on('open',()=>{if(peer===p)dial()});
+  p.on('error',e=>{if(peer!==p||dead)return;const ty=e&&e.type;
+   if(ty==='peer-unavailable'){pjNo=true;evalS();c=null;redial(Math.min(2000*1.6**(na++),15000))} /* إعادة المحاولة تتباطأ تدريجيًا لين 15 ثانية */
+   else if(p.destroyed){pjOn=false;pjNo=true;evalS();clearTimeout(pjT);pjT=setTimeout(()=>{if(!dead)pjStart()},Math.min(2000*1.6**(na++),15000))}
+   else if(p.disconnected)redial(3000)});
+  p.on('disconnected',()=>{try{if(!dead&&peer===p&&!p.destroyed)p.reconnect()}catch(_){}})};
+ whenM(ok=>idOk.then(()=>{if(dead)return;if(!ok){mqFail=true;evalS();pjStart();return}salt?join():lookup();
+  setTimeout(()=>{if(!dead&&!mqFound){if(!(mq&&mq.connected)&&!lk)mqFail=true;evalS()}},8000)},()=>{mqFail=pjNo=true;evalS()}));
+ setTimeout(()=>{if(!dead&&!mqStAt)pjStart()},4000); /* ما وصلت حالة خلال 4 ثوانٍ: شغّل الاحتياطي */
+ return{ok:(hasP()||hasM()||!!window.__mqWait)&&(tv||!!SUB),get uid(){return uid},code,get salt(){return salt},status:()=>status,
+  presence(p){pres={...pres,...p};delete pres.u;joined=true;idOk.then(sealP,()=>{});return Promise.resolve()},
+  kick(){if(dead)return;
+   if(mq&&!mq.connected){if(salt&&mqDownAt&&Date.now()-mqDownAt>6000){mqDownAt=0;swapM()}else try{mq.reconnect()}catch(_){}}
+   pjStart();if(peer&&!peer.destroyed&&!(c&&c.open)){try{c&&c.close()}catch(_){}c=null;redial(300)}},
+  on(t,f){ls.push({t,f});return()=>{}},
+  onPeers(f){pl.push(f);setTimeout(()=>f({peers:[{peer:uid,sameTab:true}],joined:[],left:[],updated:[]}));return()=>{}},
+  onStatus(f){sl.push(f);setTimeout(()=>f(status));return()=>{}},
+  leave(){if(dead)return Promise.resolve();dead=true;clearTimeout(tm);clearTimeout(dt);clearTimeout(pjT);
+   return new Promise(r=>{const fin=()=>setTimeout(()=>{try{mq&&mq.end(false)}catch(_){}mqTry.forEach(endC);endC(lk);try{peer&&peer.destroy()}catch(_){}r()},350);
+    if(!(joined&&key&&salt))return fin();
+    Promise.race([seal(key,salt,{u:uid,bye:1,ts:Date.now()}),new Promise(x=>setTimeout(x,300))]).then(e=>{
+     if(e){try{if(mq&&mq.connected&&R){mq.publish(R+'/p/'+uid,JSON.stringify(e),{qos:1});mq.publish(R+'/p/'+uid,'',{qos:1,retain:true})}}catch(_){}
+      try{if(c&&c.open)c.send({k:'p',p:e})}catch(_){}}
+     fin()},fin)})}};
 }
+/* ==/T== */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* احتفال */
-function confetti(){if(reduce)return;const c=$('fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
- const cols=['#1d7a4a','#c0362c','#e0a93e','#fff2d6'],P=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,s:6+Math.random()*8,a:Math.random()*6,c:cols[Math.random()*4|0]}));
- let t=0;const f=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.a+=.05)*2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++t<200)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)};f()}
+let cfRaf=0;
+function confetti(){if(reduce)return;const c=$('fx');if(!c||!c.getContext)return;const x=c.getContext('2d');if(!x)return;cancelAnimationFrame(cfRaf);c.width=innerWidth;c.height=innerHeight;
+ const cols=['#1d7a4a','#c0362c','#e0a93e','#fff2d6'],P=Array.from({length:innerWidth<600?90:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,s:6+Math.random()*8,a:Math.random()*6,c:cols[Math.random()*4|0]}));
+ const t0=performance.now();const f=now=>{const el=(now||performance.now())-t0;x.clearRect(0,0,c.width,c.height);x.globalAlpha=Math.max(0,Math.min(1,(1200-el)/300));P.forEach(p=>{p.y+=p.v*2;p.x+=Math.sin(p.a+=.05)*2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(el<1200)cfRaf=requestAnimationFrame(f);else{x.globalAlpha=1;x.clearRect(0,0,c.width,c.height);c.width=c.height=0}};f()}
 
 /* ========== البداية ========== */
-let team='';
-try{const s=JSON.parse(localStorage.getItem('muassis-me')||'{}');$('pName').value=s.n||'';team=s.t||'';$('jCode').value=s.c||''}catch(_){}
-const setTeam=t=>{team=t;$('pkG').setAttribute('aria-pressed',t==='g');$('pkR').setAttribute('aria-pressed',t==='r')};
+let team='',pre=null,meS={};
+try{meS=JSON.parse(localStorage.getItem('muassis-me')||'{}')||{}}catch(_){}
+$('pName').value=meS.n||'';team=meS.t||'';$('jCode').value=meS.c||'';
+const setTeam=t=>{team=t;$('join').dataset.t=t||'';$('pkG').setAttribute('aria-pressed',t==='g');$('pkR').setAttribute('aria-pressed',t==='r')};
 if(team)setTeam(team);
 $('pkG').onclick=()=>setTeam('g');$('pkR').onclick=()=>setTeam('r');
-$('jCode').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);
+const jNote0=(t,k)=>{const e=$('jNote');e.textContent=t;e.classList.toggle('err',k==='err');e.classList.toggle('ok',k==='ok')};
+/* لو الجهاز محظور من الغرفة المكتوبة، رسالة الحظر تبقى ظاهرة بدل رسائل الاتصال */
+const jNote=(t,k)=>{const c=$('jCode').value;if(c.length===4&&isBanned(c)&&k!=='err'){jNote0('المقدّم منعك من هذي الغرفة','err');return}jNote0(t,k)};
+/* حالة الغرفة تبان قبل ما يكتب اللاعب اسمه، لأن الاتصال يبدأ أول ما يعرف الرمز */
+const JST={connecting:['جاري الاتصال بالغرفة…',''],found:['الغرفة موجودة ✓','ok'],notfound:['ما لقينا الغرفة — تأكد من الرمز','err'],hostoff:['المقدّم مو متصل الحين، انتظره يرجع','err']};
+/* توست بسيط (يستخدمه أي جزء) */
+let toastT=null;
+const toast=t=>{let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';e.setAttribute('role','status');document.body.appendChild(e)}
+ clearTimeout(toastT);e.classList.remove('out');e.textContent=t;e.hidden=false;
+ toastT=setTimeout(()=>{e.classList.add('out');toastT=setTimeout(()=>{e.hidden=true;e.classList.remove('out')},200)},2600)};
+/* واجهة حالة الاتصال في صفحة البداية: شريط تقدّم + تلميح بعد 8 ثوانٍ + زر إعادة محاولة */
+let jHintT=null;
+const joinUI=s=>{const conn=s==='connecting',bad=s==='notfound'||s==='hostoff';
+ $('jProg').hidden=!conn;$('jRetry').hidden=!bad;
+ if(!conn){clearTimeout(jHintT);jHintT=null;$('jHint').hidden=true}
+ else if(!jHintT&&$('jHint').hidden)jHintT=setTimeout(()=>{jHintT=null;if(pre&&pre.status()==='connecting')$('jHint').hidden=false},8000);
+ if(!s){jNote('اطلب رمز الغرفة من المقدّم.');return}
+ const x=JST[s];if(x)jNote(x[0]+(s==='found'&&$('jMe').hidden?' اكتب اسمك واختر فريقك.':''),x[1])};
+const preConnect=(code,salt)=>{if(pre&&pre.code===code)return pre;if(pre){pre.leave();pre=null}
+ const r=playerRoom(code,salt||'');if(!r.ok){joinUI('');jNote('ما تحمّلت مكتبة الاتصال. تأكد من الإنترنت وحدّث الصفحة.','err');return null}pre=r;
+ r.onStatus(s=>{if(pre!==r||!$('pv').hidden)return;joinUI(s)});
+ /* المقدّم فك الحظر؟ أول حالة توصل بدون بصمتي في قائمة الحظر تفك القفل عن هذا الجهاز */
+ r.on('st',m=>{const d=m.data;if(pre!==r||!d||!isBanned(code))return;if(Array.isArray(d.ban)&&!d.ban.includes(PUB)){setBan(code,false);showMe($('jCode').value)}});
+ r.on('kick',()=>{if(pre!==r)return;setBan(code,true);showMe($('jCode').value)});return r};
+const preSalt=c=>{const H=parseHash();return H&&!H.tv&&H.code===c?H.salt:(pre&&pre.code===c&&pre.salt)||''};
+/* إعادة المحاولة: اتصال جديد من الصفر (يصفّر كل المهل) */
+$('jRetry').onclick=()=>{const c=$('jCode').value;if(c.length!==4)return;const s=preSalt(c);if(pre){pre.leave();pre=null}joinUI('connecting');preConnect(c,s)};
+/* نفس المتصفح مسجّل في هذي الغرفة: ما فيه تسجيل جديد، بس رجوع لنفس المدخل */
+const showMe=code=>{const on=!!(code&&meS.c===code&&meS.ok&&meS.n&&(meS.t==='g'||meS.t==='r'));
+ $('jMe').hidden=!on;$('pName').hidden=on;$('jGo').hidden=on;const pk=document.querySelector('#join .pick2');if(pk)pk.hidden=on;
+ if(on)$('jMeTxt').textContent='أنت مسجّل باسم «'+meS.n+'» · '+(meS.t==='r'?'الفريق الأحمر':'الفريق الأخضر');
+ /* محظور من هذي الغرفة على هذا الجهاز */
+ const bn=!!(code&&isBanned(code));$('jGo').disabled=bn;$('jBack').disabled=bn;if(bn)jNote('المقدّم منعك من هذي الغرفة','err')};
+$('jCode').oninput=e=>{const v=e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);
+ if(v.length===4){const H=parseHash();preConnect(v,H&&!H.tv&&H.code===v?H.salt:'');setTimeout(()=>{if(!$('pName').hidden&&!$('pName').value)$('pName').focus()})}
+ else{if(pre){pre.leave();pre=null}joinUI('')}
+ showMe(v.length===4?v:'')};
+const goBack=()=>{const c=$('jCode').value;if(c.length!==4||!meS.n||isBanned(c))return;try{sessionStorage.setItem('muassis-in',c)}catch(_){}beep(660);player(c,meS.n,meS.t)};
+$('jBack').onclick=goBack;
+$('jNotMe').onclick=()=>{meS={...meS,c:''};showMe('');jNote('بتدخل بنفس جهازك، والاسم الجديد بيحل محل القديم');$('pName').focus()}; /* نفس الـ uid: أي اسم جديد يعدّل نفس المدخل عند المقدّم */
 $('hostCard').hidden=false;
-const tvH=/^#tv(\d{4})$/.exec(location.hash);
-if(tvH)setTimeout(()=>screen(tvH[1]));
-else{const h=location.hash.replace(/\D/g,'').slice(0,4);if(h.length===4){$('jCode').value=h;$('jNote').textContent='رمز الغرفة جاهز. اكتب اسمك واختر فريقك.';$('hostCard').hidden=true}}
-try{const me=JSON.parse(localStorage.getItem('muassis-me')||'{}'),h=location.hash.replace(/\D/g,'');if(!tvH&&h.length===4&&me.c===h&&me.n&&me.t&&sessionStorage.getItem('muassis-in')===h){setTimeout(()=>player(h,me.n,me.t))}}catch(_){}
+const HS0=parseHash();
+if(HS0&&HS0.tv)setTimeout(()=>screen(HS0.code,HS0.salt));
+else{const h=HS0?HS0.code:location.hash.replace(/\D/g,'').slice(0,4);if(h.length===4){$('jCode').value=h;jNote('رمز الغرفة جاهز. اكتب اسمك واختر فريقك.');$('hostCard').hidden=true;preConnect(h,HS0?HS0.salt:'');showMe(h)}}
+/* فتح رابط دعوة ثاني والصفحة مفتوحة أصلًا: ابدأ من جديد بالرمز الجديد */
+addEventListener('hashchange',()=>{if(!$('home').hidden)location.reload()});
+try{const h=HS0&&!HS0.tv?HS0.code:'';if(h&&meS.c===h&&meS.n&&meS.t&&!isBanned(h)&&sessionStorage.getItem('muassis-in')===h){setTimeout(()=>player(h,meS.n,meS.t))}}catch(_){}
 let saved=null;try{saved=JSON.parse(localStorage.getItem('muassis-host')||'null')}catch(_){}
 if(saved&&saved.cells&&Date.now()-(saved.at||0)<6*3600e3){$('resume').hidden=false;$('resume').textContent='كمّل اللعبة السابقة'+(saved.code?' (الغرفة '+saved.code+')':'')}
 $('resume').onclick=()=>host(saved,saved.code,true);
 $('mkRoom').onclick=()=>{beep(660);host(null,String(1000+Math.floor(Math.random()*9000)))};
 $('solo').onclick=()=>host(null,'');
 $('join').addEventListener('submit',e=>{e.preventDefault();
- const n=$('pName').value.trim().slice(0,20),c=$('jCode').value;
- if(c.length!==4){$('jNote').textContent='رمز الغرفة 4 أرقام';return}
- if(!n){$('jNote').textContent='اكتب اسمك';return}
- if(!team){$('jNote').textContent='اختر فريقك';return}
- try{localStorage.setItem('muassis-me',JSON.stringify({n,t:team,c}))}catch(_){}
+ const c=$('jCode').value;
+ if(!$('jMe').hidden){goBack();return}
+ const n=$('pName').value.trim().replace(/\s+/g,' ').slice(0,16);
+ if(c.length!==4){jNote('رمز الغرفة 4 أرقام','err');return}
+ if(isBanned(c)){jNote('المقدّم منعك من هذي الغرفة','err');return}
+ if(!cleanN(n)){jNote('اكتب اسمك','err');return}
+ if(!team){jNote('اختر فريقك','err');return}
+ /* الرمز غلط أكيد (ما فيه غرفة على أي طريق): لا تدخّله شاشة فاضية، وأعطه إعادة محاولة */
+ if(pre&&pre.code===c&&pre.status()==='notfound'){joinUI('notfound');navigator.vibrate?.(80);$('jCode').focus();return}
+ meS={n,t:team,c,ok:meS.c===c&&meS.ok?1:0};try{localStorage.setItem('muassis-me',JSON.stringify(meS))}catch(_){}
  try{sessionStorage.setItem('muassis-in',c)}catch(_){}
  beep(660);player(c,n,team)});
 
 /* ========== المقدّم ========== */
 function host(saved,code,resumed){
 $('home').hidden=true;$('hv').hidden=false;
-let S,room=null,peers=[];
-const L={curT:'g',curN:'',q:Math.floor(Math.random()*1e9),open:false,queue:[],tried:[],cur:null,left:0,letter:'',steal:null,sLeft:0,ended:false,qt:'',pick:-1};
+let S,room=null,peers=[],stopped=false; /* stopped: الغرفة انتقلت لتبويب ثاني، فهذا التبويب ما يحفظ شي */
+/* رقم السؤال للجرس عشوائي: ما أحد يقدر يتوقّع الرقم الجاي ويضغط قبل ما ينفتح السؤال */
+const nq=()=>{try{return crypto.getRandomValues(new Uint32Array(1))[0]}catch(_){return Math.floor(Math.random()*4e9)}};
+const L={curT:'g',curN:'',q:nq(),bx0:0,open:false,queue:[],tried:[],cur:null,left:0,letter:'',steal:null,sLeft:0,ended:false,qt:'',pick:-1};
 const fresh=()=>[...LET].sort(()=>Math.random()-.5).slice(0,N*N).map(x=>({l:x,o:''}));
 S=saved||{cells:fresh(),pts:{g:0,r:0},turn:'g',hist:[],names:{g:'فريق النخلة',r:'فريق الصقر'},secs:'15',steal:'120',goal:'2',qi:{},code};
+if(S.code&&!/^[a-z]{6}$/.test(S.salt||''))S.salt=rnd(6);
+const objOr=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+/* سجل الهوية لهذي الغرفة: يرجع مع الاستكمال، وكل اللاعبين يرجعون لنفس أماكنهم بنفس الـ uid */
+const idReset=()=>{S.roster={};S.ban=[];S.banN={};S.kk={};S.okd=[];S.lockT={}};
+S.ban=Array.isArray(S.ban)?S.ban.filter(okUid):[];S.lockT=objOr(S.lockT);S.roster=objOr(S.roster);S.banN=objOr(S.banN);S.kk=objOr(S.kk);S.okd=Array.isArray(S.okd)?S.okd.filter(okUid):[];S.lock=!!S.lock;S.approve=!!S.approve;if(resumed)S.started=true;
+for(const u in S.roster){const r=S.roster[u];if(!okUid(u)||!r||typeof r!=='object'||!cleanN(r.n))delete S.roster[u]}
 window.claude?.hot?.snapshot?.(()=>({S}));
 $('nameG').value=S.names.g;$('nameR').value=S.names.r;$('secs').value=S.secs;$('steal').value=S.steal||'120';$('goal').value=S.goal;
 
@@ -435,104 +1089,271 @@ const path=t=>{const start=S.cells.map((x,i)=>i).filter(i=>S.cells[i].o===t&&(t=
  const prev={};const q=[...start];start.forEach(i=>prev[i]=-1);
  while(q.length){const i=q.shift();if(t==='g'?i%N===N-1:i>=N*(N-1)){const p=[];let k=i;while(k!==-1){p.push(k);k=prev[k]}return p}
   for(const j of nb(i))if(!(j in prev)&&S.cells[j].o===t){prev[j]=i;q.push(j)}}return null};
-let popI=-1;
-function draw(){
- const wp=[...(path('g')||[]),...(path('r')||[])];
+let popI=-1,hexN=[],hexT=[];
+/* اللوحة تنبني مرة وحدة، وبعدها نحدّث الكلاسات والحروف بس (عشان الانتقالات والأداء) */
+const buildBoard=()=>{
  svg.innerHTML=
   `<rect x="0" y="0" width="${VW}" height="${PAD-6}" rx="10" fill="var(--r)"/><rect x="0" y="${VH-PAD+6}" width="${VW}" height="${PAD-6}" rx="10" fill="var(--r)"/>`+
   `<rect x="0" y="${PAD}" width="${PAD-6}" height="${VH-PAD*2}" rx="10" fill="var(--g)"/><rect x="${VW-PAD+6}" y="${PAD}" width="${PAD-6}" height="${VH-PAD*2}" rx="10" fill="var(--g)"/>`+
-  S.cells.map((c,i)=>{const[x,y]=pos(i);return`<g class="hex ${c.o||'n'}${wp.includes(i)?' win':''}${i===popI?' pop':''}" data-i="${i}" tabindex="0" role="button" aria-label="حرف ${c.l}${c.o?(c.o==='g'?'، للأخضر':'، للأحمر'):''}"><polygon points="${pts(x,y,R-2)}"/><text x="${x}" y="${y+3}">${c.l}</text></g>`}).join('');
+  S.cells.map((c,i)=>{const[x,y]=pos(i);return`<g class="hex n" data-i="${i}" tabindex="0" role="button"><polygon points="${pts(x,y,R-2)}"/><text x="${x}" y="${y+3}"></text></g>`}).join('');
+ hexN=S.cells.map((c,i)=>svg.querySelector(`[data-i="${i}"]`));hexT=hexN.map(g=>g&&g.querySelector('text'))};
+svg.addEventListener('animationend',e=>{if(e.animationName==='pop'){const g=e.target.closest&&e.target.closest('.hex');if(g)g.classList.remove('pop')}});
+function draw(){
+ const gp=path('g')||[],rp=path('r')||[],wo={};
+ gp.forEach((i,k)=>wo[i]=gp.length-1-k);rp.forEach((i,k)=>wo[i]=rp.length-1-k); /* يضوي المسار من بدايته */
+ if(hexN.length!==S.cells.length||!hexN[0]||hexN[0].isConnected===false)buildBoard();
+ S.cells.forEach((c,i)=>{const g=hexN[i];if(!g)return;
+  const cls='hex '+(c.o||'n')+(i in wo?' win':'')+(L.open&&L.pick===i?' pick':'')+(g.classList.contains('pop')&&i!==popI?' pop':'');
+  if(i in wo)g.style.setProperty('--i',Math.min(wo[i],15));
+  if(g.getAttribute('class')!==cls)g.setAttribute('class',cls);
+  if(i===popI&&!reduce){void g.getBoundingClientRect();g.classList.add('pop')}
+  const t=hexT[i];if(t&&t.textContent!==c.l)t.textContent=c.l;
+  const al='حرف '+c.l+(c.o?(c.o==='g'?'، للأخضر':'، للأحمر'):'');
+  if(g.getAttribute('aria-label')!==al)g.setAttribute('aria-label',al)});
  popI=-1;
  $('ptsG').textContent=S.pts.g;$('ptsR').textContent=S.pts.r;
  $('turn').textContent='الدور على: '+S.names[S.turn];
- $('turn').style.color=S.turn==='g'?'var(--g)':'var(--r)';
- $('lbNG').textContent=S.names.g;$('lbNR').textContent=S.names.r;
- try{S.at=Date.now();localStorage.setItem('muassis-host',JSON.stringify(S))}catch(_){}
+ $('turn').style.color=S.turn==='g'?'var(--g-tint)':'var(--r-tint)';
+ $('lbNG').textContent=S.names.g;$('lbNR').textContent=S.names.r;renderStart();
+ if(!stopped)try{S.at=Date.now();localStorage.setItem('muassis-host',JSON.stringify(S))}catch(_){}
  bc();
 }
 svg.addEventListener('click',e=>{const g=e.target.closest('.hex');if(g)open(+g.dataset.i)});
 svg.addEventListener('keydown',e=>{const g=e.target.closest('.hex');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+g.dataset.i)}});
 
-/* اللاعبين */
-const pl=p=>{const x=p&&p.presence||{};return{n:typeof x.n==='string'?x.n.slice(0,20):'',t:x.t==='r'?'r':'g',b:x.b,u:typeof x.u==='string'?x.u.slice(0,40):''}};
-const uidOf=id=>{const p=peers.find(x=>x.peer===id);return(p&&pl(p).u)||id};
-const info=id=>{const p=peers.find(x=>x.peer===id);return p?pl(p):{n:'لاعب',t:'g'}};
-const players=()=>peers.filter(p=>!p.sameTab&&pl(p).n);
-function renderPlayers(){
- for(const t of['g','r']){const ps=players().filter(p=>pl(p).t===t),h=ps.map(p=>`<span>${esc(pl(p).n)}</span>`).join('');
-  $(t==='g'?'plG':'plR').innerHTML=h;$(t==='g'?'lbG':'lbR').innerHTML=h||'<span style="opacity:.7">بانتظار اللاعبين…</span>';$(t==='g'?'lbCG':'lbCR').textContent=ps.length}
-}
+/* اللاعبين — الهوية = uid ثابت لكل متصفح. S.roster هو المرجع (محفوظ مع الاستكمال) */
+/* الفريق يتقفل بعد بدء اللعب: المقدّم يتجاهل تغيير الفريق من اللاعب */
+let fin={},pend={},outL=new Set(),outF=new Set(),rosT=null;
+const pl=p=>{const x=p&&p.presence||{},u=p&&p.peer,lt=u&&S.lockT[u],r=u&&S.roster[u];return{n:fin[u]||cleanN(x.n),t:lt==='g'||lt==='r'?lt:x.t==='r'?'r':x.t==='g'?'g':(r&&r.t)||'g',b:x.b,u,j:+x.j||0,off:!!x.off,bx:+x._bx||0}};
+const uidOf=id=>id;
+const info=id=>{const p=peers.find(x=>x.peer===id);if(p)return pl(p);const r=S.roster[id];return r?{n:fin[id]||r.n,t:S.lockT[id]||r.t||'g'}:{n:'لاعب',t:'g'}};
+const isOut=p=>{const k=S.kk[p.peer];return!!k&&k[0]===(+(p.presence||{}).j||0)};
+const players=()=>peers.filter(p=>!p.sameTab&&!(p.presence||{}).tv&&S.roster[p.peer]&&cleanN((p.presence||{}).n)&&!S.ban.includes(p.peer)&&!isOut(p));
+/* أسماء نهائية: أول من دخل ياخذ الاسم، والثاني «محمد ٢» وهكذا (نفس الاسم بعد توحيد الهمزات والتشكيل) */
+const calcFin=()=>{const cnt={};fin={};Object.entries(S.roster).sort((a,b)=>(a[1].at||0)-(b[1].at||0)).forEach(([u,r])=>{const k=nKey(r.n),c=cnt[k]=(cnt[k]||0)+1;fin[u]=c===1?r.n:r.n.slice(0,17).trim()+' '+arD(c)})};
+/* يطابق الحضور مع السجل: قبول جديد / قفل / موافقة يدوية / تغيير اسم (مرة كل 5 ثوانٍ) */
+let newAt=[]; /* أوقات آخر دخولات جديدة: حد 10 كل 5 ثوانٍ ضد سيل هويات وهمية */
+const syncRoster=()=>{const now=Date.now(),np={};let ch=false,nw=false,later=false,over=0;outL=new Set();outF=new Set();newAt=newAt.filter(x=>now-x<5000);
+ for(const p of peers){if(p.sameTab)continue;const x=p.presence||{},u=p.peer;if(x.tv||!okUid(u))continue;
+  const n=cleanN(x.n);if(!n||S.ban.includes(u))continue;
+  if(S.kk[u]){if(isOut(p))continue;delete S.kk[u];ch=true} /* دخل من جديد بعد ما انطلع */
+  const t=x.t==='r'?'r':'g',r=S.roster[u],j=+x.j||0;
+  if(!r){
+   if(S.lock){outL.add(u);continue}
+   if(Object.keys(S.roster).length>=40){outF.add(u);continue}
+   if(S.approve&&!S.okd.includes(u)){np[u]={n,t};continue}
+   if(newAt.length>=10&&!S.okd.includes(u)){over++;np[u]={n,t,auto:1};continue} /* دخول كثير مرة وحدة: ينتظر ثواني */
+   newAt.push(now);S.roster[u]={n,t,j,at:now,nAt:now};ch=true;nw=true;continue}
+  if(r.j!==j){r.j=j;ch=true} /* رقم دخوله الحالي: عشان «أخرجه» يشتغل حتى لو كان فاصل */
+  if(!S.lockT[u]&&r.t!==t){r.t=t;ch=true}
+  if(r.n!==n){if(now-(r.nAt||0)>=5000){r.n=n;r.nAt=now;ch=true}else later=true}}
+ if(over>15&&!S.approve){S.approve=true;for(const u in S.roster)if(!S.okd.includes(u))S.okd.push(u);ch=true;toast('دخول كثير مرة وحدة، فعّلنا الموافقة اليدوية')}
+ {const ks=Object.keys(np);if(ks.length>20)ks.slice(20).forEach(u=>delete np[u])} /* حد أعلى لقائمة الانتظار */
+ if(Object.keys(np).some(u=>!pend[u]&&!np[u].auto)){beep(520,.2);const u=Object.keys(np).find(u=>!pend[u]&&!np[u].auto);toast('يبي يدخل: '+np[u].n)}
+ pend=np;
+ if(ch){calcFin();saveS()}
+ if((later||over)&&!rosT)rosT=setTimeout(()=>{rosT=null;syncRoster();lockTeams();renderPlayers();bc()},over?1500:5100);
+ renderGate();return nw};
+/* قفل الفريق بعد البدء: لكل اللي في السجل (حتى الفاصلين)، مو بس المتصلين لحظة البدء */
+const lockTeams=()=>{if(!S.started)return;for(const u in S.roster)if(!S.lockT[u])S.lockT[u]=S.roster[u].t==='r'?'r':'g';for(const p of players())if(!S.lockT[p.peer])S.lockT[p.peer]=pl(p).t};
+const saveS=()=>{if(stopped)return;try{S.at=Date.now();localStorage.setItem('muassis-host',JSON.stringify(S))}catch(_){}};
+/* إخراج: k = أخرجه (يقدر يرجع)، d = رفض الدخول، b = حظر من الغرفة */
+const outP=(u,kind)=>{if(!okUid(u))return;const p=peers.find(x=>x.peer===u),j=p?+(p.presence||{}).j||0:+(S.roster[u]&&S.roster[u].j)||0,nm=fin[u]||(S.roster[u]&&S.roster[u].n)||(pend[u]&&pend[u].n)||(p&&cleanN((p.presence||{}).n))||'اللاعب';
+ if(kind==='b'){if(!S.ban.includes(u))S.ban.push(u);S.banN[u]=nm;room&&room.kick(u)}else S.kk[u]=[j,kind];
+ delete S.roster[u];delete S.lockT[u];S.okd=S.okd.filter(x=>x!==u);delete pend[u];
+ L.queue=L.queue.filter(x=>x!==u);
+ if(L.cur===u)fail(); /* كان يجاوب: تنحسب محاولة، وقواعد الفرصة للفريق الثاني تمشي كالعادة */
+ calcFin();saveS();renderPlayers();renderGate();advance();
+ if(kind!=='d')toast(kind==='b'?'انحظر '+nm:'طلع '+nm+' من الغرفة')};
+const unbanP=u=>{S.ban=S.ban.filter(x=>x!==u);delete S.banN[u];room&&room.unban&&room.unban(u);saveS();renderGate();bc()};
+const moveP=u=>{const t=info(u).t;S.lockT[u]=other(t);if(S.roster[u])S.roster[u].t=other(t);L.queue=L.queue.filter(x=>x!==u);saveS();renderPlayers();advance()};
+/* قائمة اللاعب (تنفتح من زر ×) */
+const menu=document.createElement('div');menu.className='pmenu';menu.id='pMenu';menu.setAttribute('role','menu');menu.hidden=true;document.body.appendChild(menu);
+let mTrig=null;
+const refocus=t=>{const f=t&&t.isConnected?t:document.querySelector('#hv .kx')||$('startGame');try{f&&f.focus({preventScroll:true})}catch(_){}};
+const closeMenu=back=>{const t=mTrig;menu.hidden=true;menu.dataset.u='';mTrig=null;if(back)refocus(t)};
+const openMenu=(u,btn)=>{const nm=info(u).n;mTrig=btn;menu.setAttribute('aria-label','خيارات '+nm);
+ menu.innerHTML=`<b role="presentation">${esc(nm)}</b><button type="button" role="menuitem" data-a="mv">انقل للفريق الثاني</button><button type="button" role="menuitem" data-a="k">أخرجه</button><button type="button" role="menuitem" class="dz" data-a="b">احظره</button><button type="button" role="menuitem" data-a="x">إلغاء</button>`;
+ menu.dataset.u=u;menu.hidden=false;const r=btn.getBoundingClientRect(),w=menu.offsetWidth,h=menu.offsetHeight;
+ menu.style.top=Math.max(8,Math.min(innerHeight-h-8,r.bottom+6))+'px';menu.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';
+ menu.querySelector('button').focus()};
+menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const u=menu.dataset.u,a=b.dataset.a,nm=info(u).n,t=mTrig;closeMenu();
+ if(a==='mv')moveP(u);else if(a==='k')outP(u,'k');else if(a==='b'){if(confirm('متأكد تحظر «'+nm+'»؟ ما يقدر يرجع لهذي الغرفة من نفس الجهاز'))outP(u,'b')}
+ setTimeout(()=>refocus(t))});
+/* أسهم/Home/End بين الخيارات، وTab أو خروج التركيز يقفل القائمة */
+menu.addEventListener('keydown',e=>{const it=[...menu.querySelectorAll('[role=menuitem]')],i=it.indexOf(document.activeElement);let n=-1;
+ if(e.key==='ArrowDown')n=(i+1)%it.length;else if(e.key==='ArrowUp')n=(i-1+it.length)%it.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=it.length-1;
+ else if(e.key==='Tab'){e.preventDefault();closeMenu(true);return}
+ if(n>=0){e.preventDefault();it[n].focus()}});
+menu.addEventListener('focusout',e=>{if(!menu.hidden&&e.relatedTarget&&!menu.contains(e.relatedTarget)&&e.relatedTarget!==mTrig)closeMenu()});
+document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!e.target.closest('.kx'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){e.preventDefault();closeMenu(true)}});
+$('hv').addEventListener('click',e=>{const b=e.target.closest('.kx');if(!b)return;const u=b.dataset.u;if(!menu.hidden&&menu.dataset.u===u){closeMenu();return}openMenu(u,b)});
+/* شرائح اللاعبين (المطوّر 4): مفتاحها uid، تتحدّث بالفرق وما تنبني من جديد كل مرة.
+   المتصل = نقطة مليانة، اللي فصل وهو بالسجل = حلقة فاضية وشفافية (ما يختفي فجأة). زر × يفتح قائمة: نقل/إخراج/حظر */
+const XSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const bench=()=>{const m=new Map();
+ for(const p of players()){if(m.has(p.peer))continue;const x=pl(p);m.set(p.peer,{u:p.peer,n:x.n,t:x.t,off:x.off})}
+ for(const u in S.roster){if(m.has(u)||S.ban.includes(u))continue;const r=S.roster[u];m.set(u,{u,n:fin[u]||r.n,t:S.lockT[u]||r.t||'g',off:true})}
+ const at=u=>+(S.roster[u]&&S.roster[u].at)||0;return[...m.values()].sort((a,b)=>at(a.u)-at(b.u))};
+const chipLab=it=>'خيارات '+it.n+(it.off?' (غير متصل)':'');
+const chipHtml=it=>`<span class="pc${it.off?' off':''}" data-u="${esc(it.u)}"><i class="dot" aria-hidden="true"></i><span class="pn">${esc(it.n)}</span><button type="button" class="kx" data-u="${esc(it.u)}" aria-label="${esc(chipLab(it))}" aria-haspopup="menu">${XSVG}</button></span>`;
+const chipM={};
+function drawChips(id,list,empty){const box=$(id);if(!box)return;
+ if(typeof box.insertBefore!=='function'||!box.children){box.innerHTML=list.map(chipHtml).join('')||(empty?`<p class="pempty">${esc(empty)}</p>`:'');return}
+ const M=chipM[id]||(chipM[id]=new Map()),seen=new Set();let k=0,prev=null;
+ if(list.length&&box._em&&box._em.parentNode===box)box._em.remove();
+ for(const it of list){seen.add(it.u);let c=M.get(it.u);
+  if(!c||c.parentNode!==box){const w=document.createElement('div');w.innerHTML=chipHtml(it);c=w.firstElementChild;M.set(it.u,c);
+   c.style.setProperty('--i',Math.min(k++,8));c.classList.add('in');setTimeout(()=>c.classList.remove('in'),800)}
+  const nm=c.querySelector('.pn'),kb=c.querySelector('.kx'),lab=chipLab(it);
+  if(nm.textContent!==it.n)nm.textContent=it.n;
+  if(kb.getAttribute('aria-label')!==lab)kb.setAttribute('aria-label',lab);
+  if(c.classList.contains('off')!==!!it.off)c.classList.toggle('off',!!it.off);
+  const want=prev?prev.nextSibling:box.firstChild;if(want!==c)box.insertBefore(c,want);prev=c}
+ for(const[u,c]of M)if(!seen.has(u)){c.remove();M.delete(u)}
+ for(const ch of[...box.children])if(ch!==box._em&&!(ch.dataset.u&&M.get(ch.dataset.u)===ch))ch.remove();
+ if(!list.length&&empty&&!(box._em&&box._em.parentNode===box)){const e=box._em||(box._em=document.createElement('p'));e.className='pempty';e.textContent=empty;box.appendChild(e)}}
+let benchN={g:0,r:0};
+function renderStart(){const b=$('startGame'),w=$('startWhy'),a=$('startAny');if(!b||!w)return;
+ if(S.started){b.disabled=false;b.textContent='رجوع للعبة';w.textContent='';if(a)a.hidden=true;return}
+ const n=benchN,miss=!n.g||!n.r;b.disabled=miss;b.textContent='ابدأ اللعب';
+ w.textContent=!miss?'جاهزين: '+n.g+' ضد '+n.r:'لازم لاعب واحد على الأقل بكل فريق'+(!n.g&&!n.r?'':' — '+S.names[n.g?'r':'g']+' فاضي');
+ if(a)a.hidden=!miss}
+function renderPlayers(){const all=bench();
+ for(const t of['g','r']){const ls=all.filter(x=>x.t===t),on=ls.filter(x=>!x.off).length,away=ls.length-on;benchN[t]=ls.length;
+  drawChips(t==='g'?'plG':'plR',ls,'');drawChips(t==='g'?'lbG':'lbR',ls,'ما أحد انضم للحين — شارك الرمز');
+  const c=$(t==='g'?'lbCG':'lbCR');if(c.textContent!==String(ls.length))c.textContent=ls.length;
+  const o=$(t==='g'?'lbOG':'lbOR');if(o){const tx=!ls.length?'':away?on+' متصل · '+away+' فاصل':on===1?'متصل':'كلهم متصلين';if(o.textContent!==tx)o.textContent=tx}}
+ renderStart()}
+/* بوابة الدخول: قفل، موافقة يدوية، طلبات معلّقة، المحظورين */
+function renderGate(){
+ $('lockRoom').checked=!!S.lock;$('approve').checked=!!S.approve;
+ const tn=t=>t==='r'?'الأحمر':'الأخضر';
+ const ph=Object.entries(pend).map(([u,x])=>`<div><span>يبي يدخل: ${esc(x.n)} · ${tn(x.t)}</span><button type="button" class="btn g" data-ok="${esc(u)}">قبول</button><button type="button" class="btn ghost" data-no="${esc(u)}">رفض</button></div>`).join('');
+ setH($('pendL'),ph);setH($('pendR'),ph); /* يكتب بس إذا تغيّر: الأزرار ما تتبدل تحت إصبع المقدّم */
+ $('banD').hidden=!S.ban.length;setH($('banL'),S.ban.map(u=>`<div><span>${esc(S.banN[u]||'لاعب')}</span><button type="button" class="btn ghost" data-unban="${esc(u)}">فك الحظر</button></div>`).join(''))}
+$('hv').addEventListener('click',e=>{const b=e.target.closest('[data-ok],[data-no],[data-unban]');if(!b)return;
+ if(b.dataset.ok){const u=b.dataset.ok;if(!S.okd.includes(u))S.okd.push(u);syncRoster();lockTeams();saveS();renderPlayers();bc()}
+ else if(b.dataset.no)outP(b.dataset.no,'d');
+ else if(b.dataset.unban)unbanP(b.dataset.unban)});
+$('lockRoom').onchange=e=>{S.lock=e.target.checked;syncRoster();lockTeams();saveS();renderPlayers();bc();toast(S.lock?'الغرفة مقفلة: ما يدخل أحد جديد':'الغرفة مفتوحة')};
+$('approve').onchange=e=>{S.approve=e.target.checked;if(S.approve)for(const u in S.roster)if(!S.okd.includes(u))S.okd.push(u);syncRoster();saveS();renderPlayers();bc()};
+/* اللي في الحالة العامة: بصمات pub بس، أبدًا uid ولا الجواب */
+const P=u=>pubOf(u);
 function bc(){if(!room||!S)return;
- room.emit('st',{cells:S.cells.map(c=>[c.l,c.o]),win:S.lastWin||'',q:L.q,open:L.open,ended:L.ended,letter:L.letter,cur:L.cur,curN:L.cur?L.curN:'',curT:L.cur?L.curT:'',left:L.left,steal:L.steal,sLeft:L.sLeft,queue:L.queue,tried:L.tried,pts:S.pts,names:S.names,turn:S.turn,qt:L.open?L.qt:'',pick:L.open?L.pick:-1}).catch(e=>{if(e&&e.code==='not_permitted')$('net').textContent='هذا الحساب ما يقدر يشغّل شاشة المقدّم.'})}
+ room.emit('st',{cells:S.cells.map(c=>[c.l,c.o]),win:S.lastWin||'',q:L.q,open:L.open,ended:L.ended,letter:L.letter,cur:L.cur?P(L.cur):null,curN:L.cur?L.curN:'',curT:L.cur?L.curT:'',left:L.left,steal:L.steal,sLeft:L.sLeft,queue:L.queue.map(P),tried:L.tried.map(P),pts:S.pts,names:S.names,turn:S.turn,qt:L.open?L.qt:'',pick:L.open?L.pick:-1,
+  pl:players().map(p=>{const x=pl(p);return[P(p.peer),x.n,x.t,x.off?0:1]}),wait:Object.keys(pend).map(P),out:[...outL].map(P),full:[...outF].map(P),lock:S.lock?1:0,
+  kk:Object.entries(S.kk).map(([u,k])=>[P(u),k[0],k[1]])}).catch(e=>{if(e&&e.code==='not_permitted')$('net').textContent='ما قدرنا ننشر للغرفة. أنشئ غرفة جديدة أو حدّث الصفحة.'})}
 
 /* الجرس */
-let bt=null,stt=null;
-const stopB=()=>{clearInterval(bt);bt=null};
-const stopS=()=>{clearInterval(stt);stt=null};
+let bt=null,stt=null,cur=-1,tick=null,left=0,btF=null,sttF=null,tickF=null;
+const stopB=()=>{clearInterval(bt);bt=null;btF=null};
+const stopS=()=>{clearInterval(stt);stt=null;sttF=null};
+/* المؤقتات تحسب من موعد نهاية ثابت (مو عدّ نبضات)، فلو التبويب بالخلفية وتأخرت النبضات يبقى الوقت صحيح، ولما يرجع يتحدّث فورًا */
+const left0=u=>Math.max(0,Math.ceil((u-Date.now())/1000));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;btF&&btF();sttF&&sttF();tickF&&tickF();bc()});
 function advance(){
  if(L.open&&!L.cur&&!L.ended){const nx=L.queue.find(x=>!L.tried.includes(uidOf(x))&&(!L.steal||info(x).t===L.steal));
   if(nx){L.cur=nx;L.curT=info(nx).t;L.curN=info(nx).n;flash(L.curT);stopClock();beep(880,.4);hot();
-   if(!L.steal){L.left=ANS;stopB();bt=setInterval(()=>{L.left--;if(L.left<=0){beep(300,.5);fail()}else{beep(500,.08);renderBuzz();bc()}},1000)}}}
+   if(!L.steal){L.left=ANS;L.until=Date.now()+ANS*1000;stopB();btF=()=>{const l=left0(L.until);if(l===L.left)return;L.left=l;if(l<=0){beep(300,.5);fail()}else{beep(500,.08);renderBuzz();bc()}};bt=setInterval(btF,250)}}}
  renderBuzz();bc()}
 function fail(){
  const was=L.cur;stopB();
  if(was){L.tried.push(uidOf(was));L.cur=null}
  if(!L.steal&&was){ // الفرصة تنتقل للفريق الثاني
-  L.steal=other(L.curT);L.sLeft=+S.steal||120;L.q++;L.queue=[];hot();
-  stopS();stt=setInterval(()=>{L.sLeft--;if(L.sLeft<=0){stopS();L.sLeft=0;if(!L.cur)endQ()}renderBuzz();bc()},1000);
+  L.steal=other(L.curT);L.sLeft=+S.steal||120;L.sUntil=Date.now()+L.sLeft*1000;L.q=nq();L.bx0=room&&room.rx?room.rx():0;L.queue=[];hot();
+  stopS();sttF=()=>{const l=left0(L.sUntil);if(l===L.sLeft&&l>0)return;L.sLeft=l;if(l<=0){stopS();if(!L.cur)endQ()}renderBuzz();bc()};stt=setInterval(sttF,250);
  }else if(L.steal&&was){endQ();return}
  advance()}
 function endQ(){stopB();stopS();L.ended=true;L.cur=null;beep(220,.6);$('dA').hidden=false;renderBuzz();bc()}
-function resetBuzz(){L.q++;L.queue=[];L.tried=[];L.cur=null;L.steal=null;L.sLeft=0;L.ended=false;stopB();stopS();renderBuzz();bc()}
+/* جرس جديد لنفس السؤال أو لسؤال ثاني: الجواب يرجع مخفي (لو الشاشة مشاركة ما ينكشف للاعبين) */
+function resetBuzz(){L.q=nq();L.bx0=room&&room.rx?room.rx():0;L.queue=[];L.tried=[];L.cur=null;L.steal=null;L.sLeft=0;L.ended=false;$('dA').hidden=true;$('show').setAttribute('aria-pressed','false');stopB();stopS();renderBuzz();bc()}
 const flash=t=>{const f=$('flash');f.style.background=t==='r'?'var(--r)':'var(--g)';f.classList.remove('on');void f.offsetWidth;f.classList.add('on')};
-const hot=()=>{const b=$('bz');b.classList.remove('hot');void b.offsetWidth;b.classList.add('hot')};
+const hot=()=>{if(reduce)return;const b=$('bz');b.classList.remove('hot');void b.offsetWidth;b.classList.add('hot')};
+$('bz').addEventListener('animationend',e=>{if(e.animationName==='hot')$('bz').classList.remove('hot')});
+/* شريط الوقت تحت رأس السؤال: يتبع النافذة الشغّالة (5 ثوانٍ للي ضغط، وقت الفريق الثاني، أو انتظار الجرس) */
+const setBar=(el,p,cls)=>{if(!el)return;p=Math.max(0,Math.min(1,p));const old=+el.dataset.p;const up=!(old>=0)||p>old;
+ el.classList.toggle('jump',up||reduce);el.style.setProperty('--p',p.toFixed(3));el.dataset.p=p;if(cls!==undefined&&el.dataset.c!==cls){el.dataset.c=cls;el.className='tbar dbar'+(cls?' '+cls:'')+(up||reduce?' jump':'')}};
+const dBar=()=>{const b=$('dBar');if(!L.open||L.ended){setBar(b,0,'off');return}
+ if(L.cur&&!L.steal){setBar(b,L.left/ANS,L.curT+(L.left<=2?' low':''));return}
+ if(L.steal){setBar(b,L.sLeft/(+S.steal||120),L.steal+(L.sLeft<=10?' low':''));return}
+ const tot=+S.secs;if(!tot||!tick){setBar(b,tot&&left<=0?0:1,tot&&left<=0?'off':'');return}
+ setBar(b,left/tot,left<=5?'low':'')};
 function renderBuzz(){
+ dBar();
+ const sb=$('bzBar');if(sb){const on=!!L.steal&&!L.ended;sb.hidden=!on;if(on)setBar(sb,L.sLeft/(+S.steal||120))}
  const box=$('bz');if(!room){box.hidden=true;return}box.hidden=false;
  const c=L.cur?{n:L.curN,t:L.curT}:null,ring=(v,max,txt)=>`<span class="ring" style="--p:${Math.max(0,v/max*100)}%"><i>${txt}</i></span>`;
- box.className='bz'+(c?' '+c.t:L.steal?' '+L.steal:'');
- let h;
+ {const nc='bz'+(c?' '+c.t:L.steal?' '+L.steal:'')+(box.classList.contains('hot')?' hot':'');if(box.className!==nc)box.className=nc}
+ let h,rg='';
  if(L.ended)h='انتهت الفرصة. ما أحد أخذ الخلية';
- else if(c&&!L.steal)h=`${esc(c.n)} يجاوب ${ring(L.left,ANS,L.left)}`;
- else if(c&&L.steal)h=`${esc(c.n)} يجاوب عن ${esc(S.names[L.steal])} ${ring(L.sLeft,+S.steal,mmss(L.sLeft))}`;
- else if(L.steal)h=`فرصة ${esc(S.names[L.steal])}: يتشاورون ${ring(L.sLeft,+S.steal,mmss(L.sLeft))}`;
+ else if(c&&!L.steal){h=`${esc(c.n)} يجاوب`;rg=ring(L.left,ANS,L.left)}
+ else if(c&&L.steal){h=`${esc(c.n)} يجاوب عن ${esc(S.names[L.steal])}`;rg=ring(L.sLeft,+S.steal||120,mmss(L.sLeft))}
+ else if(L.steal){h=`فرصة ${esc(S.names[L.steal])}: يتشاورون`;rg=ring(L.sLeft,+S.steal||120,mmss(L.sLeft))}
  else h=L.open?'الجرس مفتوح… بانتظار أول ضغطة':'الجرس مقفل';
- $('bzWho').innerHTML=h;
+ setH($('bzWho'),h);setH($('bzRing'),rg); /* العدّاد برا منطقة الإعلان: قارئ الشاشة يقول تغيّر الحالة بس، مو كل ثانية */
  const wait=L.queue.filter(x=>x!==L.cur&&!L.tried.includes(uidOf(x))).map(x=>esc(info(x).n));
  const out=peers.filter(p=>L.tried.includes(uidOf(p.peer))).map(p=>esc(pl(p).n));
- $('bzQ').innerHTML=(wait.length?'بعده: '+wait.join('، '):'')+(out.length?(wait.length?' · ':'')+'حاولوا: '+out.join('، '):'');
+ setH($('bzQ'),(wait.length?'بعده: '+wait.join('، '):'')+(out.length?(wait.length?' · ':'')+'حاولوا: '+out.join('، '):''));
  $('bzBtns').hidden=!c;
- if(c)$('ok').textContent='صح: الخلية لـ '+S.names[c.t];
+ if(c){const ok=$('ok'),lb=$('okL');if(lb)lb.textContent='صح: الخلية لـ '+S.names[c.t];else ok.textContent='صح: الخلية لـ '+S.names[c.t]}
 }
 
 /* الغرفة */
 const setNet=t=>{$('net').textContent=t;$('lbNet').textContent=t};
 if(S.code){$('codeChip').hidden=false;$('tvOpen2').hidden=false;$('codeTxt').textContent=S.code;$('lbCode').textContent=S.code;$('lobby').hidden=!!resumed;$('game').hidden=!resumed;setNet('جاري فتح الغرفة…')}
 else setNet('لعب على شاشة وحدة.');
-$('codeChip').onclick=()=>{$('lobby').hidden=false;$('game').hidden=true};
-$('startGame').onclick=()=>{$('lobby').hidden=true;$('game').hidden=false;beep(660)};
-const inv=()=>BASE+'#'+S.code;
+$('codeChip').onclick=()=>{copyTxt(inv()).then(()=>toast('تم نسخ رابط الغرفة '+S.code+' ✓'),()=>toast('رمز الغرفة: '+S.code)).catch(()=>{});$('lobby').hidden=false;$('game').hidden=true;renderStart()};
+const startG=()=>{const was=S.started;$('lobby').hidden=true;$('game').hidden=false;S.started=true;lockTeams();saveS();bc();if(!was)beep(660);renderStart()};
+$('startGame').onclick=startG;$('startAny')&&($('startAny').onclick=startG);
+const tail=()=>S.code+(S.salt?'-'+S.salt+(S.fp?'-'+S.fp:''):''); /* رمز-ملح-بصمة مفتاح المقدّم */
+const inv=()=>BASE+'#'+tail();
+/* نسخ: clipboard أولًا، وإذا ما توفّر (متصفح قديم/صفحة مو آمنة) نرجع لـ execCommand */
+const copyTxt=t=>navigator.clipboard&&window.isSecureContext!==false?navigator.clipboard.writeText(t):new Promise((ok,no)=>{try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();const r=document.execCommand('copy');a.remove();r?ok():no()}catch(e){no(e)}});
+let cpT=null;
 $('copy').onclick=()=>{const t=`تعال العب معنا «لعبة المؤسس»\n${inv()}\nرمز الغرفة: ${S.code}`;
- navigator.clipboard?.writeText(t).then(()=>{$('copy').textContent='تم النسخ'},()=>{$('copy').textContent='انسخ الرابط والرمز يدويًا'}).catch(()=>{})};
+ copyTxt(t).then(()=>{const b=$('copy');b.textContent='تم النسخ ✓';toast('تم نسخ الدعوة ✓ أرسلها للاعبين');clearTimeout(cpT);cpT=setTimeout(()=>{b.textContent='نسخ الدعوة'},2200)},()=>toast('ما قدرنا ننسخ، انسخ الرابط تحت الرمز يدويًا')).catch(()=>{})};
+/* الرابط في الردهة ينسخ بدل ما يفتح: لو فتحه المقدّم من نفس المتصفح يدخل كلاعب */
+$('lbLink').onclick=e=>{e.preventDefault();copyTxt(inv()).then(()=>toast('تم نسخ الرابط ✓'),()=>toast('ما قدرنا ننسخ، انسخه يدويًا')).catch(()=>{})};
 const showCode=()=>{$('codeTxt').textContent=S.code;$('lbCode').textContent=S.code;$('lbLink').textContent=inv();$('lbLink').href=inv()};
-if(S.code)(async()=>{showCode();
- for(let i=0;i<6&&!room;i++){try{room=await hostRoom(S.code)}catch(e){if(e==='unavailable-id'){if(resumed&&i<4){setNet('نرجّع الغرفة '+S.code+'…');await new Promise(r=>setTimeout(r,4000))}else{S.code=String(1000+Math.floor(Math.random()*9000));showCode()}}else{setNet(e==='lib'?'ما تحمّلت مكتبة الاتصال. تأكد من الإنترنت وحدّث الصفحة.':'ما قدرنا نفتح الغرفة. حدّث الصفحة وجرّب مرة ثانية.');return}}}
+if(S.code)(async()=>{showCode();calcFin();renderPlayers();
+ /* مفتاح توقيع المقدّم (يرجع مع الاستكمال): كل حالة تنرسل موقّعة، وبصمته داخل رابط الدعوة */
+ let hkey=null;try{hkey=await mkKey(S.hk)}catch(_){try{hkey=await mkKey(null)}catch(_){}}
+ if(!hkey){setNet('متصفحك ما يدعم الغرف الأونلاين. حدّثه أو جرّب متصفح ثاني.');return}
+ /* تبويب واحد للمقدّم لكل غرفة: لو مفتوحة في تبويب ثاني نسأل، وإذا وافق ناخذها منه وهو يوقف */
+ if(resumed&&await bcAsk('h'+S.code)){if(!confirm('الغرفة '+S.code+' مفتوحة في تبويب ثاني. تبي تكمّلها هنا؟ التبويب الثاني بيوقف.')){stopped=true;$('hv').inert=true;setNet('الغرفة مفتوحة في تبويب ثاني. كمّل من هناك.');toast('الغرفة مفتوحة في تبويب ثاني');return}
+  setNet('ناخذ الغرفة من التبويب الثاني…');await bcTake('h'+S.code)}
+ S.hk=hkey.jwk;S.fp=hkey.id.slice(0,10);showCode();saveS();
+ if(resumed)setNet('نرجّع الغرفة '+S.code+'…');
+ /* الغرفة تنفتح فورًا مع الإنشاء؛ لو فشل الاتصال نعيد المحاولة تلقائيًا بمهلة تزيد (1، 2، 4، 8 ثوانٍ) */
+ for(let i=0,nf=0;i<6&&!room;i++){try{room=await hostRoom(S.code,S.salt,!!resumed,hkey)}catch(e){if(e==='unavailable-id'){S.code=String(1000+Math.floor(Math.random()*9000));S.salt=rnd(6);idReset();showCode();setNet('نجهّز رمز ثاني…')}
+  else if(e==='lib'){setNet('ما تحمّلت مكتبة الاتصال. تأكد من الإنترنت وحدّث الصفحة.');return}
+  else if(nf<4){const w=1000*2**nf++;setNet('الاتصال بطيء… نعيد المحاولة بعد '+(w/1000)+' ث');await new Promise(r=>setTimeout(r,w));i--;setNet('جاري فتح الغرفة…')}
+  else{setNet('ما قدرنا نفتح الغرفة. تأكد من الإنترنت وحدّث الصفحة.');return}}}
  if(!room){setNet('ما قدرنا نفتح الغرفة. حدّث الصفحة.');return}
+ saveS();S.ban.forEach(u=>room.kick(u));
+ bcLive={code:'h'+S.code,onTake:async()=>{if(stopped)return;stopped=true;bcLive=null;const r=room;room=null;stopB();stopS();stopClock();
+  try{if($('dlg').open)$('dlg').close()}catch(_){}$('hv').inert=true;setNet('انتقلت الغرفة لتبويب ثاني، وهذا التبويب وقف.');toast('انتقلت الغرفة لتبويب ثاني');
+  try{await Promise.race([r&&r.close(),new Promise(x=>setTimeout(x,1200))])}catch(_){}
+  try{bcCh&&bcCh.postMessage({k:'gone',c:'h'+S.code,id:TABID})}catch(_){}}};
  room.onConnection(c=>setNet(c?'الغرفة مفتوحة: اللاعبون يدخلون بالرمز '+S.code:'انقطع الاتصال، جاري المحاولة…'),()=>setNet('انقطع اتصال الغرفة.'));
  room.onPeers(ch=>{peers=ch.peers;
-  if(ch.joined.length&&ch.joined.some(p=>!p.sameTab))beep(990,.12);
-  if(L.open&&!L.ended)for(const p of peers){const x=pl(p);if(!p.sameTab&&x.b===L.q&&!L.queue.includes(p.peer)&&!L.tried.includes(uidOf(p.peer))&&(!L.steal||x.t===L.steal))L.queue.push(p.peer)}
+  if(syncRoster())beep(990,.12); /* صوت الدخول للاعب جديد بس، مو لإعادة الاتصال */
+  lockTeams();
+  /* الطابور بترتيب وصول الضغطات للمقدّم (bx)، مو بترتيب القائمة */
+  if(L.open&&!L.ended)players().filter(p=>{const x=pl(p);return x.b===L.q&&x.bx>(L.bx0||0)&&!L.queue.includes(p.peer)&&!L.tried.includes(uidOf(p.peer))&&(!L.steal||x.t===L.steal)}).sort((a,b)=>pl(a).bx-pl(b).bx).forEach(p=>L.queue.push(p.peer));
   renderPlayers();advance()});
- setInterval(bc,1500);renderPlayers();renderBuzz();bc();
+ setInterval(bc,3000);calcFin();renderPlayers();renderGate();renderBuzz();bc();
 })();
 
 /* نافذة السؤال */
-let cur=-1,tick=null,left=0;
-const stopClock=()=>{clearInterval(tick);tick=null;$('clock').textContent=''};
-const startClock=()=>{clearInterval(tick);left=+S.secs;const c=$('clock');if(!left){c.textContent='';return}
- c.textContent=left;c.className='clock';tick=setInterval(()=>{left--;c.textContent=left;if(left<=5)c.className='clock low';if(left<=0){clearInterval(tick);c.textContent='انتهى';beep(330)}},1000)};
+const stopClock=()=>{clearInterval(tick);tick=null;tickF=null;$('clock').textContent='';dBar()};
+const startClock=()=>{clearInterval(tick);tick=null;left=+S.secs;const c=$('clock');c.className='clock';if(!left){c.textContent='';dBar();return}
+ c.textContent=left;const qU=Date.now()+left*1000;tickF=()=>{const l=left0(qU);if(l===left)return;left=l;c.textContent=left;if(left<=5)c.className='clock low';if(left<=0){clearInterval(tick);tickF=null;c.textContent='انتهى';beep(330)}dBar()};tick=setInterval(tickF,250);dBar()};
 const showQ=()=>{const c=S.cells[cur],list=Q[c.l],k=(S.qi[c.l]||0)%list.length;
- $('dQ').textContent=L.qt=list[k][0]+'؟';$('dA').textContent='الجواب: '+list[k][1]+' (يُقبل بدون «ال»)';$('dA').hidden=true;startClock()};
-function open(i){cur=i;const c=S.cells[i];$('dL').textContent=c.l;$('dTeam').textContent='الدور: '+S.names[S.turn];
+ $('dQ').textContent=L.qt=list[k][0]+'؟';{const a=list[k][1];$('dA').textContent='الجواب: '+a+(/^ال/.test(a)?' (يُقبل بدون «ال»)':'')}$('dA').hidden=true;$('show').setAttribute('aria-pressed','false');startClock()};
+function open(i){cur=i;const c=S.cells[i];$('dL').textContent=c.l;$('dLbl').textContent='سؤال حرف «'+c.l+'»';$('dTeam').textContent='الدور: '+S.names[S.turn];
  $('giveG').textContent='الخلية لـ '+S.names.g;$('giveR').textContent='الخلية لـ '+S.names.r;
  $('clear').hidden=!c.o;
  svg.querySelector(`[data-i="${i}"]`)?.classList.add('pick');
@@ -542,9 +1363,19 @@ const doneQ=()=>{clearInterval(tick);stopB();stopS();L.open=false;L.cur=null;L.l
 const close=()=>{$('dlg').close();doneQ()};
 $('dlg').addEventListener('close',()=>{if(L.open)doneQ()});
 $('close').onclick=close;
-$('show').onclick=()=>$('dA').hidden=false;
+/* الجواب: اضغط مطوّل يطلع، وأول ما تفك يختفي (عشان ما ينكشف لو الشاشة مشاركة). بعد نهاية السؤال يبقى ظاهر */
+{const hb=$('show'),A=$('dA');let held=false;
+ const on=e=>{if(e&&e.button>0)return;held=true;A.hidden=false;hb.setAttribute('aria-pressed','true');if(e&&e.pointerId!=null)try{hb.setPointerCapture(e.pointerId)}catch(_){}};
+ const off=()=>{if(!held)return;held=false;hb.setAttribute('aria-pressed','false');if(!L.ended)A.hidden=true};
+ hb.addEventListener('pointerdown',on);['pointerup','pointercancel','lostpointercapture','blur'].forEach(t=>hb.addEventListener(t,off));
+ hb.addEventListener('pointerleave',e=>{if(!(e.pointerId!=null&&hb.hasPointerCapture&&hb.hasPointerCapture(e.pointerId)))off()});
+ hb.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!held)on()}});
+ hb.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();off()}});
+ hb.addEventListener('contextmenu',e=>e.preventDefault());
+ hb.onclick=e=>e.preventDefault()}
+$('xClose').onclick=close;
 $('next').onclick=()=>{const l=S.cells[cur].l;S.qi[l]=(S.qi[l]||0)+1;showQ();resetBuzz()};
-const openTv=()=>window.open(BASE+'#tv'+S.code,'muassis-tv');
+const openTv=()=>window.open(BASE+'#tv'+tail(),'muassis-tv');
 $('tvOpen').onclick=openTv;$('tvOpen2').onclick=openTv;
 $('rst').onclick=()=>{resetBuzz();startClock()};
 $('ok').onclick=()=>{if(L.cur)setCell(L.curT)};
@@ -554,13 +1385,18 @@ const setCell=o=>{const c=S.cells[cur];S.hist.push([cur,c.o,S.turn]);c.o=o;const
  S.turn=o?other(o):S.turn;close();check()};
 $('giveG').onclick=()=>setCell('g');$('giveR').onclick=()=>setCell('r');$('clear').onclick=()=>setCell('');
 $('undo').onclick=()=>{const h=S.hist.pop();if(!h)return;S.cells[h[0]].o=h[1];S.turn=h[2];draw()};
-function check(){draw();for(const t of['g','r'])if(path(t)){S.pts[t]++;const champ=S.pts[t]>=+S.goal;
- $('bT').textContent=(champ?'بطل المباراة: ':'فاز بالجولة: ')+S.names[t];$('bT').style.color=t==='g'?'var(--g)':'var(--r)';
- $('bS').textContent=`${S.names.g} ${S.pts.g} — ${S.pts.r} ${S.names.r}`;$('bGo').textContent=champ?'مباراة جديدة':'الجولة التالية';
- S.prevLoser=S.loser;S.champ=champ;S.loser=other(t);S.lastWin=t;draw();$('banner').classList.add('on');fanfare();confetti();bc();return}}
+/* لافتة الفوز: نافذة فعلية (اللي وراها ما ينضغط، Escape = الجولة التالية، والتركيز يرجع بعدها) */
+function showBan(t){$('bT').textContent=(S.champ?'بطل المباراة: ':'فاز بالجولة: ')+S.names[t];$('bT').style.color=t==='g'?'var(--g-tint)':'var(--r-tint)';
+ $('bS').textContent=`${S.names.g} ${S.pts.g} — ${S.pts.r} ${S.names.r}`;$('bGo').textContent=S.champ?'مباراة جديدة':'الجولة التالية';
+ $('banner').classList.add('on');$('hv').inert=true;setTimeout(()=>{const g=$('bGo');g&&g.focus&&g.focus({preventScroll:true})},60)}
+function hideBan(){$('banner').classList.remove('on');if(!stopped)$('hv').inert=false;setTimeout(()=>{const n=$('newRound');n&&n.focus&&n.focus({preventScroll:true})},30)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('banner').classList.contains('on')){e.preventDefault();$('bGo').click()}});
+/* فيه فوز معلّق (مثلًا بعد الاستكمال واللافتة ما انقفلت): ما ينحسب مرة ثانية */
+function check(){draw();if(S.lastWin)return;for(const t of['g','r'])if(path(t)){S.pts[t]++;const champ=S.pts[t]>=+S.goal;
+ S.prevLoser=S.loser;S.champ=champ;S.loser=other(t);S.lastWin=t;draw();showBan(t);fanfare();confetti();bc();return}}
 const round=()=>{S.lastWin='';S.cells=fresh();S.hist=[];if(S.champ){S.pts={g:0,r:0};S.champ=false}if(S.loser)S.turn=S.loser;draw()};
-$('bGo').onclick=()=>{$('banner').classList.remove('on');S.lastWin='';round()};
-$('bUndo').onclick=()=>{const t=S.lastWin;if(t)S.pts[t]--;S.champ=false;S.loser=S.prevLoser;S.lastWin='';$('banner').classList.remove('on');$('undo').onclick()};
+$('bGo').onclick=()=>{hideBan();S.lastWin='';round()};
+$('bUndo').onclick=()=>{const t=S.lastWin;if(t)S.pts[t]--;S.champ=false;S.loser=S.prevLoser;S.lastWin='';hideBan();$('undo').onclick()};
 $('newRound').onclick=()=>{S.champ=false;round()};
 $('shuffle').onclick=()=>{const used=S.cells.filter(c=>c.o).map(c=>c.l),pool=[...LET].filter(x=>!used.includes(x)).sort(()=>Math.random()-.5);S.cells.forEach(c=>{if(!c.o)c.l=pool.pop()});draw()};
 $('nameG').oninput=e=>{S.names.g=e.target.value||'الأخضر';draw()};
@@ -569,46 +1405,99 @@ $('secs').onchange=e=>S.secs=e.target.value;
 $('steal').onchange=e=>S.steal=e.target.value;
 $('goal').onchange=e=>S.goal=e.target.value;
 draw();
+if(S.lastWin==='g'||S.lastWin==='r')showBan(S.lastWin); /* رجع والفوز معلّق: اللافتة ترجع قبل أي لعب */
 }
 
 /* ========== شاشة العرض ========== */
-function screen(code){
+/* للمشاهدين فقط: لوحة + سؤال + مؤقتات. الجواب ما يوصل هنا أصلاً (مو موجود في 'st'). */
+function screen(code,salt){
 $('home').hidden=true;$('tv').hidden=false;document.title='شاشة العرض · لعبة المؤسس';
-let room=null,st=null,lastSeen=0,wonSeen='',kickAt=0;
-try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(_){}
-$('tvCode').textContent='الغرفة '+code;
-const B=$('tvBoard'),W=Math.sqrt(3)*50,VW=34*2+W*5+W/2,VH=34*2+100+4*75;B.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
-const drawB=(cells,pick)=>{if(!Array.isArray(cells)||cells.length!==25){B.innerHTML='';return}
- B.innerHTML=`<rect x="0" y="0" width="${VW}" height="26" rx="10" fill="var(--r)"/><rect x="0" y="${VH-26}" width="${VW}" height="26" rx="10" fill="var(--r)"/><rect x="0" y="34" width="26" height="${VH-68}" rx="10" fill="var(--g)"/><rect x="${VW-26}" y="34" width="26" height="${VH-68}" rx="10" fill="var(--g)"/>`+
- cells.map((c,i)=>{const r=Math.floor(i/5),k=i%5,x=34+W/2+k*W+(r%2?W/2:0),y=34+50+r*75,o=c[1]==='g'?'var(--g)':c[1]==='r'?'var(--r)':'var(--cell)';
-  const p=[0,1,2,3,4,5].map(j=>{const a=Math.PI/180*(60*j-30);return(x+48*Math.cos(a)).toFixed(1)+','+(y+48*Math.sin(a)).toFixed(1)}).join(' ');
-  return`<polygon points="${p}" fill="${o}" stroke="var(--frame)" stroke-width="5"${i===pick?' class="pk"':''}/><text x="${x}" y="${y+3}" fill="${c[1]?'#fff':'#3a2611'}">${esc(String(c[0]).slice(0,3))}</text>`}).join('')};
+let room=null,st=null,lastSeen=Date.now(),wonSeen='',kickAt=0,qKey='',sMax=0,lastQt=null,swapT=0,prevCells=null,winShown='';
+const wl=()=>{try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(_){}};wl();document.addEventListener('visibilitychange',()=>{if(!document.hidden)wl()});
+$('tvCode').innerHTML='ادخلوا من <bdi>'+esc(location.host+location.pathname)+'</bdi> · الرمز <b>'+esc(code)+'</b>';
+const B=$('tvBoard'),VW=PAD*2+W*N+W/2,VH=PAD*2+R*2+(N-1)*R*1.5;B.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+const pos=i=>{const r=Math.floor(i/N),c=i%N;return[PAD+W/2+c*W+(r%2?W/2:0),PAD+R+r*R*1.5]};
+const tvPts=(x,y,k)=>[0,1,2,3,4,5].map(j=>{const a=Math.PI/180*(60*j-30);return(x+k*Math.cos(a)).toFixed(1)+','+(y+k*Math.sin(a)).toFixed(1)}).join(' ');
+const tvNb=i=>{const r=Math.floor(i/N),c=i%N,o=r%2?[[-1,0],[-1,1],[0,-1],[0,1],[1,0],[1,1]]:[[-1,-1],[-1,0],[0,-1],[0,1],[1,-1],[1,0]];
+ return o.map(([a,b])=>[r+a,c+b]).filter(([a,b])=>a>=0&&a<N&&b>=0&&b<N).map(([a,b])=>a*N+b)};
+/* مسار الفوز من الخلايا العامة (نفس منطق المقدّم) عشان يضوي بالترتيب */
+const tvPath=(cells,t)=>{const own=i=>cells[i]&&cells[i][1]===t,start=cells.map((x,i)=>i).filter(i=>own(i)&&(t==='g'?i%N===0:i<N));
+ const prev={},q=[...start];start.forEach(i=>prev[i]=-1);
+ while(q.length){const i=q.shift();if(t==='g'?i%N===N-1:i>=N*(N-1)){const p=[];let k=i;while(k!==-1){p.push(k);k=prev[k]}return p.reverse()}
+  for(const j of tvNb(i))if(!(j in prev)&&own(j)){prev[j]=i;q.push(j)}}return null};
+let hexG=[],hexT=[];
+const buildB=()=>{B.innerHTML=
+ `<rect x="0" y="0" width="${VW}" height="${PAD-8}" rx="10" fill="var(--r)"/><rect x="0" y="${VH-PAD+8}" width="${VW}" height="${PAD-8}" rx="10" fill="var(--r)"/>`+
+ `<rect x="0" y="${PAD}" width="${PAD-8}" height="${VH-PAD*2}" rx="10" fill="var(--g)"/><rect x="${VW-PAD+8}" y="${PAD}" width="${PAD-8}" height="${VH-PAD*2}" rx="10" fill="var(--g)"/>`+
+ Array.from({length:N*N},(_,i)=>{const[x,y]=pos(i);return`<g class="th n"><polygon points="${tvPts(x,y,R-2)}"/><text x="${x}" y="${y+3}"></text></g>`}).join('');
+ hexG=[...B.querySelectorAll('.th')];hexT=hexG.map(g=>g.querySelector('text'))};
+B.addEventListener('animationend',e=>{if(e.animationName==='pop'){const g=e.target.closest&&e.target.closest('.th');if(g)g.classList.remove('pop')}});
+/* تحديث اللوحة بالكلاسات فقط — بدون إعادة بناء كل دقة */
+const drawB=(cells,pick)=>{
+ if(!Array.isArray(cells)||cells.length!==N*N){if(hexG.length){B.innerHTML='';hexG=[];hexT=[]}prevCells=null;return}
+ if(hexG.length!==N*N||!hexG[0].isConnected)buildB();
+ const wo={},wp=st&&st.win?tvPath(cells,st.win):null;if(wp)wp.forEach((i,k)=>wo[i]=k);
+ cells.forEach((c,i)=>{const g=hexG[i],o=c[1]==='g'||c[1]==='r'?c[1]:'n';
+  const captured=prevCells&&prevCells[i]&&!prevCells[i][1]&&o!=='n';
+  const cls='th '+o+(i in wo?' win':'')+(i===pick?' pk':'')+(g.classList.contains('pop')&&!captured?' pop':'');
+  if(i in wo)g.style.setProperty('--i',Math.min(wo[i],15));
+  if(g.getAttribute('class')!==cls)g.setAttribute('class',cls);
+  if(captured&&!reduce){void g.getBoundingClientRect();g.classList.add('pop')}
+  const l=String(c[0]??'').slice(0,3);if(hexT[i].textContent!==l)hexT[i].textContent=l});
+ prevCells=cells.map(c=>[c[0],c[1]]);
+ B.setAttribute('aria-label','لوحة الحروف: الأخضر '+cells.filter(c=>c[1]==='g').length+' خلايا، الأحمر '+cells.filter(c=>c[1]==='r').length)};
+const setT=(el,v)=>{if(el.textContent!==v)el.textContent=v};
+const who=$('tvWho'),clk=$('tvClk'),bar=$('tvBar'),barI=bar.firstElementChild,box=$('tvSt'),qp=$('tvQt');
+let lastP=1,lastWho='';
+const setWho=html=>{if(html!==lastWho){lastWho=html;who.innerHTML=html}};
+/* المؤقت: الرقم والشريط يتحدثون بدون حركة؛ الشريط يمشي خطيًا خلال الثانية */
+const setClock=(txt,p,low)=>{
+ if(txt==null){clk.hidden=true;bar.hidden=true;lastP=1;return low};
+ clk.hidden=false;bar.hidden=false;setT(clk,txt);
+ p=Math.max(0,Math.min(1,p));
+ if(p>lastP+.001){bar.classList.add('jump');barI.style.setProperty('--p',p);void barI.offsetWidth;bar.classList.remove('jump')}
+ else barI.style.setProperty('--p',p);
+ lastP=p;return low};
+const setQ=t=>{
+ if(t===lastQt)return;const first=lastQt==null||!lastQt;lastQt=t;clearTimeout(swapT);
+ if(reduce||first){qp.classList.remove('swap');qp.textContent=t;return}
+ qp.classList.add('swap');swapT=setTimeout(()=>{qp.textContent=lastQt;qp.classList.remove('swap')},200)};
 function render(){
- const box=$('tvSt');let h,cls='';
+ let h,cls='',low=false,timer=false;
  const nm=t=>esc(st?.names?.[t]||(t==='r'?'الأحمر':'الأخضر'));
- if(st)$('tvSc').innerHTML=`<div style="background:var(--g)">${nm('g')}<b>${+st.pts?.g||0}</b></div><div style="background:var(--r)">${nm('r')}<b>${+st.pts?.r||0}</b></div>`;
+ const tn=t=>st?.names?.[t]||(t==='r'?'الأحمر':'الأخضر');
+ if(st){setT($('tvNg'),tn('g'));setT($('tvNr'),tn('r'));setT($('tvPg'),String(+st.pts?.g||0));setT($('tvPr'),String(+st.pts?.r||0))}
  const live=st&&Date.now()-lastSeen<6000;
- const showQ=live&&st.open&&st.qt;
- $('tvQ').hidden=!showQ;if(showQ){$('tvL').textContent=st.letter||'';$('tvQt').textContent=st.qt}
- if(!room)h='جاري الاتصال بالغرفة '+esc(code)+'…';
- else if(!live)h='بانتظار المقدّم… الغرفة '+esc(code);
+ const showQ=!!(live&&st.open&&st.qt);
+ $('tvQ').hidden=!showQ;if(showQ){setT($('tvL'),String(st.letter||''));setQ(String(st.qt))}else{lastQt=''}
+ /* أقصى وقت للفرصة الثانية = أول قيمة نشوفها لهالسؤال/الفريق (الإعداد ما ينبث) */
+ const k=(st&&st.q)+'|'+(st&&st.steal||'');if(k!==qKey){qKey=k;sMax=0}
+ if(st&&st.steal)sMax=Math.max(sMax,+st.sLeft||0);
+ if(!room)h='جاري الاتصال بالغرفة <bdi>'+esc(code)+'</bdi>…';
+ else if(!live){const s=room.status?.();h=s==='notfound'?'ما لقينا الغرفة <bdi>'+esc(code)+'</bdi><small>تأكد من الرابط</small>':s==='hostoff'?'المقدّم طلع…<small>ننتظره يرجع</small>':'بانتظار المقدّم…<small>الغرفة <bdi>'+esc(code)+'</bdi></small>'}
  else if(st.open&&!st.ended){
-  const sl=mmss(+st.sLeft||0);
-  if(st.cur&&!st.steal){cls=st.curT;h=`${esc(st.curN||'لاعب')} يجاوب<b>${+st.left||0}</b>`}
-  else if(st.cur){cls=st.curT;h=`${esc(st.curN||'لاعب')} يجاوب عن ${nm(st.steal)}<b>${sl}</b>`}
-  else if(st.steal){cls=st.steal;h=`الفرصة عند ${nm(st.steal)}<b>${sl}</b>`}
-  else h='الجرس مفتوح… اضغطوا!'}
- else if(st.open&&st.ended)h='انتهت الفرصة على هذا السؤال';
- else{cls=st.turn==='r'?'r':st.turn==='g'?'g':'';h='الدور على '+nm(st.turn)+'<br><span style="font-size:.7em;opacity:.85">يختارون حرف</span>'}
- box.className='tvst'+(cls?' '+cls:'');box.innerHTML=h;
- const w=live&&st.win;$('tvWin').hidden=!w;if(w)$('tvWin').innerHTML=`<div style="color:${st.win==='r'?'#ff8a7f':'#7fe0a8'}">فاز بالجولة<br>${nm(st.win)}</div>`;
+  const sv=+st.sLeft||0,lv=+st.left||0;
+  if(st.cur&&!st.steal){cls=st.curT==='r'?'r':'g';h=`${esc(st.curN||'لاعب')}<small>يجاوب الحين</small>`;timer=true;low=lv<=2;setClock(String(lv),lv/ANS)}
+  else if(st.cur){cls=st.curT==='r'?'r':'g';h=`${esc(st.curN||'لاعب')}<small>يجاوب عن ${nm(st.steal)}</small>`;timer=true;low=sv<=3;setClock(mmss(sv),sMax?sv/sMax:1)}
+  else if(st.steal){cls=st.steal==='r'?'r':'g';h=`الفرصة عند ${nm(st.steal)}<small>أول واحد يضغط يجاوب</small>`;timer=true;low=sv<=3;setClock(mmss(sv),sMax?sv/sMax:1)}
+  else{cls='open';h='الجرس مفتوح… اضغطوا!<small>أسرع واحد ياخذ 5 ثوانٍ يجاوب</small>'}}
+ else if(st.open&&st.ended)h='انتهت الفرصة على هذا السؤال<small>المقدّم بيكشف الجواب</small>';
+ else if(st.win)h='انتهت الجولة';
+ else{cls=st.turn==='r'?'r':st.turn==='g'?'g':'';h='الدور على '+nm(st.turn)+'<small>يختارون حرف</small>'}
+ if(!timer)setClock(null);
+ const c='tvst'+(cls?' '+cls:'')+(low?' low':'');if(box.className!==c)box.className=c;
+ setWho(h);
+ const w=live&&st.win?st.win:'';
+ if(w!==winShown){winShown=w;$('tvWin').hidden=!w;
+  if(w){const t=w==='r'?'r':'g';$('tvWin').innerHTML=`<div><small>فاز بالجولة</small><strong class="${t}">${nm(t)}</strong><p>النتيجة <b class="num">${+st.pts?.g||0}</b> – <b class="num">${+st.pts?.r||0}</b></p></div>`}else $('tvWin').innerHTML=''}
 }
-setInterval(()=>{if(room&&lastSeen&&Date.now()-lastSeen>8000&&Date.now()-kickAt>10000){kickAt=Date.now();room.kick?.()}render()},1000);
-room=playerRoom(code);
-if(!room.ok){room=null;$('tvSt').textContent='ما تحمّلت مكتبة الاتصال. تأكد من الإنترنت وحدّث الصفحة.';return}
+/* المراقب: lastSeen يبدأ من وقت الإنشاء، فلو علقت أول محاولة يصير إعادة اتصال */
+setInterval(()=>{if(room&&Date.now()-lastSeen>8000&&Date.now()-kickAt>10000){kickAt=Date.now();room.kick?.()}render()},1000);
+room=playerRoom(code,salt||'',{tv:1});
+if(!room.ok){room=null;$('tvWho').textContent='ما تحمّلت مكتبة الاتصال. تأكد من الإنترنت وحدّث الصفحة.';return}
 room.presence({tv:1}).catch(()=>{});
 room.on('st',m=>{if(m.data&&typeof m.data==='object'){const was=st;st=m.data;lastSeen=Date.now();
- if(st.cur&&(!was||was.cur!==st.cur)){beep(880,.4);const f=$('flash');f.style.background=st.curT==='r'?'var(--r)':'var(--g)';f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
+ if(st.cur&&(!was||was.cur!==st.cur)){beep(880,.4);if(!reduce){const f=$('flash');f.style.background=st.curT==='r'?'var(--r)':'var(--g)';f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}}
  if(st.steal&&(!was||was.steal!==st.steal))beep(600,.4);
  drawB(st.cells,st.open?st.pick:-1);
  if(st.win&&st.win!==wonSeen){wonSeen=st.win;confetti();fanfare()}else if(!st.win)wonSeen='';
@@ -617,57 +1506,142 @@ render();
 }
 
 /* ========== المشارك ========== */
+/* لون شريط المتصفح يتبع الفريق في شاشة اللاعب */
+const tintMeta=t=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='r'?'#8a2219':t==='g'?'#0f5a34':'#0e1230')};
 function player(code,name,tm){
-$('home').hidden=true;$('pv').hidden=false;$('pv').className='pbody '+tm;
-let room=null,me=null,st=null,myB=-1,lastSeen=0,uid='',wonSeen='';
-try{uid=localStorage.getItem('muassis-uid')||'';if(!uid){uid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('muassis-uid',uid)}}catch(_){uid=Math.random().toString(36).slice(2)}
+const H=parseHash();
+$('home').hidden=true;$('pv').hidden=false;$('pv').className='pbody '+tm;tintMeta(tm);
+/* هويتي = uid ثابت لهذا المتصفح (سرّي)، والمقارنة مع الحالة العامة بالبصمة PUB. J يتغيّر مع كل دخول جديد (يفرّق بين الطرد وإعادة الدخول) */
+let room=null,st=null,myB=-1,lastSeen=Date.now(),wonSeen='',kicked=false,gone='',connAt=Date.now(),joinedT=false,J=Date.now(),tabBusy=false,moved=false,repAt=0,lastSalt=H&&!H.tv&&H.code===code?H.salt:'',nameToast=false;
 const wl=()=>{try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(_){}};wl();document.addEventListener('visibilitychange',()=>{if(!document.hidden)wl()});
 const PB=$('pBoard'),PW=Math.sqrt(3)*50,PVW=34*2+PW*5+PW/2,PVH=34*2+100+4*75;PB.setAttribute('viewBox',`0 0 ${PVW} ${PVH}`);
-const drawPB=cells=>{if(!Array.isArray(cells)||cells.length!==25){PB.innerHTML='';return}
+/* اللوحة الصغيرة: ما تنبني من جديد إلا إذا تغيّرت فعلًا (مو كل نبضة حالة) */
+let pbK='';
+const drawPB=(cells,pick)=>{if(!Array.isArray(cells)||cells.length!==25){if(pbK){PB.innerHTML='';pbK=''}return}
+ const key=cells.map(c=>Array.isArray(c)?String(c[0])+(c[1]||''):'').join('|')+'#'+pick;if(key===pbK)return;pbK=key;
  PB.innerHTML=cells.map((c,i)=>{const r=Math.floor(i/5),k=i%5,x=34+PW/2+k*PW+(r%2?PW/2:0),y=34+50+r*75,o=c[1]==='g'?'var(--g)':c[1]==='r'?'var(--r)':'var(--cell)';
   const p=[0,1,2,3,4,5].map(j=>{const a=Math.PI/180*(60*j-30);return(x+48*Math.cos(a)).toFixed(1)+','+(y+48*Math.sin(a)).toFixed(1)}).join(' ');
-  return`<polygon points="${p}" fill="${o}" stroke="var(--frame)" stroke-width="5"/><text x="${x}" y="${y+3}" fill="${c[1]?'#fff':'#3a2611'}">${esc(String(c[0]).slice(0,3))}</text>`}).join('')};
-$('leave').onclick=()=>{try{sessionStorage.removeItem('muassis-in')}catch(_){}room?.leave?.();location.hash='';location.reload()};
-$('buzz').onclick=()=>{if(!st||!room)return;myB=st.q;room.presence({b:st.q}).catch(()=>{});navigator.vibrate?.(60);beep(700);render()};
+  return`<polygon points="${p}" fill="${o}"${i===pick?' class="pk"':''}/><text x="${x}" y="${y+3}" fill="${c[1]?'#fff':'var(--cell-ink)'}">${esc(String(c[0]).slice(0,3))}</text>`}).join('')};
+const saveMe=ok=>{try{meS={n:name,t:tm,c:code,ok:ok?1:0};localStorage.setItem('muassis-me',JSON.stringify(meS))}catch(_){}};
+const goHome=async()=>{bcLive=null;try{sessionStorage.removeItem('muassis-in')}catch(_){}try{await Promise.race([room?.leave?.(),new Promise(r=>setTimeout(r,800))])}catch(_){}location.hash='';location.reload()};
+$('leave').onclick=goHome;
+/* kind: ban = محظور من الغرفة، kick = المقدّم أخرجه (يقدر يرجع)، deny = ما قبل دخوله */
+const kickedOut=kind=>{if(kicked)return;kicked=true;gone=kind||'kick';bcLive=null;
+ try{sessionStorage.removeItem('muassis-in');const m=JSON.parse(localStorage.getItem('muassis-me')||'{}');m.c='';m.ok=0;localStorage.setItem('muassis-me',JSON.stringify(m))}catch(_){}
+ if(gone==='ban')setBan(code,true);
+ const r=room;if(r&&r.salt)lastSalt=r.salt;room=null;r?.leave?.();navigator.vibrate?.(200);render()};
+/* يرجع بعد الطرد/الرفض: دخول جديد (J جديد) بنفس الهوية */
+const rejoin=()=>{if(gone==='ban')return;kicked=false;gone='';J=Date.now();joinedT=false;st=null;myB=-1;
+ try{sessionStorage.setItem('muassis-in',code)}catch(_){}saveMe(0);go(playerRoom(code,lastSalt||''));beep(520,.1)};
+/* تبويب ثاني: ناخذ اللعبة منه، وهو يطلع ويرد علينا قبل ما نتصل */
+let taking=false;
+const takeHere=async()=>{if(taking)return;taking=true;tabBusy=false;moved=false;render();await bcTake(code);taking=false;if(!kicked&&!room)go()}; /* بدون pre: go يفتح اتصال جديد بنفس الملح */
+const PST={connecting:'جاري الاتصال بالغرفة '+esc(code)+'…',found:'دخلت ✓ بانتظار المقدّم…',notfound:'ما لقينا الغرفة '+esc(code)+' — تأكد من الرمز',hostoff:'المقدّم طلع… ننتظره يرجع'};
+/* الجرس: يشتغل من أول لمسة (pointerdown) بدل click، مع قفل 600ms ضد الضغط المزدوج */
+const BZ=$('buzz');let bzAt=0,bzT=0;
+const buzzSnd=()=>{beep(660,.07);setTimeout(()=>beep(990,.16),70)};
+const fireBuzz=()=>{if(Date.now()-bzAt<600||BZ.disabled||!st||!room||kicked||myB===st.q)return;bzAt=Date.now();
+ myB=st.q;room.presence({b:st.q}).catch(()=>{});navigator.vibrate?.(15);buzzSnd();
+ BZ.classList.add('pressed');clearTimeout(bzT);bzT=setTimeout(()=>BZ.classList.remove('pressed'),220);render()};
+BZ.addEventListener('pointerdown',e=>{if(e&&e.button>0)return;fireBuzz()});
+BZ.addEventListener('contextmenu',e=>e.preventDefault());
+BZ.onclick=fireBuzz; /* الكيبورد (مسافة/Enter) وأي ضغط ما وصله pointerdown */
+let winK='',winMax=1;
+const has=(a,v)=>Array.isArray(a)&&a.includes(v);
+const mineOf=s=>s&&Array.isArray(s.pl)?s.pl.find(x=>Array.isArray(x)&&x[0]===PUB)||null:null;
+const setAct=(a,b)=>{const box=$('pAct');box.hidden=!a;if(!a)return;setTx($('pA1'),a[0]);$('pA1').onclick=a[1];$('pA2').hidden=!b;if(b){setTx($('pA2'),b[0]);$('pA2').onclick=b[1]}};
 function render(){
  const tc=tm==='r'?['var(--r)','var(--rD)']:['var(--g)','var(--gD)'];
- const b=$('buzz');b.style.setProperty('--tc',tc[0]);b.style.setProperty('--td',tc[1]);
- const tn=st?.names?.[tm]||(tm==='r'?'الأحمر':'الأخضر');
- $('meName').textContent=name+' · '+tn;
- if(st)$('pScore').innerHTML=`<span style="background:var(--g)">${esc(st.names?.g||'الأخضر')} ${+st.pts?.g||0}</span><span style="background:var(--r)">${esc(st.names?.r||'الأحمر')} ${+st.pts?.r||0}</span>`;
- let msg='بانتظار السؤال',can=false;
+ const b=BZ;b.style.setProperty('--tc',tc[0]);b.style.setProperty('--td',tc[1]);
+ const tnm=t=>st?.names?.[t]||(t==='r'?'الأحمر':'الأخضر');
+ setTx($('meName'),name);if($('meName').title!==name)$('meName').title=name;setTx($('pTeam'),tnm(tm));
+ if(st)setH($('pScore'),`<span class="g" aria-label="${esc(tnm('g'))}: ${+st.pts?.g||0}"><em>${esc(tnm('g'))}</em><b>${+st.pts?.g||0}</b></span><span class="r" aria-label="${esc(tnm('r'))}: ${+st.pts?.r||0}"><em>${esc(tnm('r'))}</em><b>${+st.pts?.r||0}</b></span>`);
+ /* mode: live = الجرس شغّال، mine = دورك تجاوب، sent = ضغطت ووصل، lock = مقفول مع سبب مكتوب */
+ let msg='بانتظار السؤال',why='',can=false,act=null,act2=null,card=false,spin=false,mode='lock',win=null;
  const stale=Date.now()-lastSeen>6000;
- if(!room)msg='جاري الدخول للغرفة '+esc(code)+'…';
- else if(!st||stale)msg='بانتظار المقدّم… تأكد من رمز الغرفة '+esc(code);
+ if(gone==='ban'){msg='المقدّم منعك من هذي الغرفة';act=['الصفحة الرئيسية',goHome];card=true}
+ else if(gone==='deny'){msg='المقدّم ما قبل دخولك';act=['جرّب مرة ثانية',rejoin];act2=['الصفحة الرئيسية',goHome];card=true}
+ else if(kicked){msg='المقدّم شالك من الغرفة';act=['ارجع للغرفة',rejoin];act2=['الصفحة الرئيسية',goHome];card=true}
+ else if(tabBusy){msg='اللعبة مفتوحة في تبويب ثاني';act=['افتحها هنا',takeHere];act2=['رجوع',goHome];card=true}
+ else if(moved){msg='انتقلت اللعبة لتبويب ثاني';act=['رجّعها هنا',takeHere];card=true}
+ else if(!room){msg=PST.connecting;card=spin=true}
+ else if(!st||stale||room.status()==='hostoff'){const s=room.status();msg=PST[s]||PST.connecting;card=true;spin=s!=='notfound'}
+ else if(!mineOf(st)&&has(st.wait,PUB)){msg='بانتظار موافقة المقدّم…';card=spin=true}
+ else if(!mineOf(st)&&has(st.out,PUB)){msg='الغرفة مقفلة، اطلب من المقدّم يفتحها — أول ما يفتحها تدخل';card=true}
+ else if(!mineOf(st)&&has(st.full,PUB)){msg='الغرفة مليانة';card=true}
  else if(st.open&&!st.ended){
-  const tried=Array.isArray(st.tried)&&(st.tried.includes(uid)||st.tried.includes(me)),queued=Array.isArray(st.queue)&&st.queue.includes(me),sl=mmss(+st.sLeft||0);
-  if(st.cur===me)msg=`دورك! جاوب الحين<b>${st.steal?sl:(+st.left||0)}</b>`;
-  else if(tried)msg='انتهت محاولتك في هذا السؤال';
-  else if(st.steal&&st.steal!==tm)msg=`الفرصة عند ${esc(st.names?.[st.steal]||'')}<b>${sl}</b>`;
-  else if(st.steal&&st.cur)msg=`${esc(st.curN||'زميلك')} يجاوب عنكم<b>${sl}</b>`;
-  else if(st.steal){msg=queued||myB===st.q?'ضغطت! انتظر…':`فرصتكم! تشاوروا واضغطوا لما تجهزون<b>${sl}</b>`;can=!queued&&myB!==st.q}
-  else if(st.cur){msg=`${esc(st.curN||'لاعب')} يجاوب (${+st.left||0})`+(queued?'<br>ضغطت، انتظر':'');can=!queued&&myB!==st.q}
-  else if(queued||myB===st.q)msg='ضغطت! انتظر…';
+  const tried=has(st.tried,PUB),queued=has(st.queue,PUB),sl=mmss(+st.sLeft||0);
+  if(st.steal)win=['s'+st.q+st.steal,+st.sLeft||0,st.steal];else if(st.cur)win=['c'+st.q+st.cur,+st.left||0,st.curT||tm];
+  if(st.cur===PUB){msg=`دورك تجاوب!<b>${st.steal?sl:(+st.left||0)}</b>`;mode='mine';why='قل جوابك للمقدّم بصوت واضح'}
+  else if(st.steal&&st.steal!==tm){msg=`${esc(tnm(st.steal))} يجاوب — انتظر<b>${sl}</b>`;why=tried?'انتهت محاولتك، والفرصة الحين عند الفريق الثاني':'الفرصة عند الفريق الثاني'}
+  else if(tried){msg='انتهت محاولتك في هذا السؤال';why='جرّبت مرة، انتظر السؤال الجاي'}
+  else if(st.steal&&st.cur){msg=`زميلك ${esc(st.curN||'')} يجاوب<b>${sl}</b>`;why='زميلك يجاوب عنكم، خلّه يركّز'}
+  else if(st.steal){if(queued||myB===st.q){msg='ضغطت! انتظر…';mode='sent';why='وصل ضغطك للمقدّم'}else{msg=`فرصتكم! تشاوروا واضغطوا لما تجهزون<b>${sl}</b>`;can=true}}
+  else if(st.cur){msg=`${esc(st.curN||'لاعب')} يجاوب (${+st.left||0})`+(queued?'<br>ضغطت، انتظر':'');can=!queued&&myB!==st.q;
+   if(!can){mode='sent';why='أنت بالدور إذا غلط'}}
+  else if(queued||myB===st.q){msg='ضغطت! انتظر…';mode='sent';why='وصل ضغطك للمقدّم'}
   else{msg=`حرف «${esc(st.letter||'')}»: اضغط!`;can=true}
- }else if(st.ended)msg='انتهت الفرصة على هذا السؤال';
- $('pst').innerHTML=msg;b.disabled=!can;b.textContent=can?'اضغط':'…';b.classList.toggle('live',can);
+ }else{if(st.ended)msg='انتهت الفرصة على هذا السؤال';
+  const fresh=Array.isArray(st.cells)&&st.cells.every(c=>Array.isArray(c)&&!c[1])&&!(+st.pts?.g)&&!(+st.pts?.r);
+  why=st.win?'انتهت الجولة':fresh&&!st.ended?'اللعب ما بدأ':st.turn==='g'||st.turn==='r'?'الدور على '+tnm(st.turn)+' يختارون حرف':'انتظر السؤال الجاي'}
+ if(can)mode='live';
+ setH($('pst'),msg);{const pc='pst'+(mode==='mine'?' mine':'')+(spin?' spin':'');if($('pst').className!==pc)$('pst').className=pc}
+ /* قارئ الشاشة: الحالة بدون العدّاد، فيعلن بس لما تتغيّر الحالة */
+ setH($('pstSr'),msg.replace(/<b>[\s\S]*?<\/b>/g,'').replace(/ ?\(\d+\)/g,'').replace(/<br>/g,' '));$('pBox').classList.toggle('solo',card);
+ b.disabled=!can;b.classList.toggle('live',can);b.classList.toggle('mine',mode==='mine');b.classList.toggle('sent',mode==='sent');
+ setTx($('buzzL'),mode==='live'?'اضغط!':mode==='mine'?'جاوب!':mode==='sent'?'وصل!':'');
+ setTx($('lockWhy'),card?'':why);
+ const bw=$('bWrap');bw.classList.toggle('live',can);bw.classList.toggle('mine',mode==='mine');
+ /* شريط الوقت: يتبع النافذة الشغّالة (5 ثواني أو فرصة الفريق الثاني) بلون الفريق اللي معه الوقت */
+ const bar=$('pBar'),bi=$('pBarI');
+ if(win&&!card){const jump=win[0]!==winK;if(jump){winK=win[0];winMax=Math.max(1,win[1])}else winMax=Math.max(winMax,win[1]);
+  bar.classList.remove('off');bar.classList.toggle('jump',jump);bar.style.setProperty('--bc',win[2]==='r'?'var(--r-tint)':'var(--g-tint)');bi.style.setProperty('--p',String(Math.max(0,Math.min(1,win[1]/winMax))))}
+ else{winK='';bar.classList.add('off')}
+ const online=!card&&!!room&&!!st&&!stale&&room.status()!=='hostoff';
+ $('pNet').classList.toggle('off',!online);setTx($('pNetT'),online?'متصل':'يعيد الاتصال…');
+ setAct(act,act2);
+ /* حالة الاتصال: شريط تقدّم وقت الانتظار، تلميح بعد 10 ثوانٍ، وزر إعادة محاولة إذا الغرفة مو موجودة */
+ const idle=kicked||tabBusy||moved,rs=room?room.status():'connecting',waiting=!idle&&(!st||stale),bad=rs==='notfound'||rs==='hostoff';
+ $('pProg').hidden=!(waiting&&!bad);$('pRetry').hidden=idle||!(bad||(waiting&&Date.now()-connAt>15000));
+ $('pHint').hidden=!(waiting&&!bad&&Date.now()-connAt>10000);
 }
 let kickAt=0;
-setInterval(()=>{if(room&&lastSeen&&Date.now()-lastSeen>8000&&Date.now()-kickAt>10000){kickAt=Date.now();room.kick?.()}render()},2000);
-(()=>{
- room=playerRoom(code);room.presence({u:uid});
+setInterval(()=>{if(room&&!kicked&&Date.now()-lastSeen>8000&&Date.now()-kickAt>10000){kickAt=Date.now();room.kick?.()}render()},2000);
+const connect=r=>{
+ /* نستخدم الاتصال اللي انفتح من صفحة البداية لو موجود (أسرع) */
+ room=r||(pre&&pre.code===code?pre:playerRoom(code,lastSalt||''));pre=null;
  if(!room.ok){room=null;$('pst').textContent='ما تحمّلت مكتبة الاتصال. تأكد من الإنترنت وحدّث الصفحة.';return}
- room.presence({n:name,t:tm}).catch(()=>{});
- room.onPeers(ch=>{const m=ch.peers.find(p=>p.sameTab);if(m)me=m.peer;render()});
- room.on('st',m=>{if(m.data&&typeof m.data==='object'){const was=st;st=m.data;lastSeen=Date.now();
-  if(st.cur===me&&(!was||was.cur!==me)){navigator.vibrate?.([120,60,120]);beep(900,.4)}
+ const rr=room;connAt=Date.now();
+ room.presence({n:name,t:tm,j:J,v:2}).catch(()=>{}); /* تسجيل متفائل: حضوري كامل بأول رسالة */
+ room.onStatus(()=>{if(room===rr)render()});room.on('kick',()=>{if(room===rr)kickedOut('ban')});
+ room.on('st',m=>{if(kicked||room!==rr)return;if(m.data&&typeof m.data==='object'){const was=st;st=m.data;lastSeen=Date.now();if(rr.salt)lastSalt=rr.salt;
+  /* المقدّم أخرجني/رفضني في دخولي هذا بالذات (نفس J) */
+  const k=Array.isArray(st.kk)?st.kk.find(x=>Array.isArray(x)&&x[0]===PUB&&x[1]===J):null;if(k){kickedOut(k[2]==='d'?'deny':'kick');return}
+  const mine=mineOf(st);
+  if(mine){
+   if((mine[2]==='g'||mine[2]==='r')&&mine[2]!==tm){tm=mine[2];$('pv').className='pbody '+tm;tintMeta(tm)} /* الفريق اللي عند المقدّم هو المعتمد */
+   if(typeof mine[1]==='string'&&mine[1]&&mine[1]!==name){const typed=name;name=mine[1];if(!nameToast&&name.startsWith(typed)){nameToast=true;toast('الاسم مأخوذ، صرت «'+name+'»')}}
+   if(!joinedT){joinedT=true;toast('دخلت '+(tm==='r'?'الفريق الأحمر':'الفريق الأخضر')+' ✓');navigator.vibrate?.(30)}
+   if(meS.n!==name||meS.t!==tm||meS.c!==code||!meS.ok)saveMe(1);
+   if(mine[3]===0&&Date.now()-repAt>4000){repAt=Date.now();rr.presence({}).catch(()=>{})}} /* المقدّم يحسبني منقطع وأنا متصل (وصية اتصال قديم مسحت حضوري): أعيد إرساله */
+  else if(!has(st.wait,PUB)&&!has(st.out,PUB)&&!has(st.full,PUB)&&Date.now()-connAt>3000&&Date.now()-repAt>4000){repAt=Date.now();rr.presence({}).catch(()=>{})} /* حضوري ضاع (مثلًا بعد تحديث الصفحة): أعيد إرساله */
+  if(st.cur===PUB&&(!was||was.cur!==PUB)){navigator.vibrate?.([120,60,120]);beep(900,.4);const f=$('flash');if(f){f.style.background='rgb(var(--lantern))';f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}}
   if(st.steal===tm&&(!was||was.steal!==tm)){navigator.vibrate?.(200);beep(600,.4)}
-  drawPB(st.cells);
+  drawPB(st.cells,st.open?+st.pick:-1);
   if(st.win&&st.win!==wonSeen){wonSeen=st.win;if(st.win===tm){confetti();fanfare()}}else if(!st.win)wonSeen='';
   render()}});
- render();
-})();
+ render()};
+/* تسجيل هذا التبويب كاللاعب الحي لهذي الغرفة، وتسليمها لو تبويب ثاني طلبها */
+const go=r=>{bcLive={code,onTake:async()=>{if(kicked||moved)return;moved=true;bcLive=null;const o=room;if(o&&o.salt)lastSalt=o.salt;room=null;st=null;render();
+  try{await Promise.race([o?.leave?.(),new Promise(x=>setTimeout(x,900))])}catch(_){}try{bcCh&&bcCh.postMessage({k:'gone',c:code,id:TABID})}catch(_){}render()}};
+ connect(r)};
+/* إعادة المحاولة من شاشة اللاعب: اتصال جديد بنفس الرمز والملح */
+$('pRetry').onclick=()=>{if(kicked||tabBusy||moved)return;const s=room?room.salt:lastSalt;const old=room;room=null;
+ try{old&&old.leave()}catch(_){}connAt=Date.now();connect(playerRoom(code,s||''));beep(520,.1)};
 render();
+if(isBanned(code)){kickedOut('ban');return}
+/* قبل الدخول: هل اللعبة مفتوحة في تبويب ثاني بنفس المتصفح؟ */
+bcAsk(code).then(busy=>{if(kicked)return;if(busy){tabBusy=true;render()}else go()});
 }
 }
 </script>
