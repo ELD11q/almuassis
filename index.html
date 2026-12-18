@@ -497,6 +497,11 @@ footer{text-align:center;color:var(--ink-faint);font-size:14px;padding:0 16px ca
 #tv .tvq p{font-size:clamp(26px,3.4vw,58px);line-height:1.45}
 #tv .tvq .big{width:clamp(80px,9vw,140px);height:clamp(80px,9vw,140px);font-size:clamp(46px,5.6vw,90px)}
 @media(max-aspect-ratio:1/1){#tv{flex-direction:column}#tv #tvBoard{height:auto;width:94vw;max-width:94vw;max-height:58dvh}#tv .tvside{flex:none;width:94vw}}
+/* الجواب ظاهر على طول للمقدّم */
+#show,#holdWhy{display:none!important}
+/* شاشة العرض: الحروف بس، بدون السؤال */
+#tv .tvside{display:none!important}
+#tv #tvBoard{height:min(94dvh,94vw);max-width:94vw;max-height:94dvh}
 </style>
 </head>
 <body>
@@ -667,7 +672,7 @@ footer{text-align:center;color:var(--ink-faint);font-size:14px;padding:0 16px ca
   <div class="answ">
    <button class="btn ghost hold" id="show" type="button" aria-describedby="holdWhy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>اعرض الجواب</button>
    <span class="holdwhy" id="holdWhy">اضغط مطوّل، وأول ما تفك يختفي</span>
-   <p class="ans" id="dA" hidden></p>
+   <p class="ans" id="dA"></p>
   </div>
   <div class="bz" id="bz" hidden><div class="who"><span id="bzWho" aria-live="polite"></span><span class="rgw" id="bzRing" aria-hidden="true"></span></div><div class="tbar" id="bzBar" hidden><i></i></div><div class="ql" id="bzQ"></div>
    <div class="judge" id="bzBtns"><button class="btn g" id="ok" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span id="okL">صح</span></button><button class="btn r" id="bad" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>غلط</button></div>
@@ -1282,7 +1287,7 @@ function fail(){
  advance()}
 function endQ(){stopB();stopS();L.ended=true;L.cur=null;beep(220,.6);$('dA').hidden=false;renderBuzz();bc()}
 /* جرس جديد لنفس السؤال أو لسؤال ثاني: الجواب يرجع مخفي (لو الشاشة مشاركة ما ينكشف للاعبين) */
-function resetBuzz(){L.q=nq();L.bx0=room&&room.rx?room.rx():0;L.queue=[];L.tried=[];L.cur=null;L.steal=null;L.sLeft=0;L.ended=false;$('dA').hidden=true;$('show').setAttribute('aria-pressed','false');stopB();stopS();renderBuzz();bc()}
+function resetBuzz(){L.q=nq();L.bx0=room&&room.rx?room.rx():0;L.queue=[];L.tried=[];L.cur=null;L.steal=null;L.sLeft=0;L.ended=false;$('dA').hidden=false;$('show').setAttribute('aria-pressed','false');stopB();stopS();renderBuzz();bc()}
 const flash=t=>{const f=$('flash');f.style.background=t==='r'?'var(--r)':'var(--g)';f.classList.remove('on');void f.offsetWidth;f.classList.add('on')};
 const hot=()=>{if(reduce)return;const b=$('bz');b.classList.remove('hot');void b.offsetWidth;b.classList.add('hot')};
 $('bz').addEventListener('animationend',e=>{if(e.animationName==='hot')$('bz').classList.remove('hot')});
@@ -1366,7 +1371,7 @@ const stopClock=()=>{clearInterval(tick);tick=null;tickF=null;$('clock').textCon
 const startClock=()=>{clearInterval(tick);tick=null;left=+S.secs;const c=$('clock');c.className='clock';if(!left){c.textContent='';dBar();return}
  c.textContent=left;const qU=Date.now()+left*1000;tickF=()=>{const l=left0(qU);if(l===left)return;left=l;c.textContent=left;if(left<=5)c.className='clock low';if(left<=0){clearInterval(tick);tickF=null;c.textContent='انتهى';beep(330)}dBar()};tick=setInterval(tickF,250);dBar()};
 const showQ=()=>{const c=S.cells[cur],list=Q[c.l],k=(S.qi[c.l]||0)%list.length;
- $('dQ').textContent=L.qt=list[k][0]+'؟';{const a=list[k][1];$('dA').textContent='الجواب: '+a+(/^ال/.test(a)?' (يُقبل بدون «ال»)':'')}$('dA').hidden=true;$('show').setAttribute('aria-pressed','false');startClock()};
+ $('dQ').textContent=L.qt=list[k][0]+'؟';{const a=list[k][1];$('dA').textContent='الجواب: '+a+(/^ال/.test(a)?' (يُقبل بدون «ال»)':'')}$('dA').hidden=false;$('show').setAttribute('aria-pressed','false');startClock()};
 function open(i){cur=i;const c=S.cells[i];$('dL').textContent=c.l;$('dLbl').textContent='سؤال حرف «'+c.l+'»';$('dTeam').textContent='الدور: '+S.names[S.turn];
  $('giveG').textContent='الخلية لـ '+S.names.g;$('giveR').textContent='الخلية لـ '+S.names.r;
  $('clear').hidden=!c.o;
@@ -1380,7 +1385,7 @@ $('close').onclick=close;
 /* الجواب: اضغط مطوّل يطلع، وأول ما تفك يختفي (عشان ما ينكشف لو الشاشة مشاركة). بعد نهاية السؤال يبقى ظاهر */
 {const hb=$('show'),A=$('dA');let held=false;
  const on=e=>{if(e&&e.button>0)return;held=true;A.hidden=false;hb.setAttribute('aria-pressed','true');if(e&&e.pointerId!=null)try{hb.setPointerCapture(e.pointerId)}catch(_){}};
- const off=()=>{if(!held)return;held=false;hb.setAttribute('aria-pressed','false');if(!L.ended)A.hidden=true};
+ const off=()=>{if(!held)return;held=false;hb.setAttribute('aria-pressed','false');A.hidden=false};
  hb.addEventListener('pointerdown',on);['pointerup','pointercancel','lostpointercapture','blur'].forEach(t=>hb.addEventListener(t,off));
  hb.addEventListener('pointerleave',e=>{if(!(e.pointerId!=null&&hb.hasPointerCapture&&hb.hasPointerCapture(e.pointerId)))off()});
  hb.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!held)on()}});
