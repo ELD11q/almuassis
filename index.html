@@ -486,6 +486,17 @@ footer{text-align:center;color:var(--ink-faint);font-size:14px;padding:0 16px ca
  .tvwin small{font-size:1.6vw}.tvwin strong{font-size:5vw}.tvwin p{font-size:1.4vw}
  .tvcode{font-size:1.1vw}.tvcode b{font-size:2vw}}
 @media(max-width:360px){.how li{grid-template-columns:40px minmax(0,1fr);gap:var(--s1) var(--s3)}.tacts .btn{padding-inline:var(--s2)}}
+/* شاشة العرض المبسّطة: اللوحة + السؤال فقط، بدون أي تفاعل */
+#tv{display:flex!important;flex-direction:row;align-items:center;justify-content:center;gap:clamp(18px,3vw,48px);pointer-events:none;user-select:none;-webkit-user-select:none;cursor:none}
+#tv[hidden]{display:none!important}
+#tv #tvSc,#tv #tvSt,#tv #tvWin,#tv #tvCode{display:none!important}
+#tv #tvBoard{flex:0 1 auto;width:auto;height:min(92dvh,92vw);max-width:62vw;max-height:92dvh}
+#tv .tvside{flex:0 1 36vw;align-self:center}
+#tv .tvside:has(#tvQ[hidden]){display:none}
+#tv .tvq{flex-direction:column;text-align:center;padding:clamp(20px,3vw,44px)}
+#tv .tvq p{font-size:clamp(26px,3.4vw,58px);line-height:1.45}
+#tv .tvq .big{width:clamp(80px,9vw,140px);height:clamp(80px,9vw,140px);font-size:clamp(46px,5.6vw,90px)}
+@media(max-aspect-ratio:1/1){#tv{flex-direction:column}#tv #tvBoard{height:auto;width:94vw;max-width:94vw;max-height:58dvh}#tv .tvside{flex:none;width:94vw}}
 </style>
 </head>
 <body>
@@ -1036,7 +1047,8 @@ $('jBack').onclick=goBack;
 $('jNotMe').onclick=()=>{meS={...meS,c:''};showMe('');jNote('بتدخل بنفس جهازك، والاسم الجديد بيحل محل القديم');$('pName').focus()}; /* نفس الـ uid: أي اسم جديد يعدّل نفس المدخل عند المقدّم */
 $('hostCard').hidden=false;
 const HS0=parseHash();
-if(HS0&&HS0.tv)setTimeout(()=>screen(HS0.code,HS0.salt));
+if(location.hash==='#tvlocal')setTimeout(()=>screen('',''));
+else if(HS0&&HS0.tv)setTimeout(()=>screen(HS0.code,HS0.salt));
 else{const h=HS0?HS0.code:location.hash.replace(/\D/g,'').slice(0,4);if(h.length===4){$('jCode').value=h;jNote('رمز الغرفة جاهز. اكتب اسمك واختر فريقك.');$('hostCard').hidden=true;preConnect(h,HS0?HS0.salt:'');showMe(h)}}
 /* فتح رابط دعوة ثاني والصفحة مفتوحة أصلًا: ابدأ من جديد بالرمز الجديد */
 addEventListener('hashchange',()=>{if(!$('home').hidden)location.reload()});
@@ -1241,7 +1253,9 @@ $('lockRoom').onchange=e=>{S.lock=e.target.checked;syncRoster();lockTeams();save
 $('approve').onchange=e=>{S.approve=e.target.checked;if(S.approve)for(const u in S.roster)if(!S.okd.includes(u))S.okd.push(u);syncRoster();saveS();renderPlayers();bc()};
 /* اللي في الحالة العامة: بصمات pub بس، أبدًا uid ولا الجواب */
 const P=u=>pubOf(u);
-function bc(){if(!room||!S)return;
+const tvCh=('BroadcastChannel' in window)?new BroadcastChannel('muassis-tv'):null;
+function bc(){if(S&&tvCh)try{tvCh.postMessage({cells:S.cells.map(c=>[c.l,c.o]),open:L.open,qt:L.open?L.qt:'',letter:L.letter,pick:L.open?L.pick:-1,win:S.lastWin||'',pts:S.pts,names:S.names,turn:S.turn})}catch(_){}
+ if(!room||!S)return;
  room.emit('st',{cells:S.cells.map(c=>[c.l,c.o]),win:S.lastWin||'',q:L.q,open:L.open,ended:L.ended,letter:L.letter,cur:L.cur?P(L.cur):null,curN:L.cur?L.curN:'',curT:L.cur?L.curT:'',left:L.left,steal:L.steal,sLeft:L.sLeft,queue:L.queue.map(P),tried:L.tried.map(P),pts:S.pts,names:S.names,turn:S.turn,qt:L.open?L.qt:'',pick:L.open?L.pick:-1,
   pl:players().map(p=>{const x=pl(p);return[P(p.peer),x.n,x.t,x.off?0:1]}),wait:Object.keys(pend).map(P),out:[...outL].map(P),full:[...outF].map(P),lock:S.lock?1:0,
   kk:Object.entries(S.kk).map(([u,k])=>[P(u),k[0],k[1]])}).catch(e=>{if(e&&e.code==='not_permitted')$('net').textContent='ما قدرنا ننشر للغرفة. أنشئ غرفة جديدة أو حدّث الصفحة.'})}
@@ -1303,7 +1317,7 @@ function renderBuzz(){
 /* الغرفة */
 const setNet=t=>{$('net').textContent=t;$('lbNet').textContent=t};
 if(S.code){$('codeChip').hidden=false;$('tvOpen2').hidden=false;$('codeTxt').textContent=S.code;$('lbCode').textContent=S.code;$('lobby').hidden=!!resumed;$('game').hidden=!resumed;setNet('جاري فتح الغرفة…')}
-else setNet('لعب على شاشة وحدة.');
+else{setNet('لعب على شاشة وحدة.');$('tvOpen2').hidden=false;setInterval(bc,1500)}
 $('codeChip').onclick=()=>{copyTxt(inv()).then(()=>toast('تم نسخ رابط الغرفة '+S.code+' ✓'),()=>toast('رمز الغرفة: '+S.code)).catch(()=>{});$('lobby').hidden=false;$('game').hidden=true;renderStart()};
 const startG=()=>{const was=S.started;$('lobby').hidden=true;$('game').hidden=false;S.started=true;lockTeams();saveS();bc();if(!was)beep(660);renderStart()};
 $('startGame').onclick=startG;$('startAny')&&($('startAny').onclick=startG);
@@ -1375,7 +1389,7 @@ $('close').onclick=close;
  hb.onclick=e=>e.preventDefault()}
 $('xClose').onclick=close;
 $('next').onclick=()=>{const l=S.cells[cur].l;S.qi[l]=(S.qi[l]||0)+1;showQ();resetBuzz()};
-const openTv=()=>window.open(BASE+'#tv'+tail(),'muassis-tv');
+const openTv=()=>{const u=BASE+(S.code?'#tv'+tail():'#tvlocal');const w=window.open(u,'muassis-tv');if(!w)location.href=u;else setTimeout(bc,600)};
 $('tvOpen').onclick=openTv;$('tvOpen2').onclick=openTv;
 $('rst').onclick=()=>{resetBuzz();startClock()};
 $('ok').onclick=()=>{if(L.cur)setCell(L.curT)};
@@ -1493,6 +1507,9 @@ function render(){
 }
 /* المراقب: lastSeen يبدأ من وقت الإنشاء، فلو علقت أول محاولة يصير إعادة اتصال */
 setInterval(()=>{if(room&&Date.now()-lastSeen>8000&&Date.now()-kickAt>10000){kickAt=Date.now();room.kick?.()}render()},1000);
+const onSt=d=>{if(!d||typeof d!=='object')return;st=d;lastSeen=Date.now();drawB(st.cells,st.open?st.pick:-1);if(st.win&&st.win!==wonSeen){wonSeen=st.win;confetti();fanfare()}else if(!st.win)wonSeen='';render()};
+if('BroadcastChannel' in window){const ch=new BroadcastChannel('muassis-tv');ch.onmessage=e=>onSt(e.data)}
+if(!code){render();return}
 room=playerRoom(code,salt||'',{tv:1});
 if(!room.ok){room=null;$('tvWho').textContent='ما تحمّلت مكتبة الاتصال. تأكد من الإنترنت وحدّث الصفحة.';return}
 room.presence({tv:1}).catch(()=>{});
